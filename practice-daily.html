@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日常寒暄练习 - SpeakAI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#64748B',
+                        light: '#F1F5F9',
+                        dark: '#1E293B',
+                        success: '#65C18C'
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .card-shadow {
+                box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <div class="fixed inset-0 z-0 opacity-10">
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=people%20chatting%20coffee%20shop%20friendly%20conversation&image_size=landscape_16_9" alt="背景" class="w-full h-full object-cover">
+    </div>
+    
+    <nav class="bg-white shadow-sm relative z-10">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-primary">SpeakAI</a>
+                </div>
+                <div class="flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-primary transition-colors">首页</a>
+                    <a href="courses.html" class="text-gray-700 hover:text-primary transition-colors">课程</a>
+                    <a href="practice.html" class="text-primary font-medium hover:underline">练习场</a>
+                    <a href="about.html" class="text-gray-700 hover:text-primary transition-colors">关于我们</a>
+                    <a href="dashboard.html" class="text-primary font-medium hover:underline">我的</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="py-8 bg-white relative z-10">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-8">
+                <a href="index.html" class="text-primary hover:underline flex items-center">
+                    <i class="fa fa-arrow-left mr-2"></i> 返回首页
+                </a>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="flex items-center mb-6">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center text-white text-2xl mr-4">
+                        <i class="fa fa-coffee"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-900">日常寒暄</h1>
+                        <p class="text-gray-600">问候、介绍、闲聊等日常交流场景</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 card-shadow mb-6">
+                    <h2 class="text-lg font-semibold mb-4">场景介绍</h2>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        日常寒暄是英语交流中最基础也是最重要的部分。掌握好日常问候和闲聊技巧，能帮助你更好地融入英语环境，建立良好的人际关系。本练习涵盖打招呼、自我介绍、天气话题、告别等常见场景。
+                    </p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <span class="mr-4"><i class="fa fa-clock mr-1"></i>预计时长：10分钟</span>
+                        <span><i class="fa fa-signal mr-1"></i>难度：初级</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 card-shadow mb-6">
+                    <h2 class="text-lg font-semibold mb-4">对话练习</h2>
+                    <div class="space-y-4">
+                        <div class="bg-gray-100 rounded-lg p-4">
+                            <h3 class="font-medium mb-2">场景一：初次见面</h3>
+                            <div class="space-y-3">
+                                <div class="flex">
+                                    <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white mr-3 flex-shrink-0">A</div>
+                                    <div class="bg-white rounded-lg p-3 shadow-sm">
+                                        <p class="text-gray-700">Hi there! I don't think we've met. I'm Sarah.</p>
+                                    </div>
+                                </div>
+                                <div class="flex justify-end">
+                                    <div class="bg-primary text-white rounded-lg p-3 shadow-sm">
+                                        <p>Nice to meet you, Sarah! I'm Mike. Are you new here?</p>
+                                    </div>
+                                    <div class="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center text-white ml-3 flex-shrink-0">B</div>
+                                </div>
+                                <div class="flex">
+                                    <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white mr-3 flex-shrink-0">A</div>
+                                    <div class="bg-white rounded-lg p-3 shadow-sm">
+                                        <p class="text-gray-700">Yes, I just moved here last week. I'm still getting used to the area.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-100 rounded-lg p-4">
+                            <h3 class="font-medium mb-2">场景二：天气话题</h3>
+                            <div class="space-y-3">
+                                <div class="flex">
+                                    <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white mr-3 flex-shrink-0">A</div>
+                                    <div class="bg-white rounded-lg p-3 shadow-sm">
+                                        <p class="text-gray-700">Beautiful day, isn't it? The sun is finally out!</p>
+                                    </div>
+                                </div>
+                                <div class="flex justify-end">
+                                    <div class="bg-primary text-white rounded-lg p-3 shadow-sm">
+                                        <p>Absolutely! It's been raining for days. Perfect weather for a walk in the park.</p>
+                                    </div>
+                                    <div class="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center text-white ml-3 flex-shrink-0">B</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-100 rounded-lg p-4">
+                            <h3 class="font-medium mb-2">场景三：告别</h3>
+                            <div class="space-y-3">
+                                <div class="flex">
+                                    <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white mr-3 flex-shrink-0">A</div>
+                                    <div class="bg-white rounded-lg p-3 shadow-sm">
+                                        <p class="text-gray-700">Well, I should get going. It was great catching up with you!</p>
+                                    </div>
+                                </div>
+                                <div class="flex justify-end">
+                                    <div class="bg-primary text-white rounded-lg p-3 shadow-sm">
+                                        <p>Same here! Let's do this again soon. Take care!</p>
+                                    </div>
+                                    <div class="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center text-white ml-3 flex-shrink-0">B</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 card-shadow mb-6">
+                    <h2 class="text-lg font-semibold mb-4">常用表达</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <p class="text-gray-700 font-medium mb-1">How's it going?</p>
+                            <p class="text-sm text-gray-500">最近怎么样？</p>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <p class="text-gray-700 font-medium mb-1">Long time no see!</p>
+                            <p class="text-sm text-gray-500">好久不见！</p>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <p class="text-gray-700 font-medium mb-1">What have you been up to?</p>
+                            <p class="text-sm text-gray-500">你最近在忙什么？</p>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <p class="text-gray-700 font-medium mb-1">Take care! / See you later!</p>
+                            <p class="text-sm text-gray-500">保重！/ 回头见！</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                    <button class="flex-1 bg-primary text-white py-3 rounded-lg hover:bg-primary/90 transition-colors font-medium">
+                        <i class="fa fa-microphone mr-2"></i>开始AI对话练习
+                    </button>
+                    <button class="flex-1 border border-gray-300 text-gray-700 py-3 rounded-lg hover:bg-gray-50 transition-colors font-medium">
+                        <i class="fa fa-star-o mr-2"></i>加入收藏
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white py-8 relative z-10">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p>&copy; 2026 SpeakAI. 保留所有权利。</p>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-white hover:text-primary transition-colors"><i class="fa fa-weixin text-xl"></i></a>
+                    <a href="#" class="text-white hover:text-primary transition-colors"><i class="fa fa-weibo text-xl"></i></a>
+                    <a href="#" class="text-white hover:text-primary transition-colors"><i class="fa fa-github text-xl"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

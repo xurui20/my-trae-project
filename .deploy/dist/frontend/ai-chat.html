@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI一对一对话 - SpeakAI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#64748B',
+                        light: '#F1F5F9',
+                        dark: '#1E293B',
+                        success: '#65C18C',
+                        ai: '#10B981'
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .card-shadow {
+                box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            }
+            .message-animation {
+                animation: fadeIn 0.3s ease-in;
+            }
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <div class="fixed inset-0 z-0 opacity-10">
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ai%20chat%20interface%20futuristic%20blue%20technology&image_size=landscape_16_9" alt="背景" class="w-full h-full object-cover">
+    </div>
+    
+    <nav class="bg-white shadow-sm relative z-10">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-primary">SpeakAI</a>
+                </div>
+                <div class="flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-primary transition-colors">首页</a>
+                    <a href="courses.html" class="text-gray-700 hover:text-primary transition-colors">课程</a>
+                    <a href="practice.html" class="text-gray-700 hover:text-primary transition-colors">练习场</a>
+                    <a href="about.html" class="text-gray-700 hover:text-primary transition-colors">关于我们</a>
+                    <a href="dashboard.html" class="text-primary font-medium hover:underline">我的</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="py-8 bg-white relative z-10">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-8">
+                <a href="index.html" class="text-primary hover:underline flex items-center">
+                    <i class="fa fa-arrow-left mr-2"></i> 返回首页
+                </a>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="flex items-center mb-6">
+                    <div class="w-12 h-12 bg-ai rounded-full flex items-center justify-center text-white text-2xl mr-4">
+                        <i class="fa fa-robot"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-900">AI一对一对话</h1>
+                        <p class="text-gray-600">随时随地练习英语口语，获得即时反馈</p>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 rounded-xl p-4 mb-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="font-semibold">对话设置</h2>
+                        <div class="flex space-x-2">
+                            <button class="px-3 py-1 bg-primary text-white text-sm rounded-full">自由对话</button>
+                            <button class="px-3 py-1 bg-gray-200 text-gray-700 text-sm rounded-full hover:bg-gray-300 transition-colors">场景练习</button>
+                            <button class="px-3 py-1 bg-gray-200 text-gray-700 text-sm rounded-full hover:bg-gray-300 transition-colors">纠错模式</button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">对话主题</label>
+                            <select class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary">
+                                <option>日常聊天</option>
+                                <option>商务英语</option>
+                                <option>旅游英语</option>
+                                <option>面试准备</option>
+                                <option>自由话题</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">难度级别</label>
+                            <select class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary">
+                                <option>初级</option>
+                                <option>中级</option>
+                                <option>高级</option>
+                                <option>自动调整</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-gray-200 rounded-xl overflow-hidden card-shadow mb-6">
+                    <div class="bg-gray-50 border-b border-gray-200 p-4">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-ai rounded-full flex items-center justify-center text-white mr-3">
+                                    <i class="fa fa-robot text-sm"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-medium">SpeakAI Assistant</h3>
+                                    <p class="text-xs text-gray-500">在线 | 响应时间: < 1秒</p>
+                                </div>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="text-gray-400 hover:text-gray-600">
+                                    <i class="fa fa-volume-up"></i>
+                                </button>
+                                <button class="text-gray-400 hover:text-gray-600">
+                                    <i class="fa fa-refresh"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="h-96 overflow-y-auto p-4 space-y-4" id="chat-messages">
+                        <!-- AI 消息 -->
+                        <div class="flex message-animation">
+                            <div class="w-8 h-8 bg-ai rounded-full flex items-center justify-center text-white mr-3 flex-shrink-0">
+                                <i class="fa fa-robot text-sm"></i>
+                            </div>
+                            <div class="bg-gray-100 rounded-lg p-3 max-w-[80%]">
+                                <p class="text-gray-700">Hello! I'm your AI English partner. How can I help you practice English today?</p>
+                            </div>
+                        </div>
+                        
+                        <!-- 用户消息 -->
+                        <div class="flex justify-end message-animation">
+                            <div class="bg-primary text-white rounded-lg p-3 max-w-[80%]">
+                                <p>I want to practice daily conversations.</p>
+                            </div>
+                            <div class="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center text-white ml-3 flex-shrink-0">
+                                <i class="fa fa-user text-sm"></i>
+                            </div>
+                        </div>
+                        
+                        <!-- AI 消息 -->
+                        <div class="flex message-animation">
+                            <div class="w-8 h-8 bg-ai rounded-full flex items-center justify-center text-white mr-3 flex-shrink-0">
+                                <i class="fa fa-robot text-sm"></i>
+                            </div>
+                            <div class="bg-gray-100 rounded-lg p-3 max-w-[80%]">
+                                <p class="text-gray-700">Great! Let's start with a simple conversation. How was your day today?</p>
+                                <div class="mt-2 flex flex-wrap gap-2">
+                                    <button class="px-3 py-1 bg-white border border-gray-300 rounded-full text-sm hover:bg-gray-50 transition-colors">It was great, thank you!</button>
+                                    <button class="px-3 py-1 bg-white border border-gray-300 rounded-full text-sm hover:bg-gray-50 transition-colors">It was busy.</button>
+                                    <button class="px-3 py-1 bg-white border border-gray-300 rounded-full text-sm hover:bg-gray-50 transition-colors">Not bad, thanks.</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t border-gray-200 p-4">
+                        <div class="flex space-x-2">
+                            <button class="text-gray-400 hover:text-gray-600">
+                                <i class="fa fa-microphone"></i>
+                            </button>
+                            <button class="text-gray-400 hover:text-gray-600">
+                                <i class="fa fa-paperclip"></i>
+                            </button>
+                            <input type="text" placeholder="Type your message..." class="flex-1 border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary">
+                            <button class="bg-primary text-white rounded-lg px-4 py-2 hover:bg-primary/90 transition-colors">
+                                <i class="fa fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="bg-white border border-gray-200 rounded-lg p-4">
+                        <div class="flex items-center mb-2">
+                            <i class="fa fa-trophy text-yellow-500 mr-2"></i>
+                            <h3 class="font-semibold">今日进度</h3>
+                        </div>
+                        <p class="text-2xl font-bold text-primary">12/30</p>
+                        <p class="text-sm text-gray-500">已完成 40%</p>
+                    </div>
+                    <div class="bg-white border border-gray-200 rounded-lg p-4">
+                        <div class="flex items-center mb-2">
+                            <i class="fa fa-line-chart text-primary mr-2"></i>
+                            <h3 class="font-semibold">连续天数</h3>
+                        </div>
+                        <p class="text-2xl font-bold text-primary">7</p>
+                        <p class="text-sm text-gray-500"> streak</p>
+                    </div>
+                    <div class="bg-white border border-gray-200 rounded-lg p-4">
+                        <div class="flex items-center mb-2">
+                            <i class="fa fa-star text-yellow-500 mr-2"></i>
+                            <h3 class="font-semibold">发音评分</h3>
+                        </div>
+                        <p class="text-2xl font-bold text-primary">92</p>
+                        <p class="text-sm text-gray-500">优秀</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white py-8 relative z-10">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p>&copy; 2026 SpeakAI. 保留所有权利。</p>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-white hover:text-primary transition-colors"><i class="fa fa-weixin text-xl"></i></a>
+                    <a href="#" class="text-white hover:text-primary transition-colors"><i class="fa fa-weibo text-xl"></i></a>
+                    <a href="#" class="text-white hover:text-primary transition-colors"><i class="fa fa-github text-xl"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

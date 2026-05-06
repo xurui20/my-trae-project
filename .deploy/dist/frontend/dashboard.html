@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户后台 - SpeakAI</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 自定义Tailwind配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#64748B',
+                        light: '#F1F5F9',
+                        dark: '#1E293B',
+                        success: '#65C18C'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- 自定义工具类 -->
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .card-shadow {
+                box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- 背景图像 -->
+    <div class="fixed inset-0 z-0 opacity-10">
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=data%20dashboard%20analytics%20modern%20interface%20blue%20theme&image_size=landscape_16_9" alt="背景" class="w-full h-full object-cover">
+    </div>
+    <!-- 导航栏 -->
+    <nav class="bg-white shadow-sm relative z-10">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-primary">SpeakAI</a>
+                </div>
+                <!-- 导航链接 -->
+                <div class="flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-primary transition-colors">首页</a>
+                    <a href="#" class="text-gray-700 hover:text-primary transition-colors">课程</a>
+                    <a href="#" class="text-gray-700 hover:text-primary transition-colors">练习场</a>
+                    <a href="#" class="text-gray-700 hover:text-primary transition-colors">关于我们</a>
+                    <a href="dashboard.html" class="text-primary font-medium hover:underline">我的</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 用户后台 -->
+    <div class="flex min-h-screen relative z-10">
+        <!-- 侧边栏 -->
+        <aside class="w-56 bg-gray-100 border-r border-gray-200 flex flex-col">
+            <!-- 用户信息 -->
+            <div class="p-4 border-b border-gray-200">
+                <div class="flex items-center">
+                    <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white text-xl font-bold">
+                        L
+                    </div>
+                    <div class="ml-3">
+                        <h3 class="font-semibold text-gray-900">爱学英语的路人甲</h3>
+                        <p class="text-sm text-gray-600">英语水平：中级</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 菜单 -->
+            <nav class="flex-1 p-4">
+                <ul class="space-y-2">
+                    <li>
+                        <a href="#" class="flex items-center px-3 py-2 text-gray-700 hover:bg-gray-200 rounded-lg transition-colors">
+                            <i class="fa fa-dashboard w-5 text-center mr-3"></i>
+                            <span>学习概览</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center px-3 py-2 text-gray-700 hover:bg-gray-200 rounded-lg transition-colors">
+                            <i class="fa fa-book w-5 text-center mr-3"></i>
+                            <span>我的课程</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center px-3 py-2 text-gray-700 hover:bg-gray-200 rounded-lg transition-colors">
+                            <i class="fa fa-history w-5 text-center mr-3"></i>
+                            <span>练习记录</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center px-3 py-2 text-gray-700 hover:bg-gray-200 rounded-lg transition-colors">
+                            <i class="fa fa-cog w-5 text-center mr-3"></i>
+                            <span>个人设置</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+        
+        <!-- 主内容区 -->
+        <main class="flex-1 p-6">
+            <!-- 页面标题 -->
+            <h1 class="text-2xl font-bold text-gray-900 mb-6">学习概览</h1>
+            
+            <!-- 数据概览 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <!-- 今日练习时长 -->
+                <div class="bg-white rounded-lg p-6 card-shadow">
+                    <h3 class="text-gray-600 mb-2">今日练习时长</h3>
+                    <div class="flex items-end justify-between">
+                        <div>
+                            <span class="text-3xl font-bold text-gray-900">45</span>
+                            <span class="text-gray-600 ml-1">分钟</span>
+                        </div>
+                        <div class="text-success text-sm">
+                            <i class="fa fa-arrow-up mr-1"></i> 12% 较昨日
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 口语正确率 -->
+                <div class="bg-white rounded-lg p-6 card-shadow">
+                    <h3 class="text-gray-600 mb-2">口语正确率</h3>
+                    <div class="flex items-end justify-between mb-2">
+                        <div>
+                            <span class="text-3xl font-bold text-gray-900">85</span>
+                            <span class="text-gray-600 ml-1">%</span>
+                        </div>
+                        <div class="text-success text-sm">
+                            <i class="fa fa-arrow-up mr-1"></i> 5% 较上周
+                        </div>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div class="bg-success h-2 rounded-full" style="width: 85%"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 最近练习 -->
+            <div class="bg-white rounded-lg p-6 card-shadow mb-8">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">最近练习</h3>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full">
+                        <thead>
+                            <tr class="border-b border-gray-200">
+                                <th class="text-left py-3 px-4 text-sm font-medium text-gray-500">练习时间</th>
+                                <th class="text-left py-3 px-4 text-sm font-medium text-gray-500">练习内容</th>
+                                <th class="text-left py-3 px-4 text-sm font-medium text-gray-500">得分</th>
+                                <th class="text-left py-3 px-4 text-sm font-medium text-gray-500">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-gray-200">
+                                <td class="py-3 px-4 text-sm text-gray-600">2026-04-21 14:30</td>
+                                <td class="py-3 px-4 text-sm text-gray-600">自我介绍练习</td>
+                                <td class="py-3 px-4 text-sm text-gray-600">85分</td>
+                                <td class="py-3 px-4">
+                                    <button class="text-primary hover:underline text-sm">查看详情</button>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-gray-200">
+                                <td class="py-3 px-4 text-sm text-gray-600">2026-04-21 10:15</td>
+                                <td class="py-3 px-4 text-sm text-gray-600">商务会议用语</td>
+                                <td class="py-3 px-4 text-sm text-gray-600">78分</td>
+                                <td class="py-3 px-4">
+                                    <button class="text-primary hover:underline text-sm">查看详情</button>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-gray-200">
+                                <td class="py-3 px-4 text-sm text-gray-600">2026-04-20 16:45</td>
+                                <td class="py-3 px-4 text-sm text-gray-600">餐厅用餐对话</td>
+                                <td class="py-3 px-4 text-sm text-gray-600">92分</td>
+                                <td class="py-3 px-4">
+                                    <button class="text-primary hover:underline text-sm">查看详情</button>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-gray-200">
+                                <td class="py-3 px-4 text-sm text-gray-600">2026-04-20 09:30</td>
+                                <td class="py-3 px-4 text-sm text-gray-600">校园生活交流</td>
+                                <td class="py-3 px-4 text-sm text-gray-600">88分</td>
+                                <td class="py-3 px-4">
+                                    <button class="text-primary hover:underline text-sm">查看详情</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 text-sm text-gray-600">2026-04-19 15:20</td>
+                                <td class="py-3 px-4 text-sm text-gray-600">求职面试准备</td>
+                                <td class="py-3 px-4 text-sm text-gray-600">80分</td>
+                                <td class="py-3 px-4">
+                                    <button class="text-primary hover:underline text-sm">查看详情</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- 学习建议 -->
+            <div class="bg-blue-50 border border-blue-200 rounded-lg p-6">
+                <div class="flex">
+                    <div class="flex-shrink-0">
+                        <i class="fa fa-lightbulb-o text-blue-500 text-xl"></i>
+                    </div>
+                    <div class="ml-4">
+                        <h3 class="text-lg font-medium text-blue-800 mb-2">学习建议</h3>
+                        <p class="text-blue-700">
+                            基于你的练习记录，建议你下次练习「商务英语电话沟通」，这将帮助你提升职场英语能力。
+                            同时，注意加强元音发音的准确性，特别是长元音和双元音的区分。
+                        </p>
+                        <button class="mt-4 text-sm text-blue-600 hover:underline">
+                            查看详细建议
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 底部 -->
+    <footer class="bg-dark text-white py-8 mt-16">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <!-- 版权信息 -->
+                <div class="mb-4 md:mb-0">
+                    <p>&copy; 2026 SpeakAI. 保留所有权利。</p>
+                </div>
+                <!-- 社交图标 -->
+                <div class="flex space-x-4">
+                    <a href="#" class="text-white hover:text-primary transition-colors">
+                        <i class="fa fa-weixin text-xl"></i>
+                    </a>
+                    <a href="#" class="text-white hover:text-primary transition-colors">
+                        <i class="fa fa-weibo text-xl"></i>
+                    </a>
+                    <a href="#" class="text-white hover:text-primary transition-colors">
+                        <i class="fa fa-github text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

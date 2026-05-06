@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>出国旅行练习 - SpeakAI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#64748B',
+                        light: '#F1F5F9',
+                        dark: '#1E293B',
+                        success: '#65C18C'
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .card-shadow {
+                box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <div class="fixed inset-0 z-0 opacity-10">
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=travel%20airport%20tourist%20luggage%20vacation&image_size=landscape_16_9" alt="背景" class="w-full h-full object-cover">
+    </div>
+    
+    <nav class="bg-white shadow-sm relative z-10">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-primary">SpeakAI</a>
+                </div>
+                <div class="flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-primary transition-colors">首页</a>
+                    <a href="courses.html" class="text-gray-700 hover:text-primary transition-colors">课程</a>
+                    <a href="practice.html" class="text-primary font-medium hover:underline">练习场</a>
+                    <a href="about.html" class="text-gray-700 hover:text-primary transition-colors">关于我们</a>
+                    <a href="dashboard.html" class="text-primary font-medium hover:underline">我的</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="py-8 bg-white relative z-10">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-8">
+                <a href="index.html" class="text-primary hover:underline flex items-center">
+                    <i class="fa fa-arrow-left mr-2"></i> 返回首页
+                </a>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="flex items-center mb-6">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center text-white text-2xl mr-4">
+                        <i class="fa fa-plane"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-900">出国旅行</h1>
+                        <p class="text-gray-600">订酒店、问路、购物、机场等旅行场景</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 card-shadow mb-6">
+                    <h2 class="text-lg font-semibold mb-4">场景介绍</h2>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        出国旅行时，英语是最重要的沟通工具。本练习涵盖从机场入境、酒店入住、问路导航、餐厅点餐到购物退税等各个环节，帮助你自信地应对旅行中的各种英语交流场景。
+                    </p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <span class="mr-4"><i class="fa fa-clock mr-1"></i>预计时长：20分钟</span>
+                        <span><i class="fa fa-signal mr-1"></i>难度：中级</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 card-shadow mb-6">
+                    <h2 class="text-lg font-semibold mb-4">对话练习</h2>
+                    <div class="space-y-4">
+                        <div class="bg-gray-100 rounded-lg p-4">
+                            <h3 class="font-medium mb-2">场景一：酒店入住</h3>
+                            <div class="space-y-3">
+                                <div class="flex">
+                                    <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white mr-3 flex-shrink-0">G</div>
+                                    <div class="bg-white rounded-lg p-3 shadow-sm">
+                                        <p class="text-gray-700">Good evening! Welcome to Grand Hotel. Do you have a reservation?</p>
+                                    </div>
+                                </div>
+                                <div class="flex justify-end">
+                                    <div class="bg-primary text-white rounded-lg p-3 shadow-sm">
+                                        <p>Yes, I have a reservation under the name Wang. I booked a double room for three nights.</p>
+                                    </div>
+                                    <div class="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center text-white ml-3 flex-shrink-0">Y</div>
+                                </div>
+                                <div class="flex">
+                                    <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white mr-3 flex-shrink-0">G</div>
+                                    <div class="bg-white rounded-lg p-3 shadow-sm">
+                                        <p class="text-gray-700">Perfect! I found your booking. Could I have your passport, please?</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-100 rounded-lg p-4">
+                            <h3 class="font-medium mb-2">场景二：问路</h3>
+                            <div class="space-y-3">
+                                <div class="flex">
+                                    <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white mr-3 flex-shrink-0">Y</div>
+                                    <div class="bg-white rounded-lg p-3 shadow-sm">
+                                        <p class="text-gray-700">Excuse me, could you tell me how to get to the nearest subway station?</p>
+                                    </div>
+                                </div>
+                                <div class="flex justify-end">
+                                    <div class="bg-primary text-white rounded-lg p-3 shadow-sm">
+                                        <p>Sure! Go straight for two blocks, then turn left at the traffic lights. You'll see the station entrance on your right.</p>
+                                    </div>
+                                    <div class="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center text-white ml-3 flex-shrink-0">L</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-100 rounded-lg p-4">
+                            <h3 class="font-medium mb-2">场景三：购物退税</h3>
+                            <div class="space-y-3">
+                                <div class="flex">
+                                    <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white mr-3 flex-shrink-0">Y</div>
+                                    <div class="bg-white rounded-lg p-3 shadow-sm">
+                                        <p class="text-gray-700">I'd like to buy this bag. Can I get a tax refund?</p>
+                                    </div>
+                                </div>
+                                <div class="flex justify-end">
+                                    <div class="bg-primary text-white rounded-lg p-3 shadow-sm">
+                                        <p>Yes, certainly! The total is $280. I'll need your passport to process the tax refund form.</p>
+                                    </div>
+                                    <div class="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center text-white ml-3 flex-shrink-0">S</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 card-shadow mb-6">
+                    <h2 class="text-lg font-semibold mb-4">常用表达</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <p class="text-gray-700 font-medium mb-1">I have a reservation under...</p>
+                            <p class="text-sm text-gray-500">我用...的名字预订了房间</p>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <p class="text-gray-700 font-medium mb-1">Could you tell me how to get to...?</p>
+                            <p class="text-sm text-gray-500">请问怎么去...？</p>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <p class="text-gray-700 font-medium mb-1">Can I get a tax refund?</p>
+                            <p class="text-sm text-gray-500">我可以退税吗？</p>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <p class="text-gray-700 font-medium mb-1">Do you accept credit cards?</p>
+                            <p class="text-sm text-gray-500">你们接受信用卡吗？</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                    <button class="flex-1 bg-primary text-white py-3 rounded-lg hover:bg-primary/90 transition-colors font-medium">
+                        <i class="fa fa-microphone mr-2"></i>开始AI对话练习
+                    </button>
+                    <button class="flex-1 border border-gray-300 text-gray-700 py-3 rounded-lg hover:bg-gray-50 transition-colors font-medium">
+                        <i class="fa fa-star-o mr-2"></i>加入收藏
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white py-8 relative z-10">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p>&copy; 2026 SpeakAI. 保留所有权利。</p>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-white hover:text-primary transition-colors"><i class="fa fa-weixin text-xl"></i></a>
+                    <a href="#" class="text-white hover:text-primary transition-colors"><i class="fa fa-weibo text-xl"></i></a>
+                    <a href="#" class="text-white hover:text-primary transition-colors"><i class="fa fa-github text-xl"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

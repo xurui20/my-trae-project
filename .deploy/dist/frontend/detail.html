@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>如何进行一次完美的自我介绍 - SpeakAI</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 自定义Tailwind配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#64748B',
+                        light: '#F1F5F9',
+                        dark: '#1E293B',
+                        success: '#65C18C'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- 自定义工具类 -->
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .card-shadow {
+                box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- 背景图像 -->
+    <div class="fixed inset-0 z-0 opacity-10">
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=english%20learning%20materials%20conversation%20practice%20modern%20design&image_size=landscape_16_9" alt="背景" class="w-full h-full object-cover">
+    </div>
+    <!-- 导航栏 -->
+    <nav class="bg-white shadow-sm relative z-10">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-primary">SpeakAI</a>
+                </div>
+                <!-- 导航链接 -->
+                <div class="flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-primary transition-colors">首页</a>
+                    <a href="#" class="text-gray-700 hover:text-primary transition-colors">课程</a>
+                    <a href="#" class="text-gray-700 hover:text-primary transition-colors">练习场</a>
+                    <a href="#" class="text-gray-700 hover:text-primary transition-colors">关于我们</a>
+                    <a href="dashboard.html" class="text-primary font-medium hover:underline">我的</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 详情页面 -->
+    <section class="py-8 bg-white relative z-10">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- 返回导航 -->
+            <div class="mb-8">
+                <a href="index.html" class="text-primary hover:underline flex items-center">
+                    <i class="fa fa-arrow-left mr-2"></i> 返回
+                </a>
+            </div>
+            
+            <!-- 内容标题 -->
+            <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-8 text-center">如何进行一次完美的自我介绍</h1>
+            
+            <!-- 内容主体 -->
+            <div class="max-w-4xl mx-auto">
+                <div class="prose prose-lg max-w-none">
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        自我介绍是我们在社交、面试、演讲等场合中经常需要面对的环节。一个好的自我介绍能够给人留下深刻的印象，为后续的交流奠定良好的基础。
+                    </p>
+                    
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        首先，<span class="text-success font-bold">明确自我介绍的目的</span>。不同场合的自我介绍有不同的侧重点，比如面试时需要突出自己的专业技能和经验，而社交场合则可以更注重个人兴趣和性格特点。
+                    </p>
+                    
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        其次，<span class="text-success font-bold">保持简洁明了</span>。一般来说，自我介绍的时间控制在1-2分钟为宜，过长会让听众感到厌烦。重点突出自己的核心优势和特点，避免过多无关信息。
+                    </p>
+                    
+                    <!-- 对话示例 -->
+                    <div class="bg-gray-100 border border-gray-300 rounded-lg p-4 mb-6">
+                        <h3 class="font-semibold mb-2">对话示例：</h3>
+                        <div class="space-y-3">
+                            <div class="flex">
+                                <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white mr-2 flex-shrink-0">
+                                    A
+                                </div>
+                                <div class="bg-white rounded-lg p-3 shadow-sm">
+                                    <p>你好，我是爱学英语的路人甲，来自北京大学计算机系，主修人工智能专业。</p>
+                                </div>
+                            </div>
+                            <div class="flex justify-end">
+                                <div class="bg-primary text-white rounded-lg p-3 shadow-sm">
+                                    <p>很高兴认识你，爱学英语的路人甲！我是张华，在科技公司工作。</p>
+                                </div>
+                                <div class="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center text-white ml-2 flex-shrink-0">
+                                    B
+                                </div>
+                            </div>
+                            <div class="flex">
+                                <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white mr-2 flex-shrink-0">
+                                    A
+                                </div>
+                                <div class="bg-white rounded-lg p-3 shadow-sm">
+                                    <p>我对机器学习和自然语言处理很感兴趣，希望将来能在AI领域有所建树。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        最后，<span class="text-success font-bold">注意语言表达和肢体语言</span>。保持自信的姿态，语速适中，声音清晰。适当的眼神交流能够增强与听众的互动感，让自我介绍更加生动有力。
+                    </p>
+                </div>
+            </div>
+            
+            <!-- 操作按钮 -->
+            <div class="max-w-4xl mx-auto mt-12 flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                <button class="flex-1 bg-primary text-white py-3 rounded-lg hover:bg-primary/90 active:bg-primary/80 transition-colors font-medium text-center">
+                    开始练习
+                </button>
+                <button class="flex-1 border border-gray-300 text-gray-700 py-3 rounded-lg hover:bg-gray-50 active:bg-gray-100 transition-colors font-medium text-center flex items-center justify-center">
+                    <i class="fa fa-star-o mr-2"></i> 加入收藏
+                </button>
+            </div>
+            
+            <!-- 相关推荐 -->
+            <div class="max-w-4xl mx-auto mt-16">
+                <h2 class="text-xl font-bold text-gray-900 mb-6">相关推荐</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- 推荐1 -->
+                    <div class="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                        <h3 class="font-semibold mb-2">面试常见问题回答技巧</h3>
+                        <p class="text-sm text-gray-600">掌握面试中的常见问题，提升求职成功率</p>
+                    </div>
+                    <!-- 推荐2 -->
+                    <div class="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                        <h3 class="font-semibold mb-2">社交场合的开场白</h3>
+                        <p class="text-sm text-gray-600">学习如何在社交场合中自信地开启对话</p>
+                    </div>
+                    <!-- 推荐3 -->
+                    <div class="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                        <h3 class="font-semibold mb-2">商务会议中的自我介绍</h3>
+                        <p class="text-sm text-gray-600">掌握商务场合的自我介绍技巧，展现专业形象</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部 -->
+    <footer class="bg-dark text-white py-8 mt-16">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <!-- 版权信息 -->
+                <div class="mb-4 md:mb-0">
+                    <p>&copy; 2026 SpeakAI. 保留所有权利。</p>
+                </div>
+                <!-- 社交图标 -->
+                <div class="flex space-x-4">
+                    <a href="#" class="text-white hover:text-primary transition-colors">
+                        <i class="fa fa-weixin text-xl"></i>
+                    </a>
+                    <a href="#" class="text-white hover:text-primary transition-colors">
+                        <i class="fa fa-weibo text-xl"></i>
+                    </a>
+                    <a href="#" class="text-white hover:text-primary transition-colors">
+                        <i class="fa fa-github text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

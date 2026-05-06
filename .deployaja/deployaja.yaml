@@ -1,0 +1,16 @@
+#Stack: static-html
+
+name: SpeakAI
+version: 1.0.0
+description: My awesome application
+container:
+  image: SpeakAI:latest
+  port: 80
+resources:
+  cpu: 500m
+  memory: 512Mi
+  replicas: 1
+env:
+  - name: NODE_ENV
+    value: production
+domain: SpeakAI.deployaja.id

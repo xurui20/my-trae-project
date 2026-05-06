@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>练习场 - SpeakAI</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 自定义Tailwind配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#64748B',
+                        light: '#F1F5F9',
+                        dark: '#1E293B'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- 自定义工具类 -->
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .card-shadow {
+                box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- 背景图像 -->
+    <div class="fixed inset-0 z-0 opacity-10">
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=english%20practice%20conversation%20learning%20interactive&image_size=landscape_16_9" alt="背景" class="w-full h-full object-cover">
+    </div>
+    <!-- 导航栏 -->
+    <nav class="bg-white shadow-sm relative z-10">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-primary">SpeakAI</a>
+                </div>
+                <!-- 导航链接 -->
+                <div class="flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-primary transition-colors">首页</a>
+                    <a href="courses.html" class="text-gray-700 hover:text-primary transition-colors">课程</a>
+                    <a href="practice.html" class="text-primary font-medium hover:underline">练习场</a>
+                    <a href="about.html" class="text-gray-700 hover:text-primary transition-colors">关于我们</a>
+                    <a href="dashboard.html" class="text-primary font-medium hover:underline">我的</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 练习场页面 -->
+    <section class="py-16 bg-white relative z-10">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <h1 class="text-3xl font-bold text-center mb-12">练习场</h1>
+            
+            <!-- 练习分类 -->
+            <div class="flex flex-wrap justify-center mb-12">
+                <button class="px-4 py-2 mx-2 mb-4 bg-primary text-white rounded-full">全部练习</button>
+                <button class="px-4 py-2 mx-2 mb-4 bg-gray-200 text-gray-700 rounded-full hover:bg-gray-300 transition-colors">日常对话</button>
+                <button class="px-4 py-2 mx-2 mb-4 bg-gray-200 text-gray-700 rounded-full hover:bg-gray-300 transition-colors">商务英语</button>
+                <button class="px-4 py-2 mx-2 mb-4 bg-gray-200 text-gray-700 rounded-full hover:bg-gray-300 transition-colors">旅游英语</button>
+                <button class="px-4 py-2 mx-2 mb-4 bg-gray-200 text-gray-700 rounded-full hover:bg-gray-300 transition-colors">面试英语</button>
+            </div>
+            
+            <!-- 练习列表 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 练习卡片 1 -->
+                <a href="practice-campus.html" class="bg-white rounded-xl p-6 card-shadow hover:shadow-lg transition-shadow block">
+                    <div class="text-3xl text-primary mb-4">
+                        <i class="fa fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">校园生活</h3>
+                    <p class="text-gray-600 mb-4">练习校园场景中的英语对话，如课堂交流、社团活动等</p>
+                    <button class="w-full py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">开始练习</button>
+                </a>
+                
+                <!-- 练习卡片 2 -->
+                <a href="detail.html" class="bg-white rounded-xl p-6 card-shadow hover:shadow-lg transition-shadow block">
+                    <div class="text-3xl text-primary mb-4">
+                        <i class="fa fa-briefcase"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">求职面试</h3>
+                    <p class="text-gray-600 mb-4">模拟求职面试场景，提高面试英语表达能力</p>
+                    <button class="w-full py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">开始练习</button>
+                </a>
+                
+                <!-- 练习卡片 3 -->
+                <a href="practice-daily.html" class="bg-white rounded-xl p-6 card-shadow hover:shadow-lg transition-shadow block">
+                    <div class="text-3xl text-primary mb-4">
+                        <i class="fa fa-coffee"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">日常寒暄</h3>
+                    <p class="text-gray-600 mb-4">练习日常生活中的问候、介绍等基本对话</p>
+                    <button class="w-full py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">开始练习</button>
+                </a>
+                
+                <!-- 练习卡片 4 -->
+                <a href="practice-travel.html" class="bg-white rounded-xl p-6 card-shadow hover:shadow-lg transition-shadow block">
+                    <div class="text-3xl text-primary mb-4">
+                        <i class="fa fa-plane"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">出国旅行</h3>
+                    <p class="text-gray-600 mb-4">练习出国旅行中的英语对话，如订酒店、问路等</p>
+                    <button class="w-full py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">开始练习</button>
+                </a>
+                
+                <!-- 练习卡片 5 -->
+                <a href="practice-restaurant.html" class="bg-white rounded-xl p-6 card-shadow hover:shadow-lg transition-shadow block">
+                    <div class="text-3xl text-primary mb-4">
+                        <i class="fa fa-cutlery"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">餐厅用餐</h3>
+                    <p class="text-gray-600 mb-4">练习餐厅用餐场景中的英语对话，如点餐、付账等</p>
+                    <button class="w-full py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">开始练习</button>
+                </a>
+                
+                <!-- 练习卡片 6 -->
+                <a href="practice.html" class="bg-white rounded-xl p-6 card-shadow hover:shadow-lg transition-shadow block">
+                    <div class="text-3xl text-primary mb-4">
+                        <i class="fa fa-phone"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">电话沟通</h3>
+                    <p class="text-gray-600 mb-4">练习电话场景中的英语对话，如预约、咨询等</p>
+                    <button class="w-full py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">开始练习</button>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部 -->
+    <footer class="bg-dark text-white py-8 mt-16">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <!-- 版权信息 -->
+                <div class="mb-4 md:mb-0">
+                    <p>&copy; 2026 SpeakAI. 保留所有权利。</p>
+                </div>
+                <!-- 社交图标 -->
+                <div class="flex space-x-4">
+                    <a href="#" class="text-white hover:text-primary transition-colors">
+                        <i class="fa fa-weixin text-xl"></i>
+                    </a>
+                    <a href="#" class="text-white hover:text-primary transition-colors">
+                        <i class="fa fa-weibo text-xl"></i>
+                    </a>
+                    <a href="#" class="text-white hover:text-primary transition-colors">
+                        <i class="fa fa-github text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

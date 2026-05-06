@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日常英语会话 - SpeakAI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#64748B',
+                        light: '#F1F5F9',
+                        dark: '#1E293B',
+                        success: '#65C18C'
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .card-shadow {
+                box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <div class="fixed inset-0 z-0 opacity-10">
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=people%20talking%20conversation%20english%20learning&image_size=landscape_16_9" alt="背景" class="w-full h-full object-cover">
+    </div>
+    
+    <nav class="bg-white shadow-sm relative z-10">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-primary">SpeakAI</a>
+                </div>
+                <div class="flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-primary transition-colors">首页</a>
+                    <a href="courses.html" class="text-primary font-medium hover:underline">课程</a>
+                    <a href="practice.html" class="text-gray-700 hover:text-primary transition-colors">练习场</a>
+                    <a href="about.html" class="text-gray-700 hover:text-primary transition-colors">关于我们</a>
+                    <a href="dashboard.html" class="text-primary font-medium hover:underline">我的</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="py-8 bg-white relative z-10">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-8">
+                <a href="index.html" class="text-primary hover:underline flex items-center">
+                    <i class="fa fa-arrow-left mr-2"></i> 返回首页
+                </a>
+            </div>
+            
+            <div class="max-w-5xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2">
+                        <div class="bg-gradient-to-r from-green-500 to-emerald-400 rounded-xl h-64 flex items-center justify-center mb-6">
+                            <i class="fa fa-comments text-8xl text-white"></i>
+                        </div>
+                        
+                        <h1 class="text-2xl font-bold text-gray-900 mb-4">日常英语会话</h1>
+                        
+                        <div class="flex items-center space-x-4 mb-6 text-sm text-gray-600">
+                            <span><i class="fa fa-user mr-1"></i>王芳老师</span>
+                            <span><i class="fa fa-clock mr-1"></i>25课时</span>
+                            <span><i class="fa fa-users mr-1"></i>8,120人学习</span>
+                            <span><i class="fa fa-star text-yellow-500 mr-1"></i>4.8分</span>
+                        </div>
+
+                        <div class="bg-white rounded-xl p-6 card-shadow mb-6">
+                            <h2 class="text-lg font-semibold mb-4">课程简介</h2>
+                            <p class="text-gray-700 leading-relaxed mb-4">
+                                本课程聚焦日常生活中的各种交流场景，帮助你掌握最实用的英语会话技巧。从问候寒暄到购物消费，从问路指路到电话沟通，覆盖生活中最常见的20+场景。
+                            </p>
+                            <p class="text-gray-700 leading-relaxed">
+                                通过真实场景模拟和AI对话练习，让你在轻松愉快的氛围中提升口语表达能力，真正做到学以致用。
+                            </p>
+                        </div>
+
+                        <div class="bg-white rounded-xl p-6 card-shadow mb-6">
+                            <h2 class="text-lg font-semibold mb-4">课程大纲</h2>
+                            <div class="space-y-3">
+                                <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                                    <span class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center mr-3 text-sm">1</span>
+                                    <div class="flex-1">
+                                        <h3 class="font-medium">问候与介绍</h3>
+                                        <p class="text-sm text-gray-500">学会各种问候方式和自我介绍</p>
+                                    </div>
+                                    <span class="text-sm text-gray-500">3课时</span>
+                                </div>
+                                <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                                    <span class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center mr-3 text-sm">2</span>
+                                    <div class="flex-1">
+                                        <h3 class="font-medium">购物与消费</h3>
+                                        <p class="text-sm text-gray-500">商场购物、讨价还价、退换货</p>
+                                    </div>
+                                    <span class="text-sm text-gray-500">4课时</span>
+                                </div>
+                                <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                                    <span class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center mr-3 text-sm">3</span>
+                                    <div class="flex-1">
+                                        <h3 class="font-medium">出行与交通</h3>
+                                        <p class="text-sm text-gray-500">问路、打车、乘坐公共交通</p>
+                                    </div>
+                                    <span class="text-sm text-gray-500">4课时</span>
+                                </div>
+                                <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                                    <span class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center mr-3 text-sm">4</span>
+                                    <div class="flex-1">
+                                        <h3 class="font-medium">餐饮与社交</h3>
+                                        <p class="text-sm text-gray-500">餐厅点餐、聚会交流</p>
+                                    </div>
+                                    <span class="text-sm text-gray-500">5课时</span>
+                                </div>
+                                <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                                    <span class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center mr-3 text-sm">5</span>
+                                    <div class="flex-1">
+                                        <h3 class="font-medium">电话与网络沟通</h3>
+                                        <p class="text-sm text-gray-500">电话交流、视频会议</p>
+                                    </div>
+                                    <span class="text-sm text-gray-500">4课时</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-1">
+                        <div class="bg-white rounded-xl p-6 card-shadow sticky top-4">
+                            <div class="text-center mb-6">
+                                <div class="text-4xl font-bold text-primary mb-2">¥129</div>
+                                <p class="text-sm text-gray-500 line-through">原价 ¥259</p>
+                            </div>
+                            
+                            <button class="w-full bg-primary text-white py-3 rounded-lg hover:bg-primary/90 transition-colors font-medium mb-3">
+                                立即购买
+                            </button>
+                            <button class="w-full border border-primary text-primary py-3 rounded-lg hover:bg-primary/10 transition-colors font-medium mb-6">
+                                加入购物车
+                            </button>
+
+                            <div class="border-t border-gray-200 pt-4">
+                                <h3 class="font-medium mb-3">课程特色</h3>
+                                <ul class="space-y-2 text-sm text-gray-600">
+                                    <li class="flex items-center">
+                                        <i class="fa fa-check text-success mr-2"></i>20+真实场景
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fa fa-check text-success mr-2"></i>AI对话练习
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fa fa-check text-success mr-2"></i>发音纠正
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fa fa-check text-success mr-2"></i>永久有效
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fa fa-check text-success mr-2"></i>学习证书
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white py-8 relative z-10">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p>&copy; 2026 SpeakAI. 保留所有权利。</p>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-white hover:text-primary transition-colors"><i class="fa fa-weixin text-xl"></i></a>
+                    <a href="#" class="text-white hover:text-primary transition-colors"><i class="fa fa-weibo text-xl"></i></a>
+                    <a href="#" class="text-white hover:text-primary transition-colors"><i class="fa fa-github text-xl"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

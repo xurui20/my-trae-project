@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>零基础英语入门 - SpeakAI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#64748B',
+                        light: '#F1F5F9',
+                        dark: '#1E293B',
+                        success: '#65C18C'
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .card-shadow {
+                box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <div class="fixed inset-0 z-0 opacity-10">
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=english%20learning%20books%20beginner%20study&image_size=landscape_16_9" alt="背景" class="w-full h-full object-cover">
+    </div>
+    
+    <nav class="bg-white shadow-sm relative z-10">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-primary">SpeakAI</a>
+                </div>
+                <div class="flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-primary transition-colors">首页</a>
+                    <a href="courses.html" class="text-primary font-medium hover:underline">课程</a>
+                    <a href="practice.html" class="text-gray-700 hover:text-primary transition-colors">练习场</a>
+                    <a href="about.html" class="text-gray-700 hover:text-primary transition-colors">关于我们</a>
+                    <a href="dashboard.html" class="text-primary font-medium hover:underline">我的</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="py-8 bg-white relative z-10">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-8">
+                <a href="index.html" class="text-primary hover:underline flex items-center">
+                    <i class="fa fa-arrow-left mr-2"></i> 返回首页
+                </a>
+            </div>
+            
+            <div class="max-w-5xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2">
+                        <div class="bg-gradient-to-r from-primary to-blue-400 rounded-xl h-64 flex items-center justify-center mb-6">
+                            <i class="fa fa-book text-8xl text-white"></i>
+                        </div>
+                        
+                        <h1 class="text-2xl font-bold text-gray-900 mb-4">零基础英语入门</h1>
+                        
+                        <div class="flex items-center space-x-4 mb-6 text-sm text-gray-600">
+                            <span><i class="fa fa-user mr-1"></i>爱学英语的路人甲</span>
+                            <span><i class="fa fa-clock mr-1"></i>20课时</span>
+                            <span><i class="fa fa-users mr-1"></i>5,230人学习</span>
+                            <span><i class="fa fa-star text-yellow-500 mr-1"></i>4.9分</span>
+                        </div>
+
+                        <div class="bg-white rounded-xl p-6 card-shadow mb-6">
+                            <h2 class="text-lg font-semibold mb-4">课程简介</h2>
+                            <p class="text-gray-700 leading-relaxed mb-4">
+                                本课程专为英语零基础学习者设计，从最基础的26个字母发音开始，循序渐进地学习基础语法、常用词汇和日常对话。通过系统的学习，你将能够进行简单的英语交流，为后续的英语学习打下坚实基础。
+                            </p>
+                            <p class="text-gray-700 leading-relaxed">
+                                课程采用AI智能辅助教学，实时纠正发音，帮助你在最短时间内掌握最地道的英语发音。每节课后都有配套练习，确保学习效果。
+                            </p>
+                        </div>
+
+                        <div class="bg-white rounded-xl p-6 card-shadow mb-6">
+                            <h2 class="text-lg font-semibold mb-4">课程大纲</h2>
+                            <div class="space-y-3">
+                                <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                                    <span class="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center mr-3 text-sm">1</span>
+                                    <div class="flex-1">
+                                        <h3 class="font-medium">字母发音与书写</h3>
+                                        <p class="text-sm text-gray-500">学习26个字母的正确发音和书写方式</p>
+                                    </div>
+                                    <span class="text-sm text-gray-500">2课时</span>
+                                </div>
+                                <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                                    <span class="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center mr-3 text-sm">2</span>
+                                    <div class="flex-1">
+                                        <h3 class="font-medium">基础音标学习</h3>
+                                        <p class="text-sm text-gray-500">掌握48个国际音标的发音技巧</p>
+                                    </div>
+                                    <span class="text-sm text-gray-500">4课时</span>
+                                </div>
+                                <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                                    <span class="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center mr-3 text-sm">3</span>
+                                    <div class="flex-1">
+                                        <h3 class="font-medium">基础词汇与句型</h3>
+                                        <p class="text-sm text-gray-500">学习300个常用词汇和基础句型</p>
+                                    </div>
+                                    <span class="text-sm text-gray-500">6课时</span>
+                                </div>
+                                <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                                    <span class="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center mr-3 text-sm">4</span>
+                                    <div class="flex-1">
+                                        <h3 class="font-medium">日常对话练习</h3>
+                                        <p class="text-sm text-gray-500">通过场景对话巩固所学知识</p>
+                                    </div>
+                                    <span class="text-sm text-gray-500">8课时</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-1">
+                        <div class="bg-white rounded-xl p-6 card-shadow sticky top-4">
+                            <div class="text-center mb-6">
+                                <div class="text-4xl font-bold text-primary mb-2">¥99</div>
+                                <p class="text-sm text-gray-500 line-through">原价 ¥199</p>
+                            </div>
+                            
+                            <button class="w-full bg-primary text-white py-3 rounded-lg hover:bg-primary/90 transition-colors font-medium mb-3">
+                                立即购买
+                            </button>
+                            <button class="w-full border border-primary text-primary py-3 rounded-lg hover:bg-primary/10 transition-colors font-medium mb-6">
+                                加入购物车
+                            </button>
+
+                            <div class="border-t border-gray-200 pt-4">
+                                <h3 class="font-medium mb-3">课程特色</h3>
+                                <ul class="space-y-2 text-sm text-gray-600">
+                                    <li class="flex items-center">
+                                        <i class="fa fa-check text-success mr-2"></i>AI智能纠音
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fa fa-check text-success mr-2"></i>永久有效
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fa fa-check text-success mr-2"></i>配套练习
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fa fa-check text-success mr-2"></i>学习证书
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fa fa-check text-success mr-2"></i>老师答疑
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white py-8 relative z-10">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p>&copy; 2026 SpeakAI. 保留所有权利。</p>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-white hover:text-primary transition-colors"><i class="fa fa-weixin text-xl"></i></a>
+                    <a href="#" class="text-white hover:text-primary transition-colors"><i class="fa fa-weibo text-xl"></i></a>
+                    <a href="#" class="text-white hover:text-primary transition-colors"><i class="fa fa-github text-xl"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
