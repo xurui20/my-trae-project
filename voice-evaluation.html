@@ -100,23 +100,23 @@
                         <div class="bg-white border border-gray-200 rounded-xl p-4 card-shadow mb-6">
                             <h2 class="font-semibold mb-4">选择练习模板</h2>
                             <div class="space-y-3">
-                                <div class="p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                                <div class="p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors template-item" data-template="greeting">
                                     <h3 class="font-medium">日常问候</h3>
                                     <p class="text-sm text-gray-600">Hello, how are you today?</p>
                                 </div>
-                                <div class="p-3 border border-primary rounded-lg bg-primary/5 cursor-pointer">
+                                <div class="p-3 border border-primary rounded-lg bg-primary/5 cursor-pointer template-item" data-template="intro">
                                     <h3 class="font-medium text-primary">自我介绍</h3>
                                     <p class="text-sm text-gray-600">My name is John. I'm from China.</p>
                                 </div>
-                                <div class="p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                                <div class="p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors template-item" data-template="shopping">
                                     <h3 class="font-medium">购物对话</h3>
                                     <p class="text-sm text-gray-600">How much is this? Do you have a discount?</p>
                                 </div>
-                                <div class="p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                                <div class="p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors template-item" data-template="restaurant">
                                     <h3 class="font-medium">餐厅点餐</h3>
                                     <p class="text-sm text-gray-600">I'd like to order a hamburger and fries.</p>
                                 </div>
-                                <div class="p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                                <div class="p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors template-item" data-template="interview">
                                     <h3 class="font-medium">面试问答</h3>
                                     <p class="text-sm text-gray-600">Why do you want to work for our company?</p>
                                 </div>
@@ -146,7 +146,7 @@
                     <div class="lg:col-span-2">
                         <div class="bg-white border border-gray-200 rounded-xl p-6 card-shadow mb-6">
                             <h2 class="font-semibold mb-4">请朗读以下内容</h2>
-                            <div class="bg-gray-50 rounded-lg p-4 mb-6">
+                            <div class="bg-gray-50 rounded-lg p-4 mb-6" id="practice-text">
                                 <p class="text-lg">My name is John. I'm from China. I study computer science at university. In my free time, I like reading books and playing basketball. I'm learning English because I want to study abroad in the future.</p>
                             </div>
                             
@@ -246,6 +246,131 @@
     </footer>
 
     <script>
+        const templates = {
+            greeting: {
+                text: "Hello, how are you today? I'm doing well, thank you. The weather is really nice. Would you like to go for a walk later?",
+                score: 88,
+                pronunciation: 85,
+                fluency: 92,
+                tips: [
+                    { type: "发音建议", status: "良好", text: "发音清晰，注意 'weather' 的正确发音。" },
+                    { type: "语调建议", status: "良好", text: "语调自然，问句结尾升调正确。" },
+                    { type: "词汇建议", status: "良好", text: "词汇使用恰当，继续保持。" }
+                ]
+            },
+            intro: {
+                text: "My name is John. I'm from China. I study computer science at university. In my free time, I like reading books and playing basketball. I'm learning English because I want to study abroad in the future.",
+                score: 92,
+                pronunciation: 94,
+                fluency: 90,
+                tips: [
+                    { type: "发音建议", status: "良好", text: "你的发音整体很好，注意 'university' 的重音位置。" },
+                    { type: "语调建议", status: "待改进", text: "建议在句子结尾时适当降低语调，使对话更自然。" },
+                    { type: "词汇建议", status: "良好", text: "词汇使用恰当，建议增加一些连接词使表达更流畅。" }
+                ]
+            },
+            shopping: {
+                text: "Excuse me, how much is this T-shirt? Do you have it in a larger size? Can I get a discount if I buy two? Where is the fitting room?",
+                score: 85,
+                pronunciation: 82,
+                fluency: 88,
+                tips: [
+                    { type: "发音建议", status: "待改进", text: "'T-shirt' 的发音需要注意，不要读成 'tea-shirt'。" },
+                    { type: "语调建议", status: "良好", text: "购物场景的问句语调很准确。" },
+                    { type: "词汇建议", status: "良好", text: "使用了合适的购物相关词汇。" }
+                ]
+            },
+            restaurant: {
+                text: "I'd like to order a hamburger and fries, please. Can I have a medium Coke with that? Could you make the fries extra crispy? Thank you very much!",
+                score: 90,
+                pronunciation: 88,
+                fluency: 93,
+                tips: [
+                    { type: "发音建议", status: "良好", text: "'hamburger' 的发音很标准。" },
+                    { type: "语调建议", status: "良好", text: "点餐时的语气很礼貌自然。" },
+                    { type: "词汇建议", status: "良好", text: "使用了丰富的餐厅用语。" }
+                ]
+            },
+            interview: {
+                text: "Why do you want to work for our company? What are your greatest strengths? Where do you see yourself in five years? Thank you for this opportunity.",
+                score: 87,
+                pronunciation: 86,
+                fluency: 89,
+                tips: [
+                    { type: "发音建议", status: "良好", text: "面试相关词汇发音准确。" },
+                    { type: "语调建议", status: "待改进", text: "回答问题时可以更自信一些，语调平稳。" },
+                    { type: "词汇建议", status: "良好", text: "使用了专业的面试用语。" }
+                ]
+            }
+        };
+
+        const templateItems = document.querySelectorAll('.template-item');
+        const practiceText = document.getElementById('practice-text');
+        const resultContainer = document.querySelector('.bg-white.border.border-gray-200.rounded-xl.p-6.card-shadow:last-child');
+        
+        templateItems.forEach(item => {
+            item.addEventListener('click', function() {
+                // 移除所有选中状态
+                templateItems.forEach(t => {
+                    t.classList.remove('border-primary', 'bg-primary/5');
+                    t.querySelector('h3').classList.remove('text-primary');
+                });
+                
+                // 添加当前选中状态
+                this.classList.add('border-primary', 'bg-primary/5');
+                this.querySelector('h3').classList.add('text-primary');
+                
+                // 更新练习文本
+                const templateKey = this.getAttribute('data-template');
+                const template = templates[templateKey];
+                practiceText.innerHTML = `<p class="text-lg">${template.text}</p>`;
+                
+                // 更新评分结果
+                updateResults(template);
+            });
+        });
+
+        function updateResults(template) {
+            resultContainer.innerHTML = `
+                <h2 class="font-semibold mb-4">评测结果</h2>
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <p class="text-sm text-gray-600">总体评分</p>
+                        <div class="flex items-end">
+                            <span class="text-4xl font-bold text-primary">${template.score}</span>
+                            <span class="text-gray-600 ml-2">/ 100</span>
+                        </div>
+                        <p class="text-sm text-success">${template.score >= 90 ? '优秀' : template.score >= 80 ? '良好' : '合格'}</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-sm text-gray-600">发音准确度</p>
+                        <p class="font-medium">${template.pronunciation}%</p>
+                        <p class="text-sm text-gray-600">流利度</p>
+                        <p class="font-medium">${template.fluency}%</p>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    ${template.tips.map(tip => `
+                        <div class="p-3 border border-gray-200 rounded-lg">
+                            <div class="flex items-center mb-2">
+                                <span class="w-32 text-sm text-gray-600">${tip.type}</span>
+                                <span class="px-2 py-1 ${tip.status === '良好' ? 'bg-success/20 text-success' : 'bg-warning/20 text-warning'} text-xs rounded-full">${tip.status}</span>
+                            </div>
+                            <p class="text-sm">${tip.text}</p>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="mt-6 flex space-x-4">
+                    <button class="flex-1 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+                        <i class="fa fa-repeat mr-2"></i> 重新录制
+                    </button>
+                    <button class="flex-1 py-2 border border-primary text-primary rounded-lg hover:bg-primary/5 transition-colors">
+                        <i class="fa fa-download mr-2"></i> 导出报告
+                    </button>
+                </div>
+            `;
+        }
+
         document.getElementById('record-button').addEventListener('click', function() {
             document.getElementById('recording-indicator').classList.remove('hidden');
         });

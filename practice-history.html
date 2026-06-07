@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>练习记录 - SpeakAI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#64748B',
+                        light: '#F1F5F9',
+                        dark: '#1E293B',
+                        success: '#65C18C',
+                        warning: '#F59E0B',
+                        danger: '#EF4444'
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .card-shadow {
+                box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            }
+            .stat-card {
+                transition: all 0.3s ease;
+            }
+            .stat-card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 8px 12px rgba(0,0,0,0.1);
+            }
+            .badge-active {
+                opacity: 1;
+            }
+            .badge-inactive {
+                opacity: 0.4;
+                filter: grayscale(1);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <nav class="bg-white shadow-sm">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between h-16 items-center">
+                <a href="index.html" class="text-2xl font-bold text-primary">SpeakAI</a>
+                <div class="flex items-center space-x-6">
+                    <a href="index.html" class="text-gray-700 hover:text-primary">首页</a>
+                    <a href="courses.html" class="text-gray-700 hover:text-primary">课程</a>
+                    <a href="practice.html" class="text-gray-700 hover:text-primary">练习场</a>
+                    <a href="about.html" class="text-gray-700 hover:text-primary">关于我们</a>
+                </div>
+                <div class="flex items-center space-x-3" id="userActions"></div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="flex min-h-screen">
+        <aside class="w-56 bg-gray-100 border-r border-gray-200 flex flex-col">
+            <div class="p-4 border-b border-gray-200">
+                <div class="flex items-center">
+                    <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white text-xl font-bold">
+                        L
+                    </div>
+                    <div class="ml-3">
+                        <h3 class="font-semibold text-gray-900">爱学英语的路人甲</h3>
+                        <p class="text-sm text-gray-600">英语水平：中级</p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="flex-1 p-4">
+                <ul class="space-y-2">
+                    <li>
+                        <a href="dashboard.html" class="flex items-center px-3 py-2 text-gray-700 hover:bg-gray-200 rounded-lg transition-colors">
+                            <i class="fa fa-dashboard w-5 text-center mr-3"></i>
+                            <span>学习概览</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="my-courses.html" class="flex items-center px-3 py-2 text-gray-700 hover:bg-gray-200 rounded-lg transition-colors">
+                            <i class="fa fa-book w-5 text-center mr-3"></i>
+                            <span>我的课程</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="practice-history.html" class="flex items-center px-3 py-2 bg-primary text-white rounded-lg">
+                            <i class="fa fa-history w-5 text-center mr-3"></i>
+                            <span>练习记录</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="analytics.html" class="flex items-center px-3 py-2 text-gray-700 hover:bg-gray-200 rounded-lg transition-colors">
+                            <i class="fa fa-bar-chart w-5 text-center mr-3"></i>
+                            <span>学习数据</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="settings.html" class="flex items-center px-3 py-2 text-gray-700 hover:bg-gray-200 rounded-lg transition-colors">
+                            <i class="fa fa-cog w-5 text-center mr-3"></i>
+                            <span>个人设置</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+        
+        <main class="flex-1 p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h1 class="text-2xl font-bold text-gray-900">练习记录</h1>
+                <button onclick="exportRecords()" class="flex items-center px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+                    <i class="fa fa-download mr-2"></i>导出记录
+                </button>
+            </div>
+            
+            <!-- 统计概览 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                <div class="stat-card bg-white rounded-xl p-5 card-shadow">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">总练习次数</p>
+                            <p class="text-3xl font-bold text-primary">156</p>
+                        </div>
+                        <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
+                            <i class="fa fa-check-circle text-primary text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card bg-white rounded-xl p-5 card-shadow">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">总练习时长</p>
+                            <p class="text-3xl font-bold text-success">32小时</p>
+                        </div>
+                        <div class="w-12 h-12 bg-success/10 rounded-full flex items-center justify-center">
+                            <i class="fa fa-clock-o text-success text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card bg-white rounded-xl p-5 card-shadow">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">平均正确率</p>
+                            <p class="text-3xl font-bold text-primary">85%</p>
+                        </div>
+                        <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
+                            <i class="fa fa-target text-primary text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card bg-white rounded-xl p-5 card-shadow">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">连续打卡</p>
+                            <p class="text-3xl font-bold text-warning">7天</p>
+                        </div>
+                        <div class="w-12 h-12 bg-warning/10 rounded-full flex items-center justify-center">
+                            <i class="fa fa-fire text-warning text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 成就徽章 -->
+            <div class="bg-white rounded-xl p-5 card-shadow mb-6">
+                <h3 class="font-semibold mb-4 flex items-center">
+                    <i class="fa fa-trophy text-yellow-500 mr-2"></i>学习成就
+                </h3>
+                <div class="flex flex-wrap gap-4">
+                    <div class="flex flex-col items-center p-3 bg-gray-50 rounded-xl">
+                        <div class="text-3xl mb-1">🔥</div>
+                        <span class="text-xs text-gray-600">连续7天</span>
+                    </div>
+                    <div class="flex flex-col items-center p-3 bg-gray-50 rounded-xl">
+                        <div class="text-3xl mb-1">📚</div>
+                        <span class="text-xs text-gray-600">学习达人</span>
+                    </div>
+                    <div class="flex flex-col items-center p-3 bg-gray-50 rounded-xl">
+                        <div class="text-3xl mb-1">🎯</div>
+                        <span class="text-xs text-gray-600">精准发音</span>
+                    </div>
+                    <div class="flex flex-col items-center p-3 bg-gray-50 rounded-xl opacity-50">
+                        <div class="text-3xl mb-1">💬</div>
+                        <span class="text-xs text-gray-400">口语高手</span>
+                    </div>
+                    <div class="flex flex-col items-center p-3 bg-gray-50 rounded-xl opacity-50">
+                        <div class="text-3xl mb-1">🏆</div>
+                        <span class="text-xs text-gray-400">全能学霸</span>
+                    </div>
+                    <div class="flex flex-col items-center p-3 bg-gray-50 rounded-xl opacity-50">
+                        <div class="text-3xl mb-1">⭐</div>
+                        <span class="text-xs text-gray-400">完美课程</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 学习日历和图表 -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                <!-- 学习日历 -->
+                <div class="bg-white rounded-xl p-5 card-shadow">
+                    <h3 class="font-semibold mb-4 flex items-center">
+                        <i class="fa fa-calendar text-primary mr-2"></i>学习日历
+                    </h3>
+                    <div class="grid grid-cols-7 gap-1 mb-2">
+                        <div class="text-center text-xs text-gray-500">日</div>
+                        <div class="text-center text-xs text-gray-500">一</div>
+                        <div class="text-center text-xs text-gray-500">二</div>
+                        <div class="text-center text-xs text-gray-500">三</div>
+                        <div class="text-center text-xs text-gray-500">四</div>
+                        <div class="text-center text-xs text-gray-500">五</div>
+                        <div class="text-center text-xs text-gray-500">六</div>
+                    </div>
+                    <div class="grid grid-cols-7 gap-1">
+                        <div class="h-8"></div>
+                        <div class="h-8"></div>
+                        <div class="h-8"></div>
+                        <div class="h-8"></div>
+                        <div class="h-8"></div>
+                        <div class="h-8 flex items-center justify-center text-sm text-gray-600">1</div>
+                        <div class="h-8 flex items-center justify-center text-sm text-gray-600">2</div>
+                        <div class="h-8 flex items-center justify-center text-sm text-gray-600">3</div>
+                        <div class="h-8 flex items-center justify-center text-sm text-gray-600">4</div>
+                        <div class="h-8 flex items-center justify-center text-sm text-gray-600">5</div>
+                        <div class="h-8 flex items-center justify-center text-sm text-gray-600">6</div>
+                        <div class="h-8 flex items-center justify-center bg-success/20 text-success rounded-full text-sm">7</div>
+                        <div class="h-8 flex items-center justify-center bg-success/20 text-success rounded-full text-sm">8</div>
+                        <div class="h-8 flex items-center justify-center bg-success/20 text-success rounded-full text-sm">9</div>
+                        <div class="h-8 flex items-center justify-center bg-success/20 text-success rounded-full text-sm">10</div>
+                        <div class="h-8 flex items-center justify-center bg-success/20 text-success rounded-full text-sm">11</div>
+                        <div class="h-8 flex items-center justify-center bg-success/20 text-success rounded-full text-sm">12</div>
+                        <div class="h-8 flex items-center justify-center bg-success/20 text-success rounded-full text-sm">13</div>
+                        <div class="h-8 flex items-center justify-center bg-success/30 text-success font-semibold rounded-full text-sm">14</div>
+                        <div class="h-8 flex items-center justify-center text-sm text-gray-600">15</div>
+                        <div class="h-8 flex items-center justify-center text-sm text-gray-600">16</div>
+                        <div class="h-8 flex items-center justify-center text-sm text-gray-600">17</div>
+                        <div class="h-8 flex items-center justify-center text-sm text-gray-600">18</div>
+                        <div class="h-8 flex items-center justify-center text-sm text-gray-600">19</div>
+                        <div class="h-8 flex items-center justify-center text-sm text-gray-600">20</div>
+                        <div class="h-8 flex items-center justify-center text-sm text-gray-600">21</div>
+                        <div class="h-8 flex items-center justify-center text-sm text-gray-600">22</div>
+                        <div class="h-8 flex items-center justify-center text-sm text-gray-600">23</div>
+                        <div class="h-8 flex items-center justify-center text-sm text-gray-600">24</div>
+                        <div class="h-8 flex items-center justify-center text-sm text-gray-600">25</div>
+                        <div class="h-8 flex items-center justify-center text-sm text-gray-600">26</div>
+                        <div class="h-8 flex items-center justify-center text-sm text-gray-600">27</div>
+                        <div class="h-8 flex items-center justify-center text-sm text-gray-600">28</div>
+                        <div class="h-8 flex items-center justify-center text-sm text-gray-600">29</div>
+                        <div class="h-8 flex items-center justify-center text-sm text-gray-600">30</div>
+                    </div>
+                    <div class="flex items-center justify-end mt-3 text-xs text-gray-500">
+                        <span class="flex items-center mr-4">
+                            <span class="w-3 h-3 bg-success/20 rounded-full mr-1"></span>已练习
+                        </span>
+                        <span class="flex items-center">
+                            <span class="w-3 h-3 bg-success/30 rounded-full mr-1"></span>今日
+                        </span>
+                    </div>
+                </div>
+
+                <!-- 练习趋势图 -->
+                <div class="bg-white rounded-xl p-5 card-shadow">
+                    <h3 class="font-semibold mb-4 flex items-center">
+                        <i class="fa fa-line-chart text-primary mr-2"></i>学习趋势
+                    </h3>
+                    <div class="flex items-end justify-between h-32 gap-4">
+                        <div class="flex flex-col items-center flex-1">
+                            <div class="w-full bg-blue-500 rounded-t" style="height: 60px;"></div>
+                            <span class="text-xs text-gray-500 mt-2">周一</span>
+                        </div>
+                        <div class="flex flex-col items-center flex-1">
+                            <div class="w-full bg-blue-400 rounded-t" style="height: 80px;"></div>
+                            <span class="text-xs text-gray-500 mt-2">周二</span>
+                        </div>
+                        <div class="flex flex-col items-center flex-1">
+                            <div class="w-full bg-blue-300 rounded-t" style="height: 45px;"></div>
+                            <span class="text-xs text-gray-500 mt-2">周三</span>
+                        </div>
+                        <div class="flex flex-col items-center flex-1">
+                            <div class="w-full bg-blue-500 rounded-t" style="height: 95px;"></div>
+                            <span class="text-xs text-gray-500 mt-2">周四</span>
+                        </div>
+                        <div class="flex flex-col items-center flex-1">
+                            <div class="w-full bg-blue-400 rounded-t" style="height: 70px;"></div>
+                            <span class="text-xs text-gray-500 mt-2">周五</span>
+                        </div>
+                        <div class="flex flex-col items-center flex-1">
+                            <div class="w-full bg-blue-300 rounded-t" style="height: 55px;"></div>
+                            <span class="text-xs text-gray-500 mt-2">周六</span>
+                        </div>
+                        <div class="flex flex-col items-center flex-1">
+                            <div class="w-full bg-green-500 rounded-t" style="height: 100px;"></div>
+                            <span class="text-xs text-gray-500 mt-2">周日</span>
+                        </div>
+                    </div>
+                    <div class="text-xs text-gray-500 text-center mt-2">最近7天练习时长（分钟）</div>
+                </div>
+            </div>
+
+            <!-- 筛选功能 -->
+            <div class="bg-white rounded-xl p-4 card-shadow mb-6">
+                <div class="flex flex-wrap gap-4 items-center">
+                    <div>
+                        <label class="text-sm text-gray-600 mr-2">时间范围:</label>
+                        <select id="timeFilter" class="border border-gray-300 rounded-lg px-3 py-1.5 text-sm">
+                            <option value="today">今日</option>
+                            <option value="week">本周</option>
+                            <option value="month" selected>本月</option>
+                            <option value="all">全部</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-sm text-gray-600 mr-2">练习类型:</label>
+                        <select id="typeFilter" class="border border-gray-300 rounded-lg px-3 py-1.5 text-sm">
+                            <option value="all" selected>全部类型</option>
+                            <option value="ai">AI对话练习</option>
+                            <option value="pronunciation">发音练习</option>
+                            <option value="dialogue">场景对话</option>
+                            <option value="listening">听力练习</option>
+                            <option value="course">课程学习</option>
+                        </select>
+                    </div>
+                    <button onclick="filterRecords()" class="px-4 py-1.5 bg-primary text-white rounded-lg text-sm hover:bg-primary/90">
+                        筛选
+                    </button>
+                    <button onclick="clearFilter()" class="px-4 py-1.5 bg-gray-200 text-gray-700 rounded-lg text-sm hover:bg-gray-300">
+                        重置
+                    </button>
+                </div>
+            </div>
+
+            <!-- 详细记录 -->
+            <div class="bg-white rounded-xl p-5 card-shadow">
+                <h3 class="font-semibold mb-4">练习记录</h3>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full">
+                        <thead>
+                            <tr class="border-b border-gray-200 bg-gray-50">
+                                <th class="text-left py-3 px-4 text-sm font-medium text-gray-500">日期</th>
+                                <th class="text-left py-3 px-4 text-sm font-medium text-gray-500">练习类型</th>
+                                <th class="text-left py-3 px-4 text-sm font-medium text-gray-500">时长</th>
+                                <th class="text-left py-3 px-4 text-sm font-medium text-gray-500">得分</th>
+                                <th class="text-left py-3 px-4 text-sm font-medium text-gray-500">评价</th>
+                                <th class="text-left py-3 px-4 text-sm font-medium text-gray-500">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-gray-100 hover:bg-gray-50">
+                                <td class="py-3 px-4 text-sm text-gray-600">2026-06-14 14:30</td>
+                                <td class="py-3 px-4 text-sm text-gray-600">
+                                    <span class="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs">AI对话练习</span>
+                                </td>
+                                <td class="py-3 px-4 text-sm text-gray-600">25分钟</td>
+                                <td class="py-3 px-4">
+                                    <span class="px-2 py-1 bg-green-100 text-green-700 rounded text-sm font-medium">92分</span>
+                                </td>
+                                <td class="py-3 px-4 text-sm text-gray-600">
+                                    <div class="flex items-center">
+                                        <i class="fa fa-star text-yellow-400"></i>
+                                        <i class="fa fa-star text-yellow-400"></i>
+                                        <i class="fa fa-star text-yellow-400"></i>
+                                        <i class="fa fa-star text-yellow-400"></i>
+                                        <i class="fa fa-star-half-o text-yellow-400"></i>
+                                    </div>
+                                </td>
+                                <td class="py-3 px-4">
+                                    <button onclick="showDetail(1)" class="text-primary hover:underline text-sm">查看详情</button>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-gray-100 hover:bg-gray-50">
+                                <td class="py-3 px-4 text-sm text-gray-600">2026-06-13 16:45</td>
+                                <td class="py-3 px-4 text-sm text-gray-600">
+                                    <span class="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">发音练习</span>
+                                </td>
+                                <td class="py-3 px-4 text-sm text-gray-600">15分钟</td>
+                                <td class="py-3 px-4">
+                                    <span class="px-2 py-1 bg-green-100 text-green-700 rounded text-sm font-medium">88分</span>
+                                </td>
+                                <td class="py-3 px-4 text-sm text-gray-600">
+                                    <div class="flex items-center">
+                                        <i class="fa fa-star text-yellow-400"></i>
+                                        <i class="fa fa-star text-yellow-400"></i>
+                                        <i class="fa fa-star text-yellow-400"></i>
+                                        <i class="fa fa-star text-yellow-400"></i>
+                                        <i class="fa fa-star-o text-gray-300"></i>
+                                    </div>
+                                </td>
+                                <td class="py-3 px-4">
+                                    <button onclick="showDetail(2)" class="text-primary hover:underline text-sm">查看详情</button>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-gray-100 hover:bg-gray-50">
+                                <td class="py-3 px-4 text-sm text-gray-600">2026-06-12 10:20</td>
+                                <td class="py-3 px-4 text-sm text-gray-600">
+                                    <span class="px-2 py-1 bg-purple-100 text-purple-700 rounded text-xs">场景对话</span>
+                                </td>
+                                <td class="py-3 px-4 text-sm text-gray-600">30分钟</td>
+                                <td class="py-3 px-4">
+                                    <span class="px-2 py-1 bg-yellow-100 text-yellow-700 rounded text-sm font-medium">78分</span>
+                                </td>
+                                <td class="py-3 px-4 text-sm text-gray-600">
+                                    <div class="flex items-center">
+                                        <i class="fa fa-star text-yellow-400"></i>
+                                        <i class="fa fa-star text-yellow-400"></i>
+                                        <i class="fa fa-star text-yellow-400"></i>
+                                        <i class="fa fa-star-half-o text-yellow-400"></i>
+                                        <i class="fa fa-star-o text-gray-300"></i>
+                                    </div>
+                                </td>
+                                <td class="py-3 px-4">
+                                    <button onclick="showDetail(3)" class="text-primary hover:underline text-sm">查看详情</button>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-gray-100 hover:bg-gray-50">
+                                <td class="py-3 px-4 text-sm text-gray-600">2026-06-11 15:00</td>
+                                <td class="py-3 px-4 text-sm text-gray-600">
+                                    <span class="px-2 py-1 bg-orange-100 text-orange-700 rounded text-xs">听力练习</span>
+                                </td>
+                                <td class="py-3 px-4 text-sm text-gray-600">20分钟</td>
+                                <td class="py-3 px-4">
+                                    <span class="px-2 py-1 bg-green-100 text-green-700 rounded text-sm font-medium">85分</span>
+                                </td>
+                                <td class="py-3 px-4 text-sm text-gray-600">
+                                    <div class="flex items-center">
+                                        <i class="fa fa-star text-yellow-400"></i>
+                                        <i class="fa fa-star text-yellow-400"></i>
+                                        <i class="fa fa-star text-yellow-400"></i>
+                                        <i class="fa fa-star text-yellow-400"></i>
+                                        <i class="fa fa-star-o text-gray-300"></i>
+                                    </div>
+                                </td>
+                                <td class="py-3 px-4">
+                                    <button onclick="showDetail(4)" class="text-primary hover:underline text-sm">查看详情</button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-3 px-4 text-sm text-gray-600">2026-06-10 11:30</td>
+                                <td class="py-3 px-4 text-sm text-gray-600">
+                                    <span class="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs">AI对话练习</span>
+                                </td>
+                                <td class="py-3 px-4 text-sm text-gray-600">35分钟</td>
+                                <td class="py-3 px-4">
+                                    <span class="px-2 py-1 bg-green-100 text-green-700 rounded text-sm font-medium">90分</span>
+                                </td>
+                                <td class="py-3 px-4 text-sm text-gray-600">
+                                    <div class="flex items-center">
+                                        <i class="fa fa-star text-yellow-400"></i>
+                                        <i class="fa fa-star text-yellow-400"></i>
+                                        <i class="fa fa-star text-yellow-400"></i>
+                                        <i class="fa fa-star text-yellow-400"></i>
+                                        <i class="fa fa-star-o text-gray-300"></i>
+                                    </div>
+                                </td>
+                                <td class="py-3 px-4">
+                                    <button onclick="showDetail(5)" class="text-primary hover:underline text-sm">查看详情</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="mt-4 flex justify-center">
+                    <nav class="flex space-x-1">
+                        <button class="px-3 py-1.5 border border-gray-300 rounded-lg text-sm hover:bg-gray-100">上一页</button>
+                        <button class="px-3 py-1.5 bg-primary text-white rounded-lg text-sm">1</button>
+                        <button class="px-3 py-1.5 border border-gray-300 rounded-lg text-sm hover:bg-gray-100">2</button>
+                        <button class="px-3 py-1.5 border border-gray-300 rounded-lg text-sm hover:bg-gray-100">3</button>
+                        <button class="px-3 py-1.5 border border-gray-300 rounded-lg text-sm hover:bg-gray-100">...</button>
+                        <button class="px-3 py-1.5 border border-gray-300 rounded-lg text-sm hover:bg-gray-100">12</button>
+                        <button class="px-3 py-1.5 border border-gray-300 rounded-lg text-sm hover:bg-gray-100">下一页</button>
+                    </nav>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 详情弹窗 -->
+    <div id="detailModal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl p-6 w-full max-w-md mx-4">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-semibold">练习详情</h3>
+                <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600">
+                    <i class="fa fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <label class="text-sm text-gray-500">练习类型</label>
+                    <p class="text-gray-900 font-medium">AI对话练习</p>
+                </div>
+                <div>
+                    <label class="text-sm text-gray-500">练习时间</label>
+                    <p class="text-gray-900">2026-06-14 14:30</p>
+                </div>
+                <div>
+                    <label class="text-sm text-gray-500">练习时长</label>
+                    <p class="text-gray-900">25分钟</p>
+                </div>
+                <div>
+                    <label class="text-sm text-gray-500">得分</label>
+                    <p class="text-2xl font-bold text-green-600">92分</p>
+                </div>
+                <div>
+                    <label class="text-sm text-gray-500">练习内容</label>
+                    <p class="text-gray-900 text-sm">与AI进行英语对话练习，共完成15个对话回合，涉及日常问候、自我介绍等话题。</p>
+                </div>
+                <div>
+                    <label class="text-sm text-gray-500">学习建议</label>
+                    <p class="text-gray-700 text-sm">您的发音非常标准，建议继续保持！可以尝试更多高级话题的对话练习。</p>
+                </div>
+            </div>
+            <div class="mt-6 flex justify-end">
+                <button onclick="closeModal()" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90">
+                    关闭
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white py-6 mt-8">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; 2026 SpeakAI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function updateUserUI() {
+            const userActions = document.getElementById('userActions');
+            const token = localStorage.getItem('token');
+            const user = JSON.parse(localStorage.getItem('user') || 'null');
+
+            if (token && user) {
+                userActions.innerHTML = `
+                    <a href="dashboard.html" class="text-gray-700 hover:text-primary">
+                        <i class="fa fa-user-circle mr-1"></i>${user.username}
+                    </a>
+                    <button onclick="logout()" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300">
+                        <i class="fa fa-sign-out mr-1"></i>退出
+                    </button>
+                `;
+            } else {
+                userActions.innerHTML = `
+                    <a href="login.html" class="text-gray-700 hover:text-primary">登录</a>
+                    <a href="login.html" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary/90">注册</a>
+                `;
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            updateUserUI();
+            window.location.href = 'index.html';
+        }
+
+        function showDetail(id) {
+            document.getElementById('detailModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('detailModal').classList.add('hidden');
+        }
+
+        function filterRecords() {
+            const timeFilter = document.getElementById('timeFilter').value;
+            const typeFilter = document.getElementById('typeFilter').value;
+            alert(`筛选条件：时间范围=${timeFilter}，练习类型=${typeFilter}\n\n（演示功能：筛选已应用）`);
+        }
+
+        function clearFilter() {
+            document.getElementById('timeFilter').value = 'month';
+            document.getElementById('typeFilter').value = 'all';
+        }
+
+        function exportRecords() {
+            alert('练习记录已导出为 Excel 文件！');
+        }
+
+        updateUserUI();
+    </script>
+</body>
+</html>

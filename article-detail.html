@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文章详情 - SpeakAI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#64748B',
+                        light: '#F1F5F9',
+                        dark: '#1E293B'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 font-sans">
+    <nav class="bg-white shadow-sm">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between h-16 items-center">
+                <a href="index.html" class="text-2xl font-bold text-primary">SpeakAI</a>
+                <div class="flex items-center space-x-6">
+                    <a href="index.html" class="text-gray-700 hover:text-primary">首页</a>
+                    <a href="courses.html" class="text-gray-700 hover:text-primary">课程</a>
+                    <a href="practice.html" class="text-gray-700 hover:text-primary">练习场</a>
+                    <a href="about.html" class="text-gray-700 hover:text-primary">关于我们</a>
+                </div>
+                <div class="flex items-center space-x-3" id="userActions"></div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center mb-6">
+                <a href="index.html" class="text-primary flex items-center mr-4">
+                    <i class="fa fa-arrow-left mr-2"></i> 返回首页
+                </a>
+            </div>
+
+            <div class="max-w-3xl mx-auto">
+                <!-- 文章头部 -->
+                <div class="bg-white rounded-xl p-8 card-shadow mb-6">
+                    <span id="articleTag" class="inline-block bg-blue-100 text-primary text-sm px-3 py-1 rounded-full mb-4">面试技巧</span>
+                    <h1 id="articleTitle" class="text-3xl font-bold mb-4">文章标题</h1>
+                    <div class="flex items-center text-sm text-gray-500 space-x-6">
+                        <span><i class="fa fa-eye mr-1"></i><span id="articleViews">0</span>阅读</span>
+                        <span><i class="fa fa-heart mr-1"></i><span id="articleLikes">0</span>收藏</span>
+                        <span><i class="fa fa-calendar mr-1"></i>2026年6月7日</span>
+                    </div>
+                </div>
+
+                <!-- 文章内容 -->
+                <div id="articleContent" class="bg-white rounded-xl p-8 card-shadow">
+                </div>
+
+                <!-- 相关文章推荐 -->
+                <div class="mt-8 bg-white rounded-xl p-6 card-shadow">
+                    <h3 class="text-lg font-semibold mb-4">推荐阅读</h3>
+                    <div class="space-y-3" id="relatedArticles">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white py-6 mt-8">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; 2026 SpeakAI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const articles = {
+            1: {
+                id: 1,
+                title: '如何进行一次完美的自我介绍',
+                tag: '面试技巧',
+                tagColor: 'blue',
+                views: 23000,
+                likes: 1200,
+                content: `
+                    <h2>一、自我介绍的重要性</h2>
+                    <p>自我介绍是面试的第一步，也是最重要的一步。一个好的自我介绍可以让面试官对你产生良好的第一印象，为后续的面试打下坚实的基础。</p>
+                    
+                    <h2>二、自我介绍的结构</h2>
+                    <p>一个完整的自我介绍应该包含以下几个部分：</p>
+                    <ol>
+                        <li><strong>基本信息</strong>：姓名、学历、专业、工作年限等</li>
+                        <li><strong>核心优势</strong>：专业技能、项目经验、核心竞争力</li>
+                        <li><strong>职业目标</strong>：为什么选择这个岗位、未来规划</li>
+                    </ol>
+                    
+                    <h2>三、自我介绍模板示例</h2>
+                    <p>各位面试官好，我叫张三，毕业于XX大学计算机专业，拥有3年软件开发经验。在过去的工作中，我主要负责后端开发，熟悉Java、Spring Boot等技术栈。我参与过多个大型项目的开发，其中最具代表性的是XX电商平台，负责订单系统的设计与实现。我对技术有浓厚的兴趣，乐于学习新技术，希望能在贵公司继续成长。</p>
+                    
+                    <h2>四、注意事项</h2>
+                    <ul>
+                        <li><strong>时间控制</strong>：自我介绍时间最好控制在1-2分钟</li>
+                        <li><strong>突出重点</strong>：不要流水账式地罗列信息，突出与岗位匹配的优势</li>
+                        <li><strong>自信表达</strong>：保持良好的姿态，眼神交流，声音清晰</li>
+                        <li><strong>真诚自然</strong>：不要背诵模板，用自己的语言表达</li>
+                    </ul>
+                    
+                    <h2>五、常见错误</h2>
+                    <p>以下是一些常见的自我介绍错误，希望大家避免：</p>
+                    <ul>
+                        <li>内容过于冗长，超过3分钟</li>
+                        <li>只说优点，不提任何挑战或不足</li>
+                        <li>与应聘岗位无关的信息过多</li>
+                        <li>语气过于随意或过于正式</li>
+                    </ul>
+                    
+                    <h2>总结</h2>
+                    <p>一个好的自我介绍需要精心准备和反复练习。记住，面试官想了解的不仅是你的经历，更是你的能力和潜力。祝你面试成功！</p>
+                `,
+                related: [2, 3]
+            },
+            2: {
+                id: 2,
+                title: '英语发音的常见错误与纠正方法',
+                tag: '发音技巧',
+                tagColor: 'green',
+                views: 18000,
+                likes: 980,
+                content: `
+                    <h2>一、为什么发音很重要</h2>
+                    <p>良好的发音不仅能让你更好地被理解，还能提升自信心，让你在交流中更加自信从容。正确的发音是英语口语学习的基础。</p>
+                    
+                    <h2>二、常见发音错误</h2>
+                    <h3>1. 清辅音和浊辅音不分</h3>
+                    <p>例如：ship 和 sheep，think 和 sink。解决方法是多加练习，注意声带的振动。</p>
+                    
+                    <h3>2. 长短元音混淆</h3>
+                    <p>例如：bit 和 beat，sit 和 seat。长元音需要更长的发音时间。</p>
+                    
+                    <h3>3. 连读技巧不足</h3>
+                    <p>英语中有很多连读现象，如 "not at all" 读作 "no-ta-tall"。</p>
+                    
+                    <h3>4. 重音位置错误</h3>
+                    <p>英语单词的重音很重要，如 record 作为动词和名词时重音位置不同。</p>
+                    
+                    <h2>三、纠正方法</h2>
+                    <ol>
+                        <li><strong>听标准发音</strong>：多听BBC、VOA等标准英语</li>
+                        <li><strong>模仿练习</strong>：跟读模仿，注意语音语调</li>
+                        <li><strong>录音对比</strong>：录下自己的发音，与标准发音对比</li>
+                        <li><strong>使用镜子</strong>：观察口型，确保发音正确</li>
+                        <li><strong>学习音标</strong>：掌握国际音标是发音的基础</li>
+                    </ol>
+                    
+                    <h2>四、练习建议</h2>
+                    <p>每天坚持练习30分钟，重点练习自己薄弱的发音。可以选择绕口令、短文进行练习。</p>
+                    
+                    <h2>五、推荐资源</h2>
+                    <ul>
+                        <li>BBC Learning English</li>
+                        <li>Forvo 发音词典</li>
+                        <li>Speechling</li>
+                        <li>ELSA Speak</li>
+                    </ul>
+                `,
+                related: [1, 3]
+            },
+            3: {
+                id: 3,
+                title: '商务邮件写作的10个黄金法则',
+                tag: '商务英语',
+                tagColor: 'purple',
+                views: 15000,
+                likes: 860,
+                content: `
+                    <h2>一、商务邮件的重要性</h2>
+                    <p>商务邮件是职场沟通的重要方式，一封专业的商务邮件能够体现你的专业素养和职业形象。</p>
+                    
+                    <h2>二、10个黄金法则</h2>
+                    <h3>1. 明确主题</h3>
+                    <p>主题要清晰明确，让收件人一眼就知道邮件内容。例如："关于XX项目进度的汇报"</p>
+                    
+                    <h3>2. 简洁明了</h3>
+                    <p>用简洁的语言表达你的意思，避免冗长复杂的句子。</p>
+                    
+                    <h3>3. 专业称呼</h3>
+                    <p>使用合适的称呼，如 "Dear Mr. Smith" 或 "尊敬的王经理"</p>
+                    
+                    <h3>4. 结构清晰</h3>
+                    <p>使用段落和标题组织内容，便于阅读。</p>
+                    
+                    <h3>5. 语气得体</h3>
+                    <p>保持专业礼貌的语气，避免情绪化表达。</p>
+                    
+                    <h3>6. 检查拼写</h3>
+                    <p>发送前仔细检查拼写和语法错误。</p>
+                    
+                    <h3>7. 附件命名</h3>
+                    <p>附件要有清晰的名称，方便收件人识别。</p>
+                    
+                    <h3>8. 签名规范</h3>
+                    <p>包含姓名、职位、公司、联系方式等信息。</p>
+                    
+                    <h3>9. 及时回复</h3>
+                    <p>收到邮件后及时回复，一般不超过24小时。</p>
+                    
+                    <h3>10. 注意格式</h3>
+                    <p>避免使用过多的颜色、字体和格式，保持简洁专业。</p>
+                    
+                    <h2>三、邮件模板示例</h2>
+                    <p>主题：请求批准XX预算</p>
+                    <p>尊敬的领导：</p>
+                    <p>您好！</p>
+                    <p>关于XX项目的预算申请，附件中是详细的预算报告，请审阅。</p>
+                    <p>预算总额为XX元，主要用于XX方面。</p>
+                    <p>请给予批准，如有问题请随时联系我。</p>
+                    <p>谢谢！</p>
+                    <p>此致</p>
+                    <p>敬礼</p>
+                    <p>张三</p>
+                    <p>部门经理</p>
+                    <p>联系电话：123456789</p>
+                    
+                    <h2>总结</h2>
+                    <p>掌握商务邮件写作技巧，能让你在职场中更加得心应手。多加练习，不断提升！</p>
+                `,
+                related: [1, 2]
+            }
+        };
+
+        function getArticleId() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return parseInt(urlParams.get('id')) || 1;
+        }
+
+        function loadArticle() {
+            const articleId = getArticleId();
+            const article = articles[articleId] || articles[1];
+
+            document.getElementById('articleTitle').textContent = article.title;
+            document.getElementById('articleViews').textContent = article.views.toLocaleString();
+            document.getElementById('articleLikes').textContent = article.likes.toLocaleString();
+            
+            const tagColors = {
+                blue: 'bg-blue-100 text-primary',
+                green: 'bg-green-100 text-green-600',
+                purple: 'bg-purple-100 text-purple-600'
+            };
+            document.getElementById('articleTag').className = `inline-block ${tagColors[article.tagColor]} text-sm px-3 py-1 rounded-full mb-4`;
+            document.getElementById('articleTag').textContent = article.tag;
+            
+            document.getElementById('articleContent').innerHTML = article.content;
+
+            const relatedHtml = article.related.map(id => {
+                const relArticle = articles[id];
+                const tagColors = {
+                    blue: 'bg-blue-100 text-primary',
+                    green: 'bg-green-100 text-green-600',
+                    purple: 'bg-purple-100 text-purple-600'
+                };
+                return `
+                    <a href="article-detail.html?id=${id}" class="flex items-center p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors block">
+                        <div class="flex-1">
+                            <div class="text-sm text-gray-500 mb-1"><span class="inline-block ${tagColors[relArticle.tagColor]} text-xs px-2 py-0.5 rounded-full">${relArticle.tag}</span></div>
+                            <div class="font-medium hover:text-primary transition-colors">${relArticle.title}</div>
+                        </div>
+                        <i class="fa fa-arrow-right text-gray-400"></i>
+                    </a>
+                `;
+            }).join('');
+            document.getElementById('relatedArticles').innerHTML = relatedHtml;
+        }
+
+        function updateUserUI() {
+            const userActions = document.getElementById('userActions');
+            const token = localStorage.getItem('token');
+            const user = JSON.parse(localStorage.getItem('user') || 'null');
+
+            if (token && user) {
+                userActions.innerHTML = `
+                    <a href="dashboard.html" class="text-gray-700 hover:text-primary">
+                        <i class="fa fa-user-circle mr-1"></i>${user.username}
+                    </a>
+                    <button onclick="logout()" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300">
+                        <i class="fa fa-sign-out mr-1"></i>退出
+                    </button>
+                `;
+            } else {
+                userActions.innerHTML = `
+                    <a href="login.html" class="text-gray-700 hover:text-primary">登录</a>
+                    <a href="login.html" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary/90">注册</a>
+                `;
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            updateUserUI();
+            window.location.href = 'index.html';
+        }
+
+        loadArticle();
+        updateUserUI();
+    </script>
+</body>
+</html>

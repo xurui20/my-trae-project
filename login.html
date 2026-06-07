@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 / 注册 - SpeakAI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <style>
+        .form-container {
+            animation: fadeIn 0.5s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .tab-active {
+            border-bottom: 3px solid #3B82F6;
+            color: #3B82F6;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <nav class="bg-white shadow-sm">
+        <div class="container mx-auto px-4 py-4">
+            <a href="index.html" class="text-2xl font-bold text-blue-500">
+                <i class="fa fa-comments mr-2"></i>SpeakAI
+            </a>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-4 py-12">
+        <div class="max-w-md mx-auto">
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden form-container">
+                <div class="flex border-b">
+                    <button id="loginTab" class="flex-1 py-4 font-semibold tab-active" onclick="showTab('login')">
+                        登录
+                    </button>
+                    <button id="registerTab" class="flex-1 py-4 font-semibold text-gray-500" onclick="showTab('register')">
+                        注册
+                    </button>
+                </div>
+
+                <div class="p-8">
+                    <form id="loginForm" class="space-y-6">
+                        <h2 class="text-2xl font-bold text-center text-gray-800 mb-6">
+                            <i class="fa fa-user-circle mr-2 text-blue-500"></i>
+                            欢迎回来
+                        </h2>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">邮箱</label>
+                            <div class="relative">
+                                <i class="fa fa-envelope absolute left-3 top-3 text-gray-400"></i>
+                                <input type="email" id="loginEmail" required
+                                    class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                    placeholder="your@email.com">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">密码</label>
+                            <div class="relative">
+                                <i class="fa fa-lock absolute left-3 top-3 text-gray-400"></i>
+                                <input type="password" id="loginPassword" required
+                                    class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                    placeholder="••••••••">
+                            </div>
+                        </div>
+                        
+                        <button type="submit" id="loginBtn"
+                            class="w-full bg-blue-500 text-white py-3 rounded-lg font-semibold hover:bg-blue-600 transition-colors">
+                            <span id="loginText">登录</span>
+                            <i id="loginSpinner" class="fa fa-spinner fa-spin ml-2 hidden"></i>
+                        </button>
+                    </form>
+
+                    <form id="registerForm" class="space-y-6 hidden">
+                        <h2 class="text-2xl font-bold text-center text-gray-800 mb-6">
+                            <i class="fa fa-user-plus mr-2 text-blue-500"></i>
+                            加入我们
+                        </h2>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">用户名</label>
+                            <div class="relative">
+                                <i class="fa fa-user absolute left-3 top-3 text-gray-400"></i>
+                                <input type="text" id="registerUsername" required
+                                    class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                    placeholder="你的名字">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">邮箱</label>
+                            <div class="relative">
+                                <i class="fa fa-envelope absolute left-3 top-3 text-gray-400"></i>
+                                <input type="email" id="registerEmail" required
+                                    class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                    placeholder="your@email.com">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">密码</label>
+                            <div class="relative">
+                                <i class="fa fa-lock absolute left-3 top-3 text-gray-400"></i>
+                                <input type="password" id="registerPassword" required minlength="6"
+                                    class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                    placeholder="至少6位">
+                            </div>
+                        </div>
+                        
+                        <button type="submit" id="registerBtn"
+                            class="w-full bg-blue-500 text-white py-3 rounded-lg font-semibold hover:bg-blue-600 transition-colors">
+                            <span id="registerText">注册</span>
+                            <i id="registerSpinner" class="fa fa-spinner fa-spin ml-2 hidden"></i>
+                        </button>
+                    </form>
+
+                    <div id="message" class="mt-4 hidden">
+                        <div id="messageContent" class="p-3 rounded-lg text-center"></div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="text-center text-gray-600 mt-6">
+                <a href="index.html" class="text-blue-500 hover:underline">
+                    <i class="fa fa-arrow-left mr-1"></i>返回首页
+                </a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tab) {
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const loginTab = document.getElementById('loginTab');
+            const registerTab = document.getElementById('registerTab');
+            const message = document.getElementById('message');
+
+            message.classList.add('hidden');
+
+            if (tab === 'login') {
+                loginForm.classList.remove('hidden');
+                registerForm.classList.add('hidden');
+                loginTab.classList.add('tab-active');
+                loginTab.classList.remove('text-gray-500');
+                registerTab.classList.remove('tab-active');
+                registerTab.classList.add('text-gray-500');
+            } else {
+                loginForm.classList.add('hidden');
+                registerForm.classList.remove('hidden');
+                registerTab.classList.add('tab-active');
+                registerTab.classList.remove('text-gray-500');
+                loginTab.classList.remove('tab-active');
+                loginTab.classList.add('text-gray-500');
+            }
+        }
+
+        function showMessage(text, isError = false) {
+            const messageDiv = document.getElementById('message');
+            const messageContent = document.getElementById('messageContent');
+            messageContent.textContent = text;
+            messageContent.className = `p-3 rounded-lg text-center ${isError ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700'}`;
+            messageDiv.classList.remove('hidden');
+            setTimeout(() => messageDiv.classList.add('hidden'), 3000);
+        }
+
+        function setLoading(btnId, isLoading) {
+            const btn = document.getElementById(btnId + 'Btn');
+            const text = document.getElementById(btnId + 'Text');
+            const spinner = document.getElementById(btnId + 'Spinner');
+            
+            if (btn) btn.disabled = isLoading;
+            if (text) text.classList.toggle('hidden', isLoading);
+            if (spinner) spinner.classList.toggle('hidden', !isLoading);
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            setLoading('login', true);
+
+            try {
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: document.getElementById('loginEmail').value,
+                        password: document.getElementById('loginPassword').value
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    showMessage('登录成功！正在跳转...');
+                    setTimeout(() => window.location.href = 'dashboard.html', 1000);
+                } else {
+                    showMessage(data.error, true);
+                }
+            } catch (error) {
+                showMessage('网络错误，请重试', true);
+            } finally {
+                setLoading('login', false);
+            }
+        });
+
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            setLoading('register', true);
+
+            try {
+                const response = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        username: document.getElementById('registerUsername').value,
+                        email: document.getElementById('registerEmail').value,
+                        password: document.getElementById('registerPassword').value
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    showMessage('注册成功！正在跳转...');
+                    setTimeout(() => window.location.href = 'dashboard.html', 1000);
+                } else {
+                    showMessage(data.error, true);
+                }
+            } catch (error) {
+                showMessage('网络错误，请重试', true);
+            } finally {
+                setLoading('register', false);
+            }
+        });
+    </script>
+</body>
+</html>

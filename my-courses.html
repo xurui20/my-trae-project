@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的课程 - SpeakAI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#64748B',
+                        light: '#F1F5F9',
+                        dark: '#1E293B',
+                        success: '#65C18C'
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .card-shadow {
+                box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <div class="fixed inset-0 z-0 opacity-10">
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=online%20courses%20learning%20books%20education&image_size=landscape_16_9" alt="背景" class="w-full h-full object-cover">
+    </div>
+    
+    <nav class="bg-white shadow-sm relative z-10">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-primary">SpeakAI</a>
+                </div>
+                <div class="flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-primary transition-colors">首页</a>
+                    <a href="courses.html" class="text-gray-700 hover:text-primary transition-colors">课程</a>
+                    <a href="practice.html" class="text-gray-700 hover:text-primary transition-colors">练习场</a>
+                    <a href="about.html" class="text-gray-700 hover:text-primary transition-colors">关于我们</a>
+                    <a href="dashboard.html" class="text-primary font-medium hover:underline">我的</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="flex min-h-screen relative z-10">
+        <aside class="w-56 bg-gray-100 border-r border-gray-200 flex flex-col">
+            <div class="p-4 border-b border-gray-200">
+                <div class="flex items-center">
+                    <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white text-xl font-bold">
+                        L
+                    </div>
+                    <div class="ml-3">
+                        <h3 class="font-semibold text-gray-900">爱学英语的路人甲</h3>
+                        <p class="text-sm text-gray-600">英语水平：中级</p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="flex-1 p-4">
+                <ul class="space-y-2">
+                    <li>
+                        <a href="dashboard.html" class="flex items-center px-3 py-2 text-gray-700 hover:bg-gray-200 rounded-lg transition-colors">
+                            <i class="fa fa-dashboard w-5 text-center mr-3"></i>
+                            <span>学习概览</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="my-courses.html" class="flex items-center px-3 py-2 bg-primary text-white rounded-lg">
+                            <i class="fa fa-book w-5 text-center mr-3"></i>
+                            <span>我的课程</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="practice-history.html" class="flex items-center px-3 py-2 text-gray-700 hover:bg-gray-200 rounded-lg transition-colors">
+                            <i class="fa fa-history w-5 text-center mr-3"></i>
+                            <span>练习记录</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="settings.html" class="flex items-center px-3 py-2 text-gray-700 hover:bg-gray-200 rounded-lg transition-colors">
+                            <i class="fa fa-cog w-5 text-center mr-3"></i>
+                            <span>个人设置</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+        
+        <main class="flex-1 p-6">
+            <h1 class="text-2xl font-bold text-gray-900 mb-6">我的课程</h1>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-xl overflow-hidden card-shadow">
+                    <div class="h-32 bg-gradient-to-br from-primary to-blue-400 flex items-center justify-center">
+                        <i class="fa fa-book text-4xl text-white"></i>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold mb-2">零基础英语入门</h3>
+                        <p class="text-sm text-gray-600 mb-3">已完成 18/24 课时</p>
+                        <div class="w-full bg-gray-200 rounded-full h-2 mb-3">
+                            <div class="bg-success h-2 rounded-full" style="width: 75%"></div>
+                        </div>
+                        <a href="course-detail.html?id=1" class="block w-full py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors text-center font-medium">继续学习</a>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl overflow-hidden card-shadow">
+                    <div class="h-32 bg-gradient-to-br from-green-500 to-emerald-400 flex items-center justify-center">
+                        <i class="fa fa-comments text-4xl text-white"></i>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold mb-2">日常英语会话</h3>
+                        <p class="text-sm text-gray-600 mb-3">已完成 10/30 课时</p>
+                        <div class="w-full bg-gray-200 rounded-full h-2 mb-3">
+                            <div class="bg-success h-2 rounded-full" style="width: 33%"></div>
+                        </div>
+                        <a href="course-detail.html?id=10" class="block w-full py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors text-center font-medium">继续学习</a>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl overflow-hidden card-shadow">
+                    <div class="h-32 bg-gradient-to-br from-purple-500 to-violet-400 flex items-center justify-center">
+                        <i class="fa fa-briefcase text-4xl text-white"></i>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold mb-2">商务英语实战</h3>
+                        <p class="text-sm text-gray-600 mb-3">已完成 5/36 课时</p>
+                        <div class="w-full bg-gray-200 rounded-full h-2 mb-3">
+                            <div class="bg-success h-2 rounded-full" style="width: 14%"></div>
+                        </div>
+                        <a href="course-detail.html?id=7" class="block w-full py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors text-center font-medium">继续学习</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 bg-blue-50 border border-blue-200 rounded-lg p-4">
+                <div class="flex items-center">
+                    <i class="fa fa-info-circle text-blue-500 mr-3"></i>
+                    <p class="text-blue-700">发现更多精彩课程，<a href="courses.html" class="underline">前往课程中心</a></p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer class="bg-dark text-white py-8">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p>&copy; 2026 SpeakAI. 保留所有权利。</p>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-white hover:text-primary transition-colors"><i class="fa fa-weixin text-xl"></i></a>
+                    <a href="#" class="text-white hover:text-primary transition-colors"><i class="fa fa-weibo text-xl"></i></a>
+                    <a href="#" class="text-white hover:text-primary transition-colors"><i class="fa fa-github text-xl"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

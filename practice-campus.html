@@ -21,172 +21,265 @@
             }
         }
     </script>
-    <style type="text/tailwindcss">
-        @layer utilities {
-            .card-shadow {
-                box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
-            }
+    <style>
+        .card-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+        }
+        .message-enter {
+            animation: messageIn 0.3s ease;
+        }
+        @keyframes messageIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
 <body class="bg-gray-50 font-sans">
-    <div class="fixed inset-0 z-0 opacity-10">
-        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=university%20campus%20students%20studying%20modern&image_size=landscape_16_9" alt="背景" class="w-full h-full object-cover">
-    </div>
-    
-    <nav class="bg-white shadow-sm relative z-10">
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16">
-                <div class="flex items-center">
-                    <a href="index.html" class="text-2xl font-bold text-primary">SpeakAI</a>
-                </div>
-                <div class="flex items-center space-x-8">
-                    <a href="index.html" class="text-gray-700 hover:text-primary transition-colors">首页</a>
-                    <a href="courses.html" class="text-gray-700 hover:text-primary transition-colors">课程</a>
-                    <a href="practice.html" class="text-primary font-medium hover:underline">练习场</a>
-                    <a href="about.html" class="text-gray-700 hover:text-primary transition-colors">关于我们</a>
-                    <a href="dashboard.html" class="text-primary font-medium hover:underline">我的</a>
+    <nav class="bg-white shadow-sm">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between h-16 items-center">
+                <a href="index.html" class="text-2xl font-bold text-primary">SpeakAI</a>
+                <div class="flex items-center space-x-6">
+                    <a href="index.html" class="text-gray-700 hover:text-primary">首页</a>
+                    <a href="courses.html" class="text-gray-700 hover:text-primary">课程</a>
+                    <a href="practice.html" class="text-primary font-medium">练习场</a>
+                    <a href="about.html" class="text-gray-700 hover:text-primary">关于我们</a>
+                    <a href="dashboard.html" class="text-primary font-medium">我的</a>
                 </div>
             </div>
         </div>
     </nav>
 
-    <section class="py-8 bg-white relative z-10">
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <section class="py-8 bg-white">
+        <div class="container mx-auto px-4">
             <div class="mb-8">
-                <a href="index.html" class="text-primary hover:underline flex items-center">
+                <a href="index.html" class="text-primary flex items-center">
                     <i class="fa fa-arrow-left mr-2"></i> 返回首页
                 </a>
             </div>
             
-            <div class="max-w-4xl mx-auto">
+            <div class="max-w-6xl mx-auto">
                 <div class="flex items-center mb-6">
-                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center text-white text-2xl mr-4">
+                    <div class="w-14 h-14 bg-primary rounded-full flex items-center justify-center text-white text-xl mr-4">
                         <i class="fa fa-graduation-cap"></i>
                     </div>
                     <div>
-                        <h1 class="text-2xl font-bold text-gray-900">校园生活</h1>
-                        <p class="text-gray-600">课堂交流、社团活动、图书馆借书等场景</p>
+                        <h1 class="text-2xl font-bold">校园生活</h1>
+                        <p class="text-gray-600">课堂交流、社团活动等场景练习</p>
                     </div>
                 </div>
 
-                <div class="bg-white rounded-xl p-6 card-shadow mb-6">
-                    <h2 class="text-lg font-semibold mb-4">场景介绍</h2>
-                    <p class="text-gray-700 leading-relaxed mb-4">
-                        校园生活是大学生最常接触的英语使用场景。在这个练习中，你将学习如何在课堂上与教授和同学交流、参加社团活动、在图书馆借书、与室友相处等日常场景中运用英语。
-                    </p>
-                    <div class="flex items-center text-sm text-gray-500">
-                        <span class="mr-4"><i class="fa fa-clock mr-1"></i>预计时长：15分钟</span>
-                        <span><i class="fa fa-signal mr-1"></i>难度：初级</span>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-xl p-6 card-shadow mb-6">
-                    <h2 class="text-lg font-semibold mb-4">对话练习</h2>
-                    <div class="space-y-4">
-                        <div class="bg-gray-100 rounded-lg p-4">
-                            <h3 class="font-medium mb-2">场景一：课堂上提问</h3>
-                            <div class="space-y-3">
-                                <div class="flex">
-                                    <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white mr-3 flex-shrink-0">S</div>
-                                    <div class="bg-white rounded-lg p-3 shadow-sm">
-                                        <p class="text-gray-700">Excuse me, Professor. Could you explain that concept again? I didn't quite catch it.</p>
-                                    </div>
-                                </div>
-                                <div class="flex justify-end">
-                                    <div class="bg-primary text-white rounded-lg p-3 shadow-sm">
-                                        <p>Of course! Let me break it down for you...</p>
-                                    </div>
-                                    <div class="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center text-white ml-3 flex-shrink-0">P</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="bg-gray-100 rounded-lg p-4">
-                            <h3 class="font-medium mb-2">场景二：图书馆借书</h3>
-                            <div class="space-y-3">
-                                <div class="flex">
-                                    <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white mr-3 flex-shrink-0">S</div>
-                                    <div class="bg-white rounded-lg p-3 shadow-sm">
-                                        <p class="text-gray-700">Hi, I'd like to borrow these books. How long can I keep them?</p>
-                                    </div>
-                                </div>
-                                <div class="flex justify-end">
-                                    <div class="bg-primary text-white rounded-lg p-3 shadow-sm">
-                                        <p>You can keep them for two weeks. Do you have your student ID?</p>
-                                    </div>
-                                    <div class="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center text-white ml-3 flex-shrink-0">L</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="bg-gray-100 rounded-lg p-4">
-                            <h3 class="font-medium mb-2">场景三：加入社团</h3>
-                            <div class="space-y-3">
-                                <div class="flex">
-                                    <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white mr-3 flex-shrink-0">S</div>
-                                    <div class="bg-white rounded-lg p-3 shadow-sm">
-                                        <p class="text-gray-700">Hi! I'm interested in joining the photography club. Could you tell me more about it?</p>
-                                    </div>
-                                </div>
-                                <div class="flex justify-end">
-                                    <div class="bg-primary text-white rounded-lg p-3 shadow-sm">
-                                        <p>Sure! We meet every Wednesday afternoon. We organize photo walks and workshops...</p>
-                                    </div>
-                                    <div class="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center text-white ml-3 flex-shrink-0">C</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-xl p-6 card-shadow mb-6">
-                    <h2 class="text-lg font-semibold mb-4">常用表达</h2>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="border border-gray-200 rounded-lg p-4">
-                            <p class="text-gray-700 font-medium mb-1">Could you explain that again?</p>
-                            <p class="text-sm text-gray-500">您能再解释一遍吗？</p>
-                        </div>
-                        <div class="border border-gray-200 rounded-lg p-4">
-                            <p class="text-gray-700 font-medium mb-1">I have a question about...</p>
-                            <p class="text-sm text-gray-500">我有一个关于...的问题</p>
-                        </div>
-                        <div class="border border-gray-200 rounded-lg p-4">
-                            <p class="text-gray-700 font-medium mb-1">Where can I find...?</p>
-                            <p class="text-sm text-gray-500">我在哪里可以找到...？</p>
-                        </div>
-                        <div class="border border-gray-200 rounded-lg p-4">
-                            <p class="text-gray-700 font-medium mb-1">I'm interested in...</p>
-                            <p class="text-sm text-gray-500">我对...感兴趣</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
-                    <button class="flex-1 bg-primary text-white py-3 rounded-lg hover:bg-primary/90 transition-colors font-medium">
-                        <i class="fa fa-microphone mr-2"></i>开始AI对话练习
+                <div class="flex space-x-3 mb-6">
+                    <button onclick="selectScene(0)" class="scene-tab active px-4 py-2 bg-primary text-white rounded-lg text-sm">
+                        <i class="fa fa-graduation-cap mr-1"></i>课堂提问
                     </button>
-                    <button class="flex-1 border border-gray-300 text-gray-700 py-3 rounded-lg hover:bg-gray-50 transition-colors font-medium">
-                        <i class="fa fa-star-o mr-2"></i>加入收藏
+                    <button onclick="selectScene(1)" class="scene-tab px-4 py-2 bg-gray-200 text-gray-700 rounded-lg text-sm">
+                        <i class="fa fa-book mr-1"></i>图书馆借书
+                    </button>
+                    <button onclick="selectScene(2)" class="scene-tab px-4 py-2 bg-gray-200 text-gray-700 rounded-lg text-sm">
+                        <i class="fa fa-users mr-1"></i>加入社团
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-xl p-6 card-shadow">
+                        <h2 class="text-lg font-semibold mb-4">场景对话</h2>
+                        <div id="dialogContent">
+                            <div class="bg-gray-50 rounded-lg p-4 mb-4">
+                                <h3 class="font-medium mb-3">场景一：课堂上提问</h3>
+                                <div class="space-y-3">
+                                    <div class="flex">
+                                        <div class="w-7 h-7 bg-primary rounded-full flex items-center justify-center text-white text-xs mr-3">S</div>
+                                        <div class="bg-white rounded-lg p-2 shadow-sm flex-1">
+                                            <p class="text-sm">Excuse me, Professor. Could you explain that again?</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex justify-end">
+                                        <div class="bg-primary text-white rounded-lg p-2 shadow-sm">
+                                            <p class="text-sm">Of course! Let me break it down for you...</p>
+                                        </div>
+                                        <div class="w-7 h-7 bg-gray-400 rounded-full flex items-center justify-center text-white text-xs ml-3">P</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-6 card-shadow flex flex-col">
+                        <h2 class="text-lg font-semibold mb-4">AI对话练习</h2>
+                        <div id="chatArea" class="flex-1 min-h-[250px] space-y-3 mb-4">
+                            <div class="flex justify-end">
+                                <div class="bg-primary text-white rounded-lg p-3">
+                                    <p class="text-sm">你好！我想练习校园英语对话。</p>
+                                </div>
+                            </div>
+                            <div class="flex">
+                                <div class="w-7 h-7 bg-gray-400 rounded-full flex items-center justify-center text-white text-xs mr-3">AI</div>
+                                <div class="bg-gray-100 rounded-lg p-3">
+                                    <p class="text-sm">太棒了！请输入你想说的英文句子。</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <input type="text" id="chatInput" placeholder="输入英文句子..." 
+                                class="flex-1 px-4 py-2 border border-gray-300 rounded-lg"
+                                onkeypress="if(event.key=='Enter') sendMessage()">
+                            <button onclick="sendMessage()" class="bg-primary text-white px-4 py-2 rounded-lg">
+                                <i class="fa fa-send"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 bg-white rounded-xl p-6 card-shadow">
+                    <h2 class="text-lg font-semibold mb-4">常用表达</h2>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                        <div class="border border-gray-200 rounded-lg p-3 cursor-pointer hover:border-primary" onclick="copyPhrase('Could you explain that again?')">
+                            <p class="text-sm font-medium">Could you explain that again?</p>
+                            <p class="text-xs text-gray-500">再解释一遍？</p>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-3 cursor-pointer hover:border-primary" onclick="copyPhrase('I have a question')">
+                            <p class="text-sm font-medium">I have a question</p>
+                            <p class="text-xs text-gray-500">我有问题</p>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-3 cursor-pointer hover:border-primary" onclick="copyPhrase('Where can I find')">
+                            <p class="text-sm font-medium">Where can I find...</p>
+                            <p class="text-xs text-gray-500">哪里能找到...</p>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-3 cursor-pointer hover:border-primary" onclick="copyPhrase('I\'m interested in')">
+                            <p class="text-sm font-medium">I'm interested in...</p>
+                            <p class="text-xs text-gray-500">我对...感兴趣</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex space-x-4">
+                    <button onclick="startPractice()" class="flex-1 bg-primary text-white py-3 rounded-lg font-medium">
+                        <i class="fa fa-play-circle mr-2"></i>开始练习
+                    </button>
+                    <button onclick="showHint()" class="flex-1 border border-gray-300 text-gray-700 py-3 rounded-lg font-medium">
+                        <i class="fa fa-lightbulb-o mr-2"></i>获取提示
                     </button>
                 </div>
             </div>
         </div>
     </section>
 
-    <footer class="bg-dark text-white py-8 relative z-10">
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row justify-between items-center">
-                <div class="mb-4 md:mb-0">
-                    <p>&copy; 2026 SpeakAI. 保留所有权利。</p>
-                </div>
-                <div class="flex space-x-4">
-                    <a href="#" class="text-white hover:text-primary transition-colors"><i class="fa fa-weixin text-xl"></i></a>
-                    <a href="#" class="text-white hover:text-primary transition-colors"><i class="fa fa-weibo text-xl"></i></a>
-                    <a href="#" class="text-white hover:text-primary transition-colors"><i class="fa fa-github text-xl"></i></a>
-                </div>
-            </div>
+    <footer class="bg-dark text-white py-6 mt-8">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; 2026 SpeakAI. All rights reserved.</p>
         </div>
     </footer>
+
+    <script>
+        function selectScene(index) {
+            document.querySelectorAll('.scene-tab').forEach((tab, i) => {
+                if (i === index) {
+                    tab.classList.remove('bg-gray-200', 'text-gray-700');
+                    tab.classList.add('bg-primary', 'text-white');
+                } else {
+                    tab.classList.remove('bg-primary', 'text-white');
+                    tab.classList.add('bg-gray-200', 'text-gray-700');
+                }
+            });
+            
+            const scenes = [
+                {
+                    title: '课堂上提问',
+                    dialogs: [
+                        { who: 'student', text: 'Excuse me, Professor. Could you explain that again?' },
+                        { who: 'professor', text: 'Of course! Let me break it down for you...' },
+                        { who: 'student', text: 'Thank you! I understand now.' },
+                        { who: 'professor', text: 'You\'re very welcome!' }
+                    ]
+                },
+                {
+                    title: '图书馆借书',
+                    dialogs: [
+                        { who: 'student', text: 'Hi, I\'d like to borrow these books.' },
+                        { who: 'librarian', text: 'Sure! How long would you like to keep them?' },
+                        { who: 'student', text: 'Two weeks please.' },
+                        { who: 'librarian', text: 'Here you go!' }
+                    ]
+                },
+                {
+                    title: '加入社团',
+                    dialogs: [
+                        { who: 'student', text: 'I\'m interested in the photography club.' },
+                        { who: 'leader', text: 'Great! We meet every Wednesday.' },
+                        { who: 'student', text: 'How do I join?' },
+                        { who: 'leader', text: 'Just fill out this form!' }
+                    ]
+                }
+            ];
+            
+            const scene = scenes[index];
+            let html = `<div class="bg-gray-50 rounded-lg p-4 mb-4"><h3 class="font-medium mb-3">场景${index+1}：${scene.title}</h3><div class="space-y-3">`;
+            
+            scene.dialogs.forEach(d => {
+                if (d.who === 'student') {
+                    html += `<div class="flex"><div class="w-7 h-7 bg-primary rounded-full flex items-center justify-center text-white text-xs mr-3">S</div><div class="bg-white rounded-lg p-2 shadow-sm flex-1"><p class="text-sm">${d.text}</p></div></div>`;
+                } else {
+                    html += `<div class="flex justify-end"><div class="bg-primary text-white rounded-lg p-2 shadow-sm"><p class="text-sm">${d.text}</p></div><div class="w-7 h-7 bg-gray-400 rounded-full flex items-center justify-center text-white text-xs ml-3">${d.who.charAt(0).toUpperCase()}</div></div>`;
+                }
+            });
+            
+            html += '</div></div>';
+            document.getElementById('dialogContent').innerHTML = html;
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+            
+            addMessage(message, true);
+            input.value = '';
+            
+            setTimeout(() => {
+                const responses = [
+                    'Great! That sounds natural.',
+                    'Good job! Keep practicing.',
+                    'Perfect! You\'re making progress.',
+                    'Well done! Excellent work.'
+                ];
+                addMessage(responses[Math.floor(Math.random() * responses.length)], false);
+            }, 600);
+        }
+
+        function addMessage(text, isUser) {
+            const chatArea = document.getElementById('chatArea');
+            const div = document.createElement('div');
+            
+            if (isUser) {
+                div.className = 'flex justify-end message-enter';
+                div.innerHTML = `<div class="bg-primary text-white rounded-lg p-3"><p class="text-sm">${text}</p></div>`;
+            } else {
+                div.className = 'flex message-enter';
+                div.innerHTML = `<div class="w-7 h-7 bg-gray-400 rounded-full flex items-center justify-center text-white text-xs mr-3">AI</div><div class="bg-gray-100 rounded-lg p-3"><p class="text-sm">${text}</p></div>`;
+            }
+            
+            chatArea.appendChild(div);
+            chatArea.scrollTop = chatArea.scrollHeight;
+        }
+
+        function copyPhrase(text) {
+            navigator.clipboard.writeText(text);
+            alert('短语已复制！');
+        }
+
+        function startPractice() {
+            alert('开始完整练习！');
+        }
+
+        function showHint() {
+            const hints = [
+                '尝试用 "Excuse me" 开始对话',
+                '使用 "Could you..." 来请求帮助',
+                '别忘了说 "Thank you"！'
+            ];
+            alert('💡 提示：' + hints[Math.floor(Math.random() * hints.length)]);
+        }
+    </script>
 </body>
 </html>

@@ -4,11 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>课程 - SpeakAI</title>
-    <!-- Tailwind CSS v3 -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome -->
     <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
-    <!-- 自定义Tailwind配置 -->
     <script>
         tailwind.config = {
             theme: {
@@ -18,185 +15,254 @@
                         secondary: '#64748B',
                         light: '#F1F5F9',
                         dark: '#1E293B'
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'system-ui', 'sans-serif']
                     }
                 }
             }
         }
     </script>
-    <!-- 自定义工具类 -->
-    <style type="text/tailwindcss">
-        @layer utilities {
-            .content-auto {
-                content-visibility: auto;
-            }
-            .text-shadow {
-                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            }
-            .card-shadow {
-                box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
-            }
+    <style>
+        .card-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+        }
+        .category-btn {
+            transition: all 0.3s ease;
+        }
+        .course-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .course-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
         }
     </style>
 </head>
 <body class="bg-gray-50 font-sans">
-    <!-- 背景图像 -->
-    <div class="fixed inset-0 z-0 opacity-10">
-        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=english%20courses%20learning%20materials%20modern%20classroom&image_size=landscape_16_9" alt="背景" class="w-full h-full object-cover">
-    </div>
-    <!-- 导航栏 -->
-    <nav class="bg-white shadow-sm relative z-10">
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16">
-                <!-- Logo -->
-                <div class="flex items-center">
-                    <a href="index.html" class="text-2xl font-bold text-primary">SpeakAI</a>
+    <nav class="bg-white shadow-sm">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between h-16 items-center">
+                <a href="index.html" class="text-2xl font-bold text-primary">SpeakAI</a>
+                <div class="flex items-center space-x-6">
+                    <a href="index.html" class="text-gray-700 hover:text-primary">首页</a>
+                    <a href="courses.html" class="text-primary font-medium">课程</a>
+                    <a href="practice.html" class="text-gray-700 hover:text-primary">练习场</a>
+                    <a href="about.html" class="text-gray-700 hover:text-primary">关于我们</a>
                 </div>
-                <!-- 导航链接 -->
-                <div class="flex items-center space-x-8">
-                    <a href="index.html" class="text-gray-700 hover:text-primary transition-colors">首页</a>
-                    <a href="courses.html" class="text-primary font-medium hover:underline">课程</a>
-                    <a href="practice.html" class="text-gray-700 hover:text-primary transition-colors">练习场</a>
-                    <a href="about.html" class="text-gray-700 hover:text-primary transition-colors">关于我们</a>
-                    <a href="dashboard.html" class="text-primary font-medium hover:underline">我的</a>
-                </div>
+                <div class="flex items-center space-x-3" id="userActions"></div>
             </div>
         </div>
     </nav>
 
-    <!-- 课程页面 -->
-    <section class="py-16 bg-white relative z-10">
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-            <h1 class="text-3xl font-bold text-center mb-12">课程中心</h1>
+    <section class="py-8 bg-white">
+        <div class="container mx-auto px-4">
+            <h1 class="text-3xl font-bold text-center mb-8">课程中心</h1>
             
-            <!-- 课程分类 -->
-            <div class="flex flex-wrap justify-center mb-12">
-                <button class="px-4 py-2 mx-2 mb-4 bg-primary text-white rounded-full">全部课程</button>
-                <button class="px-4 py-2 mx-2 mb-4 bg-gray-200 text-gray-700 rounded-full hover:bg-gray-300 transition-colors">基础入门</button>
-                <button class="px-4 py-2 mx-2 mb-4 bg-gray-200 text-gray-700 rounded-full hover:bg-gray-300 transition-colors">进阶提升</button>
-                <button class="px-4 py-2 mx-2 mb-4 bg-gray-200 text-gray-700 rounded-full hover:bg-gray-300 transition-colors">商务英语</button>
-                <button class="px-4 py-2 mx-2 mb-4 bg-gray-200 text-gray-700 rounded-full hover:bg-gray-300 transition-colors">日常交流</button>
+            <div class="flex flex-wrap justify-center mb-8">
+                <button onclick="filterCourses('all')" id="cat-all" class="category-btn px-5 py-2.5 mx-2 mb-3 bg-primary text-white rounded-full font-medium">
+                    全部课程
+                </button>
+                <button onclick="filterCourses('beginner')" id="cat-beginner" class="category-btn px-5 py-2.5 mx-2 mb-3 bg-gray-200 text-gray-700 rounded-full font-medium hover:bg-gray-300">
+                    基础入门
+                </button>
+                <button onclick="filterCourses('intermediate')" id="cat-intermediate" class="category-btn px-5 py-2.5 mx-2 mb-3 bg-gray-200 text-gray-700 rounded-full font-medium hover:bg-gray-300">
+                    进阶提升
+                </button>
+                <button onclick="filterCourses('business')" id="cat-business" class="category-btn px-5 py-2.5 mx-2 mb-3 bg-gray-200 text-gray-700 rounded-full font-medium hover:bg-gray-300">
+                    商务英语
+                </button>
+                <button onclick="filterCourses('daily')" id="cat-daily" class="category-btn px-5 py-2.5 mx-2 mb-3 bg-gray-200 text-gray-700 rounded-full font-medium hover:bg-gray-300">
+                    日常交流
+                </button>
             </div>
             
-            <!-- 课程列表 -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- 课程卡片 1 -->
-                <div class="bg-white rounded-xl overflow-hidden card-shadow">
-                    <div class="h-48 bg-primary flex items-center justify-center">
-                        <i class="fa fa-book text-6xl text-white"></i>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-semibold mb-2">零基础英语入门</h3>
-                        <p class="text-gray-600 mb-4">适合英语基础薄弱的学习者，从发音和基础语法开始</p>
-                        <div class="flex justify-between items-center">
-                            <span class="text-primary font-semibold">¥99</span>
-                            <button class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">立即购买</button>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- 课程卡片 2 -->
-                <div class="bg-white rounded-xl overflow-hidden card-shadow">
-                    <div class="h-48 bg-primary flex items-center justify-center">
-                        <i class="fa fa-comments text-6xl text-white"></i>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-semibold mb-2">日常英语会话</h3>
-                        <p class="text-gray-600 mb-4">掌握日常生活中的常用对话，提高口语交流能力</p>
-                        <div class="flex justify-between items-center">
-                            <span class="text-primary font-semibold">¥129</span>
-                            <button class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">立即购买</button>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- 课程卡片 3 -->
-                <div class="bg-white rounded-xl overflow-hidden card-shadow">
-                    <div class="h-48 bg-primary flex items-center justify-center">
-                        <i class="fa fa-briefcase text-6xl text-white"></i>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-semibold mb-2">商务英语实战</h3>
-                        <p class="text-gray-600 mb-4">学习商务场景中的专业英语，提升职场竞争力</p>
-                        <div class="flex justify-between items-center">
-                            <span class="text-primary font-semibold">¥199</span>
-                            <button class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">立即购买</button>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- 课程卡片 4 -->
-                <div class="bg-white rounded-xl overflow-hidden card-shadow">
-                    <div class="h-48 bg-primary flex items-center justify-center">
-                        <i class="fa fa-plane text-6xl text-white"></i>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-semibold mb-2">出国旅行英语</h3>
-                        <p class="text-gray-600 mb-4">掌握出国旅行所需的英语表达，轻松应对各种场景</p>
-                        <div class="flex justify-between items-center">
-                            <span class="text-primary font-semibold">¥89</span>
-                            <button class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">立即购买</button>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- 课程卡片 5 -->
-                <div class="bg-white rounded-xl overflow-hidden card-shadow">
-                    <div class="h-48 bg-primary flex items-center justify-center">
-                        <i class="fa fa-graduation-cap text-6xl text-white"></i>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-semibold mb-2">考试英语备考</h3>
-                        <p class="text-gray-600 mb-4">针对各类英语考试的备考指导，提高考试成绩</p>
-                        <div class="flex justify-between items-center">
-                            <span class="text-primary font-semibold">¥159</span>
-                            <button class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">立即购买</button>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- 课程卡片 6 -->
-                <div class="bg-white rounded-xl overflow-hidden card-shadow">
-                    <div class="h-48 bg-primary flex items-center justify-center">
-                        <i class="fa fa-microphone text-6xl text-white"></i>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-semibold mb-2">发音技巧提升</h3>
-                        <p class="text-gray-600 mb-4">纠正发音问题，掌握英语语音语调的技巧</p>
-                        <div class="flex justify-between items-center">
-                            <span class="text-primary font-semibold">¥119</span>
-                            <button class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">立即购买</button>
-                        </div>
-                    </div>
-                </div>
+            <div id="courseList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 课程将通过JavaScript动态加载 -->
             </div>
         </div>
     </section>
 
-    <!-- 底部 -->
-    <footer class="bg-dark text-white py-8 mt-16">
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row justify-between items-center">
-                <!-- 版权信息 -->
-                <div class="mb-4 md:mb-0">
-                    <p>&copy; 2026 SpeakAI. 保留所有权利。</p>
+    <!-- 课程详情弹窗 -->
+    <div id="courseModal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="relative">
+                <div id="modalCover" class="h-56 bg-gradient-to-br from-primary to-blue-400 flex items-center justify-center">
+                    <i id="modalIcon" class="fa fa-book text-7xl text-white"></i>
                 </div>
-                <!-- 社交图标 -->
-                <div class="flex space-x-4">
-                    <a href="#" class="text-white hover:text-primary transition-colors">
-                        <i class="fa fa-weixin text-xl"></i>
-                    </a>
-                    <a href="#" class="text-white hover:text-primary transition-colors">
-                        <i class="fa fa-weibo text-xl"></i>
-                    </a>
-                    <a href="#" class="text-white hover:text-primary transition-colors">
-                        <i class="fa fa-github text-xl"></i>
-                    </a>
+                <button onclick="closeModal()" class="absolute top-3 right-3 bg-white/90 text-gray-700 w-8 h-8 rounded-full flex items-center justify-center hover:bg-white transition-colors">
+                    <i class="fa fa-times"></i>
+                </button>
+                <span id="modalCategory" class="absolute top-3 left-3 bg-white/90 text-primary text-xs px-3 py-1 rounded-full"></span>
+            </div>
+            <div class="p-6">
+                <h2 id="modalTitle" class="text-2xl font-bold mb-2"></h2>
+                <div class="flex items-center space-x-4 text-sm text-gray-500 mb-4">
+                    <span><i class="fa fa-users mr-1"></i><span id="modalStudents"></span>人学习</span>
+                    <span><i class="fa fa-clock-o mr-1"></i><span id="modalDuration"></span></span>
+                    <span><i class="fa fa-file-text-o mr-1"></i><span id="modalLessons"></span>课时</span>
+                </div>
+                <p id="modalDesc" class="text-gray-600 mb-4"></p>
+                <h3 class="font-semibold mb-3">课程大纲</h3>
+                <div id="modalOutline" class="space-y-2 mb-6">
+                </div>
+                <div class="pt-4 border-t border-gray-200">
+                    <button onclick="startCourseFromModal()" class="w-full py-3 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors font-medium flex items-center justify-center">
+                        <i class="fa fa-play-circle mr-2"></i>开始学习
+                    </button>
                 </div>
             </div>
         </div>
+    </div>
+
+    <footer class="bg-dark text-white py-6 mt-8">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; 2026 SpeakAI. All rights reserved.</p>
+        </div>
     </footer>
+
+    <script>
+        const courses = [
+            { id: 1, name: '零基础英语入门', desc: '适合英语基础薄弱的学习者，从发音和基础语法开始，循序渐进地建立英语学习基础。课程包含丰富的练习和互动环节，帮助您快速入门。', price: 99, category: 'beginner', icon: 'fa-book', students: 5230, duration: '20小时', lessons: 60, outline: ['英语字母与发音基础', '常用基础词汇', '简单句型结构', '日常问候用语', '基础语法入门', '简单对话练习'] },
+            { id: 2, name: '英语字母与发音', desc: '系统学习英语字母发音规则，掌握标准发音。通过大量听力和模仿练习，帮助您建立正确的发音习惯。', price: 69, category: 'beginner', icon: 'fa-volume-up', students: 3890, duration: '12小时', lessons: 36, outline: ['字母发音规则', '音标学习', '连读技巧', '重音与语调', '发音纠正常见错误', '口语模仿练习'] },
+            { id: 3, name: '基础语法精讲', desc: '系统学习英语基础语法，打好语言基础。从最基本的句型结构开始，逐步深入到复杂句型。', price: 89, category: 'beginner', icon: 'fa-pencil', students: 4120, duration: '18小时', lessons: 54, outline: ['句子基本结构', '时态入门', '名词与冠词', '代词用法', '形容词与副词', '基本句型转换'] },
+            { id: 4, name: '考试英语备考', desc: '针对各类英语考试的备考指导，提高考试成绩。涵盖四六级、雅思、托福等考试的备考技巧。', price: 159, category: 'intermediate', icon: 'fa-graduation-cap', students: 2850, duration: '30小时', lessons: 90, outline: ['考试题型分析', '听力技巧', '阅读理解', '写作技巧', '口语备考', '模拟考试训练'] },
+            { id: 5, name: '发音技巧提升', desc: '纠正发音问题，掌握英语语音语调的技巧。通过专业指导，帮助您提升口语水平。', price: 119, category: 'intermediate', icon: 'fa-microphone', students: 3420, duration: '15小时', lessons: 45, outline: ['发音诊断', '连读与弱读', '语调训练', '美式与英式发音', '口音矫正', '演讲技巧'] },
+            { id: 6, name: '词汇量突破', desc: '高效记忆单词方法，快速扩充词汇量。科学的记忆方法帮助您事半功倍。', price: 79, category: 'intermediate', icon: 'fa-book-open', students: 4560, duration: '10小时', lessons: 30, outline: ['词根词缀记忆', '联想记忆法', '高频词汇', '分类词汇', '词汇应用', '记忆技巧'] },
+            { id: 7, name: '商务英语实战', desc: '学习商务场景中的专业英语，提升职场竞争力。涵盖商务会议、谈判、演讲等场景。', price: 199, category: 'business', icon: 'fa-briefcase', students: 1890, duration: '25小时', lessons: 75, outline: ['商务会议用语', '商务谈判技巧', '职场演讲', '商务礼仪', '跨文化沟通', '案例分析'] },
+            { id: 8, name: '职场沟通技巧', desc: '提升职场英语沟通能力，应对各类商务场景。从日常沟通到正式场合一应俱全。', price: 149, category: 'business', icon: 'fa-comments', students: 2340, duration: '20小时', lessons: 60, outline: ['职场日常沟通', '汇报与演示', '邮件沟通', '电话会议', '团队协作', '冲突处理'] },
+            { id: 9, name: '商务邮件写作', desc: '掌握商务邮件写作规范，专业高效沟通。学习各类商务邮件的写作技巧。', price: 129, category: 'business', icon: 'fa-envelope', students: 2100, duration: '12小时', lessons: 36, outline: ['邮件格式规范', '正式邮件写作', '邮件礼仪', '商务信函', '邮件模板', '常见错误避免'] },
+            { id: 10, name: '日常英语会话', desc: '掌握日常生活中的常用对话，提高口语交流能力。涵盖购物、餐饮、交通等日常场景。', price: 129, category: 'daily', icon: 'fa-coffee', students: 8120, duration: '22小时', lessons: 66, outline: ['日常问候', '购物场景', '餐饮英语', '交通出行', '社交聚会', '紧急情况'] },
+            { id: 11, name: '出国旅行英语', desc: '掌握出国旅行所需的英语表达，轻松应对各种场景。从签证到住宿，全方位覆盖。', price: 89, category: 'daily', icon: 'fa-plane', students: 3560, duration: '15小时', lessons: 45, outline: ['签证与入境', '酒店预订', '景点游览', '餐厅用餐', '购物指南', '紧急求助'] },
+            { id: 12, name: '社交英语技巧', desc: '学习社交场合英语表达，拓展国际人脉。提升社交自信，轻松应对各类社交场合。', price: 99, category: 'daily', icon: 'fa-users', students: 2780, duration: '18小时', lessons: 54, outline: ['自我介绍', '话题展开', '倾听技巧', '幽默表达', '文化差异', '社交礼仪'] }
+        ];
+        
+        let currentCourse = null;
+
+        const categoryNames = {
+            'all': '全部课程',
+            'beginner': '基础入门',
+            'intermediate': '进阶提升',
+            'business': '商务英语',
+            'daily': '日常交流'
+        };
+
+        function renderCourses(filter = 'all') {
+            const container = document.getElementById('courseList');
+            const filteredCourses = filter === 'all' ? courses : courses.filter(c => c.category === filter);
+            
+            container.innerHTML = filteredCourses.map(course => `
+                <div class="course-card bg-white rounded-xl overflow-hidden card-shadow cursor-pointer" onclick="showCourseDetail(${course.id})">
+                    <div class="h-44 bg-gradient-to-br from-primary to-blue-400 flex items-center justify-center relative">
+                        <i class="fa ${course.icon} text-5xl text-white"></i>
+                        <span class="absolute top-3 left-3 bg-white/90 text-primary text-xs px-2 py-1 rounded-full">${categoryNames[course.category]}</span>
+                        <span class="absolute top-3 right-3 bg-green-500 text-white text-xs px-2 py-1 rounded-full">免费</span>
+                        <span class="absolute bottom-3 right-3 text-white/80 text-xs"><i class="fa fa-arrow-right"></i> 点击查看详情</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-semibold mb-2">${course.name}</h3>
+                        <p class="text-gray-600 text-sm mb-3">${course.desc}</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center text-xs text-gray-500">
+                                <i class="fa fa-users mr-1"></i> ${course.students}人学习
+                            </div>
+                            <button onclick="event.stopPropagation(); startCourse(${course.id})" class="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors font-medium text-sm">
+                                <i class="fa fa-play-circle mr-1"></i>开始学习
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterCourses(category) {
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('bg-primary', 'text-white');
+                btn.classList.add('bg-gray-200', 'text-gray-700');
+            });
+            
+            document.getElementById(`cat-${category}`).classList.remove('bg-gray-200', 'text-gray-700');
+            document.getElementById(`cat-${category}`).classList.add('bg-primary', 'text-white');
+            
+            renderCourses(category);
+        }
+
+        function startCourse(courseId) {
+            window.location.href = `course-detail.html?id=${courseId}`;
+        }
+
+        function showCourseDetail(courseId) {
+            const course = courses.find(c => c.id === courseId);
+            currentCourse = course;
+            
+            document.getElementById('modalIcon').className = `fa ${course.icon} text-7xl text-white`;
+            document.getElementById('modalCategory').textContent = categoryNames[course.category];
+            document.getElementById('modalTitle').textContent = course.name;
+            document.getElementById('modalStudents').textContent = course.students;
+            document.getElementById('modalDuration').textContent = course.duration;
+            document.getElementById('modalLessons').textContent = course.lessons;
+            document.getElementById('modalDesc').textContent = course.desc;
+            document.getElementById('modalPrice').textContent = `¥${course.price}`;
+            
+            const outlineHtml = course.outline.map((item, index) => `
+                <div class="flex items-center p-2 bg-gray-50 rounded-lg">
+                    <span class="w-6 h-6 bg-primary text-white rounded-full flex items-center justify-center text-xs mr-3">${index + 1}</span>
+                    <span class="text-sm text-gray-700">${item}</span>
+                </div>
+            `).join('');
+            document.getElementById('modalOutline').innerHTML = outlineHtml;
+            
+            document.getElementById('courseModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('courseModal').classList.add('hidden');
+            document.body.style.overflow = '';
+            currentCourse = null;
+        }
+
+        function startCourseFromModal() {
+            if (currentCourse) {
+                closeModal();
+                startCourse(currentCourse.id);
+            }
+        }
+        
+        document.getElementById('courseModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('courseModal')) {
+                closeModal();
+            }
+        });
+
+        function updateUserUI() {
+            const userActions = document.getElementById('userActions');
+            const token = localStorage.getItem('token');
+            const user = JSON.parse(localStorage.getItem('user') || 'null');
+
+            if (token && user) {
+                userActions.innerHTML = `
+                    <a href="dashboard.html" class="text-gray-700 hover:text-primary">
+                        <i class="fa fa-user-circle mr-1"></i>${user.username}
+                    </a>
+                    <button onclick="logout()" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300">
+                        <i class="fa fa-sign-out mr-1"></i>退出
+                    </button>
+                `;
+            } else {
+                userActions.innerHTML = `
+                    <a href="login.html" class="text-gray-700 hover:text-primary">登录</a>
+                    <a href="login.html" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary/90">注册</a>
+                `;
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            updateUserUI();
+            window.location.href = 'index.html';
+        }
+
+        renderCourses();
+        updateUserUI();
+    </script>
 </body>
 </html>

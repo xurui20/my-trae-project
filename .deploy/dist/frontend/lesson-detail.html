@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>课程学习 - SpeakAI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <style>
+        .card-shadow { box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06); }
+        .nav-item:hover { background-color: #f1f5f9; }
+        .progress-bar { transition: width 0.5s ease; }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <nav class="bg-white shadow-sm">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between h-16 items-center">
+                <a href="index.html" class="text-2xl font-bold text-blue-600">SpeakAI</a>
+                <div class="flex items-center space-x-6">
+                    <a href="index.html" class="text-gray-700 hover:text-blue-600">首页</a>
+                    <a href="courses.html" class="text-blue-600 font-medium">课程</a>
+                    <a href="practice.html" class="text-gray-700 hover:text-blue-600">练习场</a>
+                    <a href="about.html" class="text-gray-700 hover:text-blue-600">关于我们</a>
+                </div>
+                <div class="flex items-center space-x-3" id="userActions"></div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="py-6">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center mb-6">
+                <a href="courses.html" class="text-blue-600 flex items-center mr-4">
+                    <i class="fa fa-arrow-left mr-2"></i> 返回课程列表
+                </a>
+                <span class="text-gray-400">/</span>
+                <a href="" id="backToCourse" class="text-gray-600 ml-4 hover:text-blue-600">返回课程</a>
+                <span class="text-gray-400">/</span>
+                <span class="text-gray-600 ml-4" id="lessonTitle">课时详情</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                <div class="lg:col-span-1">
+                    <div class="bg-white rounded-xl p-4 card-shadow sticky top-6">
+                        <h3 class="font-semibold mb-4 flex items-center">
+                            <i class="fa fa-list-ul mr-2 text-blue-600"></i>课程大纲
+                        </h3>
+                        <div id="lessonNav" class="space-y-1">
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-gray-100">
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-gray-600">学习进度</span>
+                                <span class="text-blue-600 font-medium" id="progressPercent">0%</span>
+                            </div>
+                            <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div id="progressBar" class="h-full bg-blue-600 rounded-full progress-bar"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-3">
+                    <div class="bg-gradient-to-br from-blue-500 to-blue-400 rounded-xl p-6 mb-6 text-white">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="inline-block bg-white/20 text-white text-sm px-3 py-1 rounded-full mb-2" id="courseCategory">基础入门</span>
+                                <h1 class="text-2xl font-bold mb-1" id="lessonName">课时名称</h1>
+                                <p class="text-white/80 text-sm" id="courseName">课程名称</p>
+                            </div>
+                            <span class="bg-white/20 px-3 py-1.5 rounded-lg text-sm">
+                                <i class="fa fa-clock-o mr-1"></i><span id="lessonDuration">20分钟</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-6 card-shadow mb-6">
+                        <h2 class="text-lg font-semibold mb-4 flex items-center">
+                            <i class="fa fa-play-circle mr-2 text-blue-600"></i>教学视频
+                        </h2>
+                        <div class="bg-gray-900 rounded-xl h-64 flex items-center justify-center relative">
+                            <div class="text-center">
+                                <button id="playVideo" class="w-20 h-20 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center mx-auto mb-4 transition-colors">
+                                    <i class="fa fa-play text-white text-3xl ml-1"></i>
+                                </button>
+                                <p class="text-white/80">点击播放教学视频</p>
+                            </div>
+                            <div class="absolute bottom-4 right-4 bg-black/50 px-3 py-1 rounded-full text-white text-sm">
+                                <span id="videoDuration">00:00 / <span id="totalDuration">00:00</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-6 card-shadow mb-6">
+                        <h2 class="text-lg font-semibold mb-4 flex items-center">
+                            <i class="fa fa-book-open mr-2 text-blue-600"></i>课程内容
+                        </h2>
+                        <div id="lessonContent" class="space-y-4 text-gray-700">
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-6 card-shadow mb-6">
+                        <h2 class="text-lg font-semibold mb-4 flex items-center">
+                            <i class="fa fa-language mr-2 text-blue-600"></i>重点单词
+                        </h2>
+                        <div id="vocabularyList" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-6 card-shadow mb-6">
+                        <h2 class="text-lg font-semibold mb-4 flex items-center">
+                            <i class="fa fa-pencil mr-2 text-blue-600"></i>互动练习
+                        </h2>
+                        <div id="exerciseSection">
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-6 card-shadow">
+                        <h2 class="text-lg font-semibold mb-4 flex items-center">
+                            <i class="fa fa-tasks mr-2 text-blue-600"></i>课后作业
+                        </h2>
+                        <div id="homeworkSection" class="space-y-3">
+                        </div>
+                        <button onclick="submitHomework()" class="mt-6 w-full py-3 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors font-medium flex items-center justify-center">
+                            <i class="fa fa-check-circle mr-2"></i>完成本节课
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-800 text-white py-6 mt-8">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; 2026 SpeakAI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const courseData = {
+            1: {
+                id: 1,
+                name: '零基础英语入门',
+                category: '基础入门',
+                lessons: [
+                    {
+                        id: 1,
+                        name: '第1课：英语字母表',
+                        duration: '20分钟',
+                        content: [
+                            { type: 'heading', text: '英语字母表' },
+                            { type: 'paragraph', text: '英语共有26个字母，分为大写和小写两种形式。掌握字母表是学习英语的第一步。' },
+                            { type: 'list', items: ['A a', 'B b', 'C c', 'D d', 'E e', 'F f', 'G g', 'H h', 'I i', 'J j', 'K k', 'L l', 'M m', 'N n', 'O o', 'P p', 'Q q', 'R r', 'S s', 'T t', 'U u', 'V v', 'W w', 'X x', 'Y y', 'Z z'] },
+                            { type: 'heading', text: '字母发音要点' },
+                            { type: 'paragraph', text: '每个字母都有其固定的发音，有些字母在不同单词中有不同的发音方式。建议多听标准发音，模仿练习。' },
+                            { type: 'tip', text: '小贴士：可以通过唱字母歌的方式来记忆字母顺序和发音哦！' }
+                        ],
+                        vocabulary: [
+                            { word: 'apple', meaning: '苹果', example: 'I eat an apple every day.' },
+                            { word: 'book', meaning: '书', example: 'I read a book.' },
+                            { word: 'cat', meaning: '猫', example: 'The cat is sleeping.' },
+                            { word: 'dog', meaning: '狗', example: 'I have a dog.' },
+                            { word: 'egg', meaning: '鸡蛋', example: 'I eat an egg for breakfast.' },
+                            { word: 'fish', meaning: '鱼', example: 'The fish swims in water.' }
+                        ],
+                        exercises: [
+                            { type: 'match', question: '将字母与对应的单词匹配', items: [{ letter: 'A', word: 'apple' }, { letter: 'B', word: 'book' }, { letter: 'C', word: 'cat' }, { letter: 'D', word: 'dog' }] },
+                            { type: 'fill', question: '填写正确的字母：_pple', answer: 'a' }
+                        ],
+                        homework: ['朗读字母表5遍', '写出你知道的以字母A开头的单词（至少5个）', '练习书写26个字母的大小写']
+                    },
+                    {
+                        id: 2,
+                        name: '第2课：国际音标入门',
+                        duration: '25分钟',
+                        content: [
+                            { type: 'heading', text: '什么是国际音标？' },
+                            { type: 'paragraph', text: '国际音标（IPA）是一套标准的语音符号系统，用于表示人类语言的发音。学习音标可以帮助我们正确发音。' },
+                            { type: 'heading', text: '元音音标' },
+                            { type: 'list', items: ['/iː/ - see', '/ɪ/ - sit', '/e/ - bed', '/æ/ - cat', '/ɑː/ - car', '/ʌ/ - cup', '/ɔː/ - door', '/ʊ/ - book', '/uː/ - food', '/ɜː/ - bird'] },
+                            { type: 'heading', text: '辅音音标' },
+                            { type: 'list', items: ['/p/ - pen', '/b/ - book', '/t/ - time', '/d/ - dog', '/k/ - cat', '/g/ - go', '/f/ - fish', '/v/ - van', '/s/ - sun', '/z/ - zoo'] },
+                            { type: 'tip', text: '小贴士：可以使用镜子观察口型，帮助掌握正确的发音方式。' }
+                        ],
+                        vocabulary: [
+                            { word: 'see', meaning: '看见', example: 'I can see the bird.' },
+                            { word: 'sit', meaning: '坐', example: 'Please sit down.' },
+                            { word: 'bed', meaning: '床', example: 'I sleep in bed.' },
+                            { word: 'car', meaning: '汽车', example: 'I drive a car.' },
+                            { word: 'cup', meaning: '杯子', example: 'I drink from a cup.' }
+                        ],
+                        exercises: [
+                            { type: 'choose', question: '选择正确的音标：cat', options: ['/kæt/', '/kʌt/', '/keɪt/'], answer: '/kæt/' },
+                            { type: 'fill', question: '填写正确的音标：book /b__k/', answer: 'ʊ' }
+                        ],
+                        homework: ['朗读元音音标5遍', '朗读辅音音标5遍', '找5个包含不同元音的单词并标注音标']
+                    },
+                    {
+                        id: 3,
+                        name: '第3课：基础发音练习',
+                        duration: '30分钟',
+                        content: [
+                            { type: 'heading', text: '发音练习的重要性' },
+                            { type: 'paragraph', text: '良好的发音是英语口语交流的基础。通过持续练习，可以让您的口语更加地道自然。' },
+                            { type: 'heading', text: '发音练习方法' },
+                            { type: 'paragraph', text: '1. 听标准发音 - 可以通过听力材料、英语电影等方式接触标准发音。' },
+                            { type: 'paragraph', text: '2. 模仿练习 - 跟读标准发音，注意模仿口型和语调。' },
+                            { type: 'paragraph', text: '3. 录音对比 - 录下自己的发音，与标准发音对比找出差异。' },
+                            { type: 'heading', text: '练习素材' },
+                            { type: 'list', items: ['She sells seashells by the seashore.', 'How can a clam cram in a clean cream can?', 'I saw Susie sitting in a shoe shine shop.', 'How many cookies could a good cook cook?'] },
+                            { type: 'tip', text: '小贴士：每天坚持练习10-15分钟，发音会有显著进步！' }
+                        ],
+                        vocabulary: [
+                            { word: 'practice', meaning: '练习', example: 'Practice makes perfect.' },
+                            { word: 'pronunciation', meaning: '发音', example: 'Your pronunciation is good.' },
+                            { word: 'listen', meaning: '听', example: 'Listen carefully.' },
+                            { word: 'repeat', meaning: '重复', example: 'Please repeat after me.' },
+                            { word: 'speak', meaning: '说', example: 'Speak slowly.' }
+                        ],
+                        exercises: [
+                            { type: 'speak', question: '跟读练习：She sells seashells by the seashore.' },
+                            { type: 'choose', question: '哪个单词发音不同？', options: ['ship', 'sheep', 'shop', 'fish'], answer: 'sheep' }
+                        ],
+                        homework: ['每天跟读绕口令5分钟', '录制自己的发音并对比标准发音', '找一个英语伙伴进行对话练习']
+                    },
+                    {
+                        id: 4,
+                        name: '第4课：常用问候语',
+                        duration: '20分钟',
+                        content: [
+                            { type: 'heading', text: '日常问候语' },
+                            { type: 'paragraph', text: '问候语是日常交流中最常用的表达方式，掌握它们是建立良好沟通的第一步。' },
+                            { type: 'heading', text: '常见问候语' },
+                            { type: 'list', items: ['Hello! - 你好！', 'Hi! - 嗨！', 'Good morning! - 早上好！', 'Good afternoon! - 下午好！', 'Good evening! - 晚上好！', 'How are you? - 你好吗？', 'I\'m fine, thank you. - 我很好，谢谢。', 'Nice to meet you. - 很高兴认识你。'] },
+                            { type: 'heading', text: '告别用语' },
+                            { type: 'list', items: ['Goodbye! - 再见！', 'See you later! - 回头见！', 'See you tomorrow! - 明天见！', 'Have a nice day! - 祝你有美好的一天！'] },
+                            { type: 'tip', text: '小贴士：在英语中，问候语的使用非常频繁，多练习可以让您的口语更加自然！' }
+                        ],
+                        vocabulary: [
+                            { word: 'hello', meaning: '你好', example: 'Hello, how are you?' },
+                            { word: 'good', meaning: '好的', example: 'Good morning!' },
+                            { word: 'meet', meaning: '遇见', example: 'Nice to meet you.' },
+                            { word: 'bye', meaning: '再见', example: 'Bye, see you later.' },
+                            { word: 'thank', meaning: '感谢', example: 'Thank you!' }
+                        ],
+                        exercises: [
+                            { type: 'translate', question: '将中文翻译成英文：你好！', answer: 'Hello!' },
+                            { type: 'match', question: '匹配问候语', items: [{ chinese: '早上好', english: 'Good morning' }, { chinese: '晚上好', english: 'Good evening' }, { chinese: '很高兴认识你', english: 'Nice to meet you' }] }
+                        ],
+                        homework: ['练习问候语对话', '用英语向家人或朋友问候', '学习3个新的问候语']
+                    },
+                    {
+                        id: 5,
+                        name: '第5课：自我介绍',
+                        duration: '25分钟',
+                        content: [
+                            { type: 'heading', text: '如何做自我介绍' },
+                            { type: 'paragraph', text: '自我介绍是认识新朋友的重要环节。一个好的自我介绍可以让别人快速了解您。' },
+                            { type: 'heading', text: '自我介绍的结构' },
+                            { type: 'paragraph', text: '1. 问候 - Hello! / Hi!' },
+                            { type: 'paragraph', text: '2. 介绍姓名 - My name is... / I am...' },
+                            { type: 'paragraph', text: '3. 介绍来自哪里 - I am from...' },
+                            { type: 'paragraph', text: '4. 介绍职业或身份 - I am a student / I work as...' },
+                            { type: 'paragraph', text: '5. 表达兴趣爱好 - I like... / My hobby is...' },
+                            { type: 'heading', text: '示例对话' },
+                            { type: 'paragraph', text: 'A: Hello! My name is John. What\'s your name?' },
+                            { type: 'paragraph', text: 'B: Hi! I\'m Sarah. Nice to meet you.' },
+                            { type: 'paragraph', text: 'A: Nice to meet you too. Where are you from?' },
+                            { type: 'paragraph', text: 'B: I\'m from China. And you?' },
+                            { type: 'paragraph', text: 'A: I\'m from the United States.' },
+                            { type: 'tip', text: '小贴士：自我介绍时保持微笑和眼神交流，可以给人留下好印象！' }
+                        ],
+                        vocabulary: [
+                            { word: 'name', meaning: '名字', example: 'What\'s your name?' },
+                            { word: 'from', meaning: '来自', example: 'I am from China.' },
+                            { word: 'student', meaning: '学生', example: 'I am a student.' },
+                            { word: 'work', meaning: '工作', example: 'I work in a company.' },
+                            { word: 'like', meaning: '喜欢', example: 'I like reading.' }
+                        ],
+                        exercises: [
+                            { type: 'fill', question: '填写正确的单词：My _____ is Tom.', answer: 'name' },
+                            { type: 'translate', question: '将句子翻译成英文：我来自中国。', answer: 'I am from China.' }
+                        ],
+                        homework: ['准备一段1分钟的自我介绍', '与朋友进行自我介绍练习', '学习5个关于职业的单词']
+                    },
+                    {
+                        id: 6,
+                        name: '第6课：基础句型',
+                        duration: '30分钟',
+                        content: [
+                            { type: 'heading', text: '英语基本句型' },
+                            { type: 'paragraph', text: '掌握基本句型是构建英语句子的基础。英语中有五种基本句型结构。' },
+                            { type: 'heading', text: '五种基本句型' },
+                            { type: 'paragraph', text: '1. S + V (主语 + 谓语)' },
+                            { type: 'paragraph', text: '   Example: He runs. / Birds fly.' },
+                            { type: 'paragraph', text: '2. S + V + O (主语 + 谓语 + 宾语)' },
+                            { type: 'paragraph', text: '   Example: She eats apples. / I read books.' },
+                            { type: 'paragraph', text: '3. S + V + C (主语 + 谓语 + 表语)' },
+                            { type: 'paragraph', text: '   Example: He is happy. / The sky is blue.' },
+                            { type: 'paragraph', text: '4. S + V + IO + DO (主语 + 谓语 + 间接宾语 + 直接宾语)' },
+                            { type: 'paragraph', text: '   Example: She gave me a gift. / I told him a story.' },
+                            { type: 'paragraph', text: '5. S + V + O + C (主语 + 谓语 + 宾语 + 宾语补足语)' },
+                            { type: 'paragraph', text: '   Example: They made him happy. / I found the book interesting.' },
+                            { type: 'tip', text: '小贴士：多分析句子结构，有助于更好地理解和运用英语语法！' }
+                        ],
+                        vocabulary: [
+                            { word: 'run', meaning: '跑', example: 'He runs every day.' },
+                            { word: 'eat', meaning: '吃', example: 'She eats apples.' },
+                            { word: 'read', meaning: '读', example: 'I read books.' },
+                            { word: 'happy', meaning: '快乐的', example: 'He is happy.' },
+                            { word: 'give', meaning: '给', example: 'She gave me a gift.' }
+                        ],
+                        exercises: [
+                            { type: 'analyze', question: '分析句子结构：She drinks coffee.', answer: 'S + V + O' },
+                            { type: 'make', question: '用 "I + like + ..." 造句', example: 'I like music.' }
+                        ],
+                        homework: ['分析10个简单句子的结构', '用五种基本句型各造一个句子', '背诵5个常用动词']
+                    },
+                    {
+                        id: 7,
+                        name: '第7课：数字与时间',
+                        duration: '20分钟',
+                        content: [
+                            { type: 'heading', text: '英语数字' },
+                            { type: 'paragraph', text: '数字在日常生活中无处不在，掌握英语数字是非常重要的。' },
+                            { type: 'heading', text: '0-20的数字' },
+                            { type: 'list', items: ['0 - zero', '1 - one', '2 - two', '3 - three', '4 - four', '5 - five', '6 - six', '7 - seven', '8 - eight', '9 - nine', '10 - ten', '11 - eleven', '12 - twelve', '13 - thirteen', '14 - fourteen', '15 - fifteen', '16 - sixteen', '17 - seventeen', '18 - eighteen', '19 - nineteen', '20 - twenty'] },
+                            { type: 'heading', text: '时间表达' },
+                            { type: 'paragraph', text: '1. 整点表达：It\'s + 数字 + o\'clock' },
+                            { type: 'paragraph', text: '   Example: It\'s three o\'clock.' },
+                            { type: 'paragraph', text: '2. 半点表达：It\'s half past + 数字' },
+                            { type: 'paragraph', text: '   Example: It\'s half past three.' },
+                            { type: 'paragraph', text: '3. 分钟表达：It\'s + 分钟 + past/to + 小时' },
+                            { type: 'paragraph', text: '   Example: It\'s ten past three. / It\'s ten to four.' },
+                            { type: 'tip', text: '小贴士：时间表达在日常生活中经常用到，多加练习就能熟练掌握！' }
+                        ],
+                        vocabulary: [
+                            { word: 'time', meaning: '时间', example: 'What time is it?' },
+                            { word: 'clock', meaning: '时钟', example: 'Look at the clock.' },
+                            { word: 'hour', meaning: '小时', example: 'An hour has 60 minutes.' },
+                            { word: 'minute', meaning: '分钟', example: 'Wait a minute.' },
+                            { word: 'second', meaning: '秒', example: 'One second.' }
+                        ],
+                        exercises: [
+                            { type: 'translate', question: '将时间翻译成英语：3点整', answer: 'It\'s three o\'clock.' },
+                            { type: 'fill', question: '填写正确的单词：It\'s half _____ five.', answer: 'past' }
+                        ],
+                        homework: ['背诵0-20的数字', '用英语表达一天中的不同时间', '学习30、40、50、60等十位数的表达']
+                    },
+                    {
+                        id: 8,
+                        name: '第8课：家庭与朋友',
+                        duration: '25分钟',
+                        content: [
+                            { type: 'heading', text: '家庭成员' },
+                            { type: 'paragraph', text: '家庭是每个人生活的重要组成部分，学习家庭成员的英语表达是非常实用的。' },
+                            { type: 'heading', text: '家庭成员词汇' },
+                            { type: 'list', items: ['father - 父亲', 'mother - 母亲', 'brother - 兄弟', 'sister - 姐妹', 'son - 儿子', 'daughter - 女儿', 'grandfather - 祖父', 'grandmother - 祖母', 'uncle - 叔叔/舅舅', 'aunt - 阿姨/姑姑', 'cousin - 堂兄弟姐妹', 'nephew - 侄子', 'niece - 侄女'] },
+                            { type: 'heading', text: '朋友相关词汇' },
+                            { type: 'list', items: ['friend - 朋友', 'best friend - 最好的朋友', 'classmate - 同学', 'colleague - 同事', 'roommate - 室友', 'pen pal - 笔友'] },
+                            { type: 'heading', text: '常用表达' },
+                            { type: 'paragraph', text: 'I have a big family. - 我有一个大家庭。' },
+                            { type: 'paragraph', text: 'My father is a doctor. - 我的父亲是一名医生。' },
+                            { type: 'paragraph', text: 'She is my best friend. - 她是我最好的朋友。' },
+                            { type: 'paragraph', text: 'We are good friends. - 我们是好朋友。' },
+                            { type: 'tip', text: '小贴士：介绍家人和朋友是常见的话题，多练习可以让您的表达更加流利！' }
+                        ],
+                        vocabulary: [
+                            { word: 'family', meaning: '家庭', example: 'I love my family.' },
+                            { word: 'father', meaning: '父亲', example: 'My father is tall.' },
+                            { word: 'mother', meaning: '母亲', example: 'My mother is kind.' },
+                            { word: 'friend', meaning: '朋友', example: 'She is my friend.' },
+                            { word: 'love', meaning: '爱', example: 'I love you.' }
+                        ],
+                        exercises: [
+                            { type: 'translate', question: '将句子翻译成英语：这是我的妈妈。', answer: 'This is my mother.' },
+                            { type: 'match', question: '匹配家庭成员', items: [{ chinese: '父亲', english: 'father' }, { chinese: '姐妹', english: 'sister' }, { chinese: '朋友', english: 'friend' }] }
+                        ],
+                        homework: ['用英语介绍您的家庭成员', '学习5个关于家庭的形容词', '写一篇简短的介绍家庭的短文']
+                    }
+                ]
+            },
+            2: {
+                id: 2,
+                name: '英语字母与发音',
+                category: '基础入门',
+                lessons: [
+                    {
+                        id: 1,
+                        name: '第1课：字母发音基础',
+                        duration: '15分钟',
+                        content: [
+                            { type: 'heading', text: '字母发音规则' },
+                            { type: 'paragraph', text: '每个英语字母都有其基本发音，但在不同单词中可能会有变化。了解字母发音规则是学好发音的基础。' },
+                            { type: 'heading', text: '元音字母发音' },
+                            { type: 'paragraph', text: 'A, E, I, O, U是英语中的元音字母，它们在单词中有多种发音方式。' },
+                            { type: 'list', items: ['A: /eɪ/ (cake), /æ/ (cat), /ɑː/ (car)', 'E: /iː/ (bee), /e/ (bed), /ɪ/ (begin)', 'I: /aɪ/ (bike), /ɪ/ (sit), /iː/ (machine)', 'O: /oʊ/ (boat), /ɒ/ (hot), /ʌ/ (love)', 'U: /juː/ (use), /ʌ/ (bus), /uː/ (rule)'] },
+                            { type: 'tip', text: '小贴士：多听多读是掌握发音的关键！' }
+                        ],
+                        vocabulary: [{ word: 'cake', meaning: '蛋糕' }, { word: 'cat', meaning: '猫' }, { word: 'bee', meaning: '蜜蜂' }, { word: 'bed', meaning: '床' }, { word: 'bike', meaning: '自行车' }],
+                        exercises: [{ type: 'choose', question: '字母A在哪个单词中发/eɪ/音？', options: ['cat', 'cake', 'car'], answer: 'cake' }],
+                        homework: ['练习元音字母的不同发音', '找5个包含不同元音发音的单词']
+                    },
+                    {
+                        id: 2,
+                        name: '第2课：元音音标',
+                        duration: '20分钟',
+                        content: [
+                            { type: 'heading', text: '单元音与双元音' },
+                            { type: 'paragraph', text: '元音音标分为单元音和双元音两大类。单元音发音时口型保持不变，双元音发音时口型会发生变化。' },
+                            { type: 'heading', text: '单元音' },
+                            { type: 'list', items: ['前元音：/iː/, /ɪ/, /e/, /æ/', '中元音：/ɜː/, /ə/, /ʌ/', '后元音：/ɑː/, /ɒ/, /ɔː/, /ʊ/, /uː/'] },
+                            { type: 'heading', text: '双元音' },
+                            { type: 'list', items: ['/eɪ/, /aɪ/, /ɔɪ/, /əʊ/, /aʊ/, /ɪə/, /eə/, /ʊə/'] },
+                            { type: 'tip', text: '小贴士：注意发音时的口型变化！' }
+                        ],
+                        vocabulary: [{ word: 'eat', meaning: '吃' }, { word: 'sit', meaning: '坐' }, { word: 'bed', meaning: '床' }, { word: 'car', meaning: '汽车' }, { word: 'book', meaning: '书' }],
+                        exercises: [{ type: 'match', question: '匹配音标和单词', items: [{ phonetic: '/iː/', word: 'eat' }, { phonetic: '/ɪ/', word: 'sit' }, { phonetic: '/æ/', word: 'cat' }] }],
+                        homework: ['朗读所有单元音和双元音', '找包含每个元音音标的单词']
+                    },
+                    {
+                        id: 3,
+                        name: '第3课：辅音音标',
+                        duration: '20分钟',
+                        content: [
+                            { type: 'heading', text: '辅音音标的分类' },
+                            { type: 'paragraph', text: '辅音音标根据发音方式可以分为爆破音、摩擦音、破擦音、鼻音、舌侧音和半元音。' },
+                            { type: 'heading', text: '爆破音' },
+                            { type: 'list', items: ['/p/, /b/, /t/, /d/, /k/, /g/'] },
+                            { type: 'heading', text: '摩擦音' },
+                            { type: 'list', items: ['/f/, /v/, /s/, /z/, /ʃ/, /ʒ/, /θ/, /ð/, /h/'] },
+                            { type: 'tip', text: '小贴士：注意区分清辅音和浊辅音！' }
+                        ],
+                        vocabulary: [{ word: 'pen', meaning: '钢笔' }, { word: 'book', meaning: '书' }, { word: 'fish', meaning: '鱼' }, { word: 'sun', meaning: '太阳' }, { word: 'moon', meaning: '月亮' }],
+                        exercises: [{ type: 'choose', question: '哪个是浊辅音？', options: ['/p/', '/b/', '/t/'], answer: '/b/' }],
+                        homework: ['朗读所有辅音音标', '练习区分清辅音和浊辅音']
+                    },
+                    {
+                        id: 4,
+                        name: '第4课：连读技巧',
+                        duration: '25分钟',
+                        content: [
+                            { type: 'heading', text: '什么是连读？' },
+                            { type: 'paragraph', text: '连读是英语口语中的重要现象，指的是相邻单词之间的音素相互影响而产生的连读效果。' },
+                            { type: 'heading', text: '常见连读规则' },
+                            { type: 'paragraph', text: '1. 辅音+元音连读：前一个单词结尾的辅音与后一个单词开头的元音连读' },
+                            { type: 'paragraph', text: '   Example: an apple → /ænæpəl/' },
+                            { type: 'tip', text: '小贴士：多加听原版英语材料，感受连读的自然节奏！' }
+                        ],
+                        vocabulary: [{ word: 'apple', meaning: '苹果' }, { word: 'far', meaning: '远的' }, { word: 'big', meaning: '大的' }, { word: 'get', meaning: '得到' }, { word: 'look', meaning: '看' }],
+                        exercises: [{ type: 'practice', question: '练习连读：get up, look at, put on' }],
+                        homework: ['练习常见连读短语', '听英语歌曲感受连读']
+                    },
+                    {
+                        id: 5,
+                        name: '第5课：重音规则',
+                        duration: '15分钟',
+                        content: [
+                            { type: 'heading', text: '什么是重音？' },
+                            { type: 'paragraph', text: '重音指的是在单词或句子中某个音节发音更响亮、更长、更高的现象。正确的重音对于理解和表达都非常重要。' },
+                            { type: 'heading', text: '单词重音规则' },
+                            { type: 'paragraph', text: '1. 双音节词通常在第一个音节重读' },
+                            { type: 'paragraph', text: '   Example: \'happy, \'student, \'teacher' },
+                            { type: 'tip', text: '小贴士：错误的重音可能会导致误解！' }
+                        ],
+                        vocabulary: [{ word: 'happy', meaning: '快乐的' }, { word: 'student', meaning: '学生' }, { word: 'information', meaning: '信息' }, { word: 'dictionary', meaning: '字典' }, { word: 'important', meaning: '重要的' }],
+                        exercises: [{ type: 'mark', question: '标出单词的重音：photographic, dictionary, important' }],
+                        homework: ['练习标出单词的重音', '朗读10个多音节单词']
+                    },
+                    {
+                        id: 6,
+                        name: '第6课：语调练习',
+                        duration: '20分钟',
+                        content: [
+                            { type: 'heading', text: '什么是语调？' },
+                            { type: 'paragraph', text: '语调是指说话时声音的高低变化。不同的语调可以表达不同的情感和意思。' },
+                            { type: 'heading', text: '基本语调类型' },
+                            { type: 'paragraph', text: '1. 降调：用于陈述句、特殊疑问句、命令句' },
+                            { type: 'paragraph', text: '2. 升调：用于一般疑问句、列举事物' },
+                            { type: 'tip', text: '小贴士：语调可以传达丰富的情感！' }
+                        ],
+                        vocabulary: [{ word: 'question', meaning: '问题' }, { word: 'statement', meaning: '陈述' }, { word: 'command', meaning: '命令' }, { word: 'emotion', meaning: '情感' }, { word: 'expression', meaning: '表达' }],
+                        exercises: [{ type: 'practice', question: '用正确的语调朗读句子：Are you coming? / I am here.' }],
+                        homework: ['练习不同语调的句子', '听英语对话模仿语调']
+                    }
+                ]
+            },
+            3: {
+                id: 3,
+                name: '基础语法精讲',
+                category: '基础入门',
+                lessons: [
+                    {
+                        id: 1,
+                        name: '第1课：句子成分',
+                        duration: '20分钟',
+                        content: [
+                            { type: 'heading', text: '句子的基本成分' },
+                            { type: 'paragraph', text: '一个完整的句子通常包含主语、谓语、宾语、定语、状语和补语等成分。' },
+                            { type: 'heading', text: '主语' },
+                            { type: 'paragraph', text: '主语是句子的主体，表示动作的执行者或被描述的对象。' },
+                            { type: 'heading', text: '谓语' },
+                            { type: 'paragraph', text: '谓语表示主语的动作或状态。' },
+                            { type: 'heading', text: '宾语' },
+                            { type: 'paragraph', text: '宾语表示动作的对象或承受者。' },
+                            { type: 'tip', text: '小贴士：分析句子成分是理解语法的基础！' }
+                        ],
+                        vocabulary: [{ word: 'subject', meaning: '主语' }, { word: 'verb', meaning: '谓语' }, { word: 'object', meaning: '宾语' }, { word: 'sentence', meaning: '句子' }, { word: 'grammar', meaning: '语法' }],
+                        exercises: [{ type: 'analyze', question: '分析句子成分：She eats apples.', answer: '主语: She, 谓语: eats, 宾语: apples' }],
+                        homework: ['分析10个简单句子的成分', '用主语+谓语+宾语结构造句']
+                    },
+                    {
+                        id: 2,
+                        name: '第2课：一般现在时',
+                        duration: '25分钟',
+                        content: [
+                            { type: 'heading', text: '一般现在时的用法' },
+                            { type: 'paragraph', text: '一般现在时用于表示经常性、习惯性的动作，或者表示客观事实和真理。' },
+                            { type: 'heading', text: '基本结构' },
+                            { type: 'paragraph', text: '肯定句：主语 + 动词原形/第三人称单数' },
+                            { type: 'heading', text: '第三人称单数变化' },
+                            { type: 'list', items: ['一般动词加-s: works, plays', '以s/x/sh/ch/o结尾加-es: goes, watches', '以辅音字母+y结尾变y为i加-es: studies, flies'] },
+                            { type: 'tip', text: '小贴士：注意第三人称单数的变化规则！' }
+                        ],
+                        vocabulary: [{ word: 'work', meaning: '工作' }, { word: 'play', meaning: '玩' }, { word: 'go', meaning: '去' }, { word: 'study', meaning: '学习' }, { word: 'fly', meaning: '飞' }],
+                        exercises: [
+                            { type: 'fill', question: '填空：She _______ (study) English every day.', answer: 'studies' },
+                            { type: 'translate', question: '翻译：他每天工作。', answer: 'He works every day.' }
+                        ],
+                        homework: ['用一般现在时造5个句子', '练习第三人称单数变化']
+                    },
+                    {
+                        id: 3,
+                        name: '第3课：一般过去时',
+                        duration: '25分钟',
+                        content: [
+                            { type: 'heading', text: '一般过去时的用法' },
+                            { type: 'paragraph', text: '一般过去时用于表示过去发生的动作或存在的状态。' },
+                            { type: 'heading', text: '规则动词过去式变化' },
+                            { type: 'list', items: ['一般动词加-ed: worked, played', '以e结尾加-d: liked, used', '以辅音字母+y结尾变y为i加-ed: studied, tried'] },
+                            { type: 'heading', text: '不规则动词' },
+                            { type: 'list', items: ['be: was/were', 'have: had', 'do: did', 'go: went'] },
+                            { type: 'tip', text: '小贴士：不规则动词需要专门记忆！' }
+                        ],
+                        vocabulary: [{ word: 'work', meaning: '工作' }, { word: 'play', meaning: '玩' }, { word: 'go', meaning: '去' }, { word: 'see', meaning: '看见' }, { word: 'make', meaning: '制作' }],
+                        exercises: [
+                            { type: 'fill', question: '填空：He _______ (go) to the park yesterday.', answer: 'went' },
+                            { type: 'translate', question: '翻译：我昨天学习了英语。', answer: 'I studied English yesterday.' }
+                        ],
+                        homework: ['用一般过去时造5个句子', '背诵10个不规则动词']
+                    },
+                    {
+                        id: 4,
+                        name: '第4课：一般将来时',
+                        duration: '20分钟',
+                        content: [
+                            { type: 'heading', text: '一般将来时的用法' },
+                            { type: 'paragraph', text: '一般将来时用于表示将来发生的动作或存在的状态。' },
+                            { type: 'heading', text: '基本结构' },
+                            { type: 'paragraph', text: '1. will + 动词原形' },
+                            { type: 'paragraph', text: '2. be going to + 动词原形' },
+                            { type: 'heading', text: 'will vs be going to' },
+                            { type: 'paragraph', text: 'will: 表示临时决定或预测' },
+                            { type: 'paragraph', text: 'be going to: 表示计划好的事情' },
+                            { type: 'tip', text: '小贴士：掌握不同将来时表达方式的区别！' }
+                        ],
+                        vocabulary: [{ word: 'tomorrow', meaning: '明天' }, { word: 'future', meaning: '将来' }, { word: 'plan', meaning: '计划' }, { word: 'decide', meaning: '决定' }, { word: 'predict', meaning: '预测' }],
+                        exercises: [
+                            { type: 'choose', question: '选择正确的形式：I _______ study tomorrow.', options: ['will', 'am going to'], answer: 'am going to' },
+                            { type: 'translate', question: '翻译：我明天要去公园。', answer: 'I will go to the park tomorrow.' }
+                        ],
+                        homework: ['用不同形式的将来时造句', '区分will和be going to的用法']
+                    },
+                    {
+                        id: 5,
+                        name: '第5课：现在进行时',
+                        duration: '20分钟',
+                        content: [
+                            { type: 'heading', text: '现在进行时的用法' },
+                            { type: 'paragraph', text: '现在进行时用于表示当前正在进行的动作。' },
+                            { type: 'heading', text: '基本结构' },
+                            { type: 'paragraph', text: '主语 + am/is/are + 动词-ing' },
+                            { type: 'heading', text: '动词-ing变化规则' },
+                            { type: 'list', items: ['一般动词加-ing: working, playing', '以不发音e结尾去e加-ing: writing, making'] },
+                            { type: 'tip', text: '小贴士：注意不要使用表示状态的动词的进行时！' }
+                        ],
+                        vocabulary: [{ word: 'work', meaning: '工作' }, { word: 'play', meaning: '玩' }, { word: 'write', meaning: '写' }, { word: 'run', meaning: '跑' }, { word: 'sit', meaning: '坐' }],
+                        exercises: [
+                            { type: 'fill', question: '填空：She _______ (write) a letter now.', answer: 'is writing' },
+                            { type: 'translate', question: '翻译：他们正在玩游戏。', answer: 'They are playing games.' }
+                        ],
+                        homework: ['用现在进行时描述正在发生的事情', '练习动词-ing形式变化']
+                    },
+                    {
+                        id: 6,
+                        name: '第6课：名词与冠词',
+                        duration: '30分钟',
+                        content: [
+                            { type: 'heading', text: '名词的分类' },
+                            { type: 'paragraph', text: '名词可以分为可数名词和不可数名词两大类。' },
+                            { type: 'heading', text: '可数名词' },
+                            { type: 'paragraph', text: '可以计数的名词，有单数和复数形式。' },
+                            { type: 'heading', text: '不可数名词' },
+                            { type: 'paragraph', text: '不可以计数的名词，通常没有复数形式。' },
+                            { type: 'heading', text: '冠词的用法' },
+                            { type: 'paragraph', text: 'a/an: 用于单数可数名词前，表示泛指' },
+                            { type: 'paragraph', text: 'the: 用于特指的名词前' },
+                            { type: 'tip', text: '小贴士：注意a和an的用法区别！' }
+                        ],
+                        vocabulary: [{ word: 'book', meaning: '书' }, { word: 'box', meaning: '盒子' }, { word: 'family', meaning: '家庭' }, { word: 'water', meaning: '水' }, { word: 'information', meaning: '信息' }],
+                        exercises: [
+                            { type: 'fill', question: '填空：I have _______ book.', answer: 'a' },
+                            { type: 'choose', question: '选择：_______ apple / _______ book', options: ['a', 'an'], answer: 'an, a' }
+                        ],
+                        homework: ['练习名词复数变化', '用a/an/the填空']
+                    }
+                ]
+            }
+        };
+
+        function getParams() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return {
+                courseId: parseInt(urlParams.get('courseId')) || 1,
+                lessonId: parseInt(urlParams.get('lessonId')) || 1
+            };
+        }
+
+        function loadLesson() {
+            const { courseId, lessonId } = getParams();
+            const course = courseData[courseId] || courseData[1];
+            const lesson = course.lessons.find(l => l.id === lessonId) || course.lessons[0];
+
+            document.getElementById('lessonTitle').textContent = lesson.name;
+            document.getElementById('lessonName').textContent = lesson.name;
+            document.getElementById('courseName').textContent = course.name;
+            document.getElementById('courseCategory').textContent = course.category;
+            document.getElementById('lessonDuration').textContent = lesson.duration;
+            document.getElementById('totalDuration').textContent = lesson.duration;
+
+            document.getElementById('backToCourse').href = `course-detail.html?id=${courseId}`;
+
+            renderLessonNav(course, lessonId);
+            renderLessonContent(lesson);
+            renderVocabulary(lesson);
+            renderExercises(lesson);
+            renderHomework(lesson);
+            
+            const completedLessons = course.lessons.filter((l, index) => index < course.lessons.findIndex(l => l.id === lessonId)).length;
+            const progress = Math.round((completedLessons / course.lessons.length) * 100);
+            document.getElementById('progressPercent').textContent = `${progress}%`;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+        }
+
+        function renderLessonNav(course, currentLessonId) {
+            const navContainer = document.getElementById('lessonNav');
+            navContainer.innerHTML = course.lessons.map((lesson, index) => {
+                const isActive = lesson.id === currentLessonId;
+                const isCompleted = index < course.lessons.findIndex(l => l.id === currentLessonId);
+                return `
+                    <a href="lesson-detail.html?courseId=${course.id}&lessonId=${lesson.id}" class="nav-item flex items-center p-3 rounded-lg transition-colors block ${isActive ? 'bg-blue-50' : ''}">
+                        <div class="w-6 h-6 ${isCompleted ? 'bg-green-500' : isActive ? 'bg-blue-600' : 'bg-gray-200'} text-white rounded-full flex items-center justify-center text-xs mr-3">
+                            ${isCompleted ? '<i class="fa fa-check"></i>' : index + 1}
+                        </div>
+                        <div class="flex-1 text-left">
+                            <div class="text-sm font-medium ${isActive ? 'text-blue-600' : 'text-gray-700'}">${lesson.name}</div>
+                            <div class="text-xs text-gray-400">${lesson.duration}</div>
+                        </div>
+                    </a>
+                `;
+            }).join('');
+        }
+
+        function renderLessonContent(lesson) {
+            const contentContainer = document.getElementById('lessonContent');
+            contentContainer.innerHTML = lesson.content.map(item => {
+                switch(item.type) {
+                    case 'heading':
+                        return `<h3 class="text-lg font-semibold text-gray-800">${item.text}</h3>`;
+                    case 'paragraph':
+                        return `<p class="text-gray-600">${item.text}</p>`;
+                    case 'list':
+                        return `<ul class="list-disc ml-6 space-y-1">${item.items.map(i => `<li class="text-gray-600">${i}</li>`).join('')}</ul>`;
+                    case 'tip':
+                        return `<div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg">
+                                    <p class="text-blue-800"><i class="fa fa-lightbulb-o mr-2"></i>${item.text}</p>
+                               </div>`;
+                    default:
+                        return `<p>${item.text}</p>`;
+                }
+            }).join('');
+        }
+
+        function renderVocabulary(lesson) {
+            const vocabContainer = document.getElementById('vocabularyList');
+            vocabContainer.innerHTML = lesson.vocabulary.map(item => `
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-lg font-bold text-blue-600">${item.word}</span>
+                        <span class="text-gray-600">${item.meaning}</span>
+                    </div>
+                    ${item.example ? `<p class="text-sm text-gray-500 italic">"${item.example}"</p>` : ''}
+                </div>
+            `).join('');
+        }
+
+        function renderExercises(lesson) {
+            const exerciseContainer = document.getElementById('exerciseSection');
+            let html = '';
+            
+            lesson.exercises.forEach((exercise, index) => {
+                html += `<div class="mb-6">
+                    <h4 class="font-semibold mb-3">练习 ${index + 1}: ${exercise.question}</h4>`;
+                
+                switch(exercise.type) {
+                    case 'match':
+                        html += `<div class="grid grid-cols-2 gap-3">
+                            ${exercise.items.map((item, i) => `
+                                <div class="bg-gray-50 rounded-lg p-3 flex items-center">
+                                    <span class="font-medium mr-2">${item.letter || item.chinese}</span>
+                                    <span class="text-gray-500">${item.word || item.english}</span>
+                                </div>
+                            `).join('')}
+                        </div>`;
+                        break;
+                    case 'fill':
+                        html += `<div class="bg-gray-50 rounded-lg p-4">
+                            <p class="mb-2">${exercise.question}</p>
+                            <input type="text" class="border rounded-lg px-3 py-2 w-48" placeholder="输入答案">
+                            <button onclick="checkAnswer(this, '${exercise.answer}')" class="ml-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">检查</button>
+                        </div>`;
+                        break;
+                    case 'choose':
+                        html += `<div class="space-y-2">
+                            ${exercise.options.map(opt => `
+                                <label class="flex items-center p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100">
+                                    <input type="radio" name="exercise-${index}" value="${opt}">
+                                    <span class="ml-2">${opt}</span>
+                                </label>
+                            `).join('')}
+                            <button onclick="checkChooseAnswer(${index}, '${exercise.answer}')" class="mt-3 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">检查答案</button>
+                        </div>`;
+                        break;
+                    case 'translate':
+                        html += `<div class="bg-gray-50 rounded-lg p-4">
+                            <p class="mb-2">${exercise.question}</p>
+                            <input type="text" class="border rounded-lg px-3 py-2 w-full" placeholder="输入翻译">
+                            <button onclick="checkAnswer(this, '${exercise.answer}')" class="mt-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">检查</button>
+                        </div>`;
+                        break;
+                    case 'practice':
+                    case 'speak':
+                        html += `<div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                            <p class="text-green-800 flex items-center">
+                                <i class="fa fa-headphones mr-2"></i> ${exercise.question}
+                            </p>
+                            <button onclick="speakPractice()" class="mt-3 px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600">
+                                <i class="fa fa-microphone mr-2"></i>跟读练习
+                            </button>
+                        </div>`;
+                        break;
+                    default:
+                        html += `<p class="text-gray-500">${exercise.question}</p>`;
+                }
+                
+                html += `</div>`;
+            });
+            
+            exerciseContainer.innerHTML = html;
+        }
+
+        function renderHomework(lesson) {
+            const homeworkContainer = document.getElementById('homeworkSection');
+            homeworkContainer.innerHTML = lesson.homework.map((item, index) => `
+                <div class="flex items-start">
+                    <span class="w-6 h-6 bg-blue-600 text-white rounded-full flex items-center justify-center text-sm mr-3 flex-shrink-0">${index + 1}</span>
+                    <span class="text-gray-600">${item}</span>
+                </div>
+            `).join('');
+        }
+
+        function checkAnswer(button, correctAnswer) {
+            const input = button.previousElementSibling;
+            if (input.value.toLowerCase() === correctAnswer.toLowerCase()) {
+                input.style.borderColor = '#10B981';
+                button.textContent = '✓ 正确！';
+                button.style.backgroundColor = '#10B981';
+            } else {
+                input.style.borderColor = '#EF4444';
+                button.textContent = `✗ 答案是: ${correctAnswer}`;
+                button.style.backgroundColor = '#EF4444';
+            }
+        }
+
+        function checkChooseAnswer(exerciseIndex, correctAnswer) {
+            const radios = document.querySelectorAll(`input[name="exercise-${exerciseIndex}"]`);
+            radios.forEach(radio => {
+                if (radio.value === correctAnswer) {
+                    radio.parentElement.style.backgroundColor = '#D1FAE5';
+                } else if (radio.checked) {
+                    radio.parentElement.style.backgroundColor = '#FEE2E2';
+                }
+            });
+        }
+
+        function speakPractice() {
+            alert('🎤 跟读练习功能已启动！请朗读练习内容。');
+        }
+
+        function submitHomework() {
+            const { courseId, lessonId } = getParams();
+            const course = courseData[courseId];
+            const currentIndex = course.lessons.findIndex(l => l.id === lessonId);
+            
+            if (currentIndex < course.lessons.length - 1) {
+                const nextLesson = course.lessons[currentIndex + 1];
+                alert(`🎉 恭喜完成本节课！即将进入下一课：${nextLesson.name}`);
+                window.location.href = `lesson-detail.html?courseId=${courseId}&lessonId=${nextLesson.id}`;
+            } else {
+                alert('🎉 恭喜完成全部课程！你已经完成了本课程的所有课时！');
+                window.location.href = `course-detail.html?id=${courseId}`;
+            }
+        }
+
+        function updateUserUI() {
+            const userActions = document.getElementById('userActions');
+            const token = localStorage.getItem('token');
+            const user = JSON.parse(localStorage.getItem('user') || 'null');
+
+            if (token && user) {
+                userActions.innerHTML = `
+                    <a href="dashboard.html" class="text-gray-700 hover:text-blue-600">
+                        <i class="fa fa-user-circle mr-1"></i>${user.username}
+                    </a>
+                    <button onclick="logout()" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300">
+                        <i class="fa fa-sign-out mr-1"></i>退出
+                    </button>
+                `;
+            } else {
+                userActions.innerHTML = `
+                    <a href="login.html" class="text-gray-700 hover:text-blue-600">登录</a>
+                    <a href="login.html" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">注册</a>
+                `;
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            updateUserUI();
+            window.location.href = 'index.html';
+        }
+
+        loadLesson();
+        updateUserUI();
+    </script>
+</body>
+</html>

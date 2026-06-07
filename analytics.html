@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学习数据分析 - SpeakAI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <style>
+        .chart-bar { transition: height 0.5s ease; }
+        .stat-card:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .stat-card { transition: all 0.3s ease; }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <nav class="bg-white shadow-md">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-blue-500"><i class="fa fa-comments mr-2"></i>SpeakAI</a>
+            <div class="flex items-center space-x-4" id="userActions"></div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-4 py-8">
+        <div class="flex items-center justify-between mb-8">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-800">学习数据分析</h1>
+                <p class="text-gray-500 mt-2">了解你的学习进度，优化学习策略</p>
+            </div>
+            <a href="dashboard.html" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition">
+                <i class="fa fa-arrow-left mr-2"></i>返回仪表盘
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8" id="statsGrid">
+            <div class="stat-card bg-white rounded-xl shadow-md p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm">总练习次数</p>
+                        <p class="text-3xl font-bold text-gray-800" id="totalPractice">0</p>
+                    </div>
+                    <div class="w-14 h-14 bg-blue-100 rounded-full flex items-center justify-center">
+                        <i class="fa fa-book text-2xl text-blue-500"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="stat-card bg-white rounded-xl shadow-md p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm">平均分数</p>
+                        <p class="text-3xl font-bold text-yellow-500" id="avgScore">0</p>
+                    </div>
+                    <div class="w-14 h-14 bg-yellow-100 rounded-full flex items-center justify-center">
+                        <i class="fa fa-star text-2xl text-yellow-500"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="stat-card bg-white rounded-xl shadow-md p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm">学习时长</p>
+                        <p class="text-3xl font-bold text-green-500" id="totalDuration">0</p>
+                    </div>
+                    <div class="w-14 h-14 bg-green-100 rounded-full flex items-center justify-center">
+                        <i class="fa fa-clock-o text-2xl text-green-500"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="stat-card bg-white rounded-xl shadow-md p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm">连续天数</p>
+                        <p class="text-3xl font-bold text-orange-500" id="streak">0</p>
+                    </div>
+                    <div class="w-14 h-14 bg-orange-100 rounded-full flex items-center justify-center">
+                        <i class="fa fa-fire text-2xl text-orange-500"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h3 class="text-xl font-bold text-gray-800 mb-6">本周学习进度</h3>
+                <div class="flex items-end justify-between h-48 gap-2" id="weeklyChart">
+                </div>
+                <div class="flex justify-between mt-4 text-sm text-gray-500" id="weekLabels">
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h3 class="text-xl font-bold text-gray-800 mb-6">练习类型分布</h3>
+                <div class="space-y-4" id="typeDistribution">
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h3 class="text-xl font-bold text-gray-800 mb-6">学习洞察</h3>
+                <div class="space-y-4" id="insightsList">
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h3 class="text-xl font-bold text-gray-800 mb-6">待提升领域</h3>
+                <div class="space-y-4" id="weakAreas">
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-md p-6">
+            <h3 class="text-xl font-bold text-gray-800 mb-6">最近练习记录</h3>
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead>
+                        <tr class="border-b border-gray-200">
+                            <th class="text-left py-3 px-4 text-gray-600">类型</th>
+                            <th class="text-left py-3 px-4 text-gray-600">内容</th>
+                            <th class="text-left py-3 px-4 text-gray-600">分数</th>
+                            <th class="text-left py-3 px-4 text-gray-600">准确率</th>
+                            <th class="text-left py-3 px-4 text-gray-600">流利度</th>
+                            <th class="text-left py-3 px-4 text-gray-600">时间</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recordsTable">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function updateUserUI() {
+            const userActions = document.getElementById('userActions');
+            const token = localStorage.getItem('token');
+            const user = JSON.parse(localStorage.getItem('user') || 'null');
+
+            if (token && user) {
+                userActions.innerHTML = `
+                    <a href="dashboard.html" class="text-gray-700 hover:text-blue-500 transition">
+                        <i class="fa fa-user-circle mr-1"></i>${user.username}
+                    </a>
+                    <button onclick="logout()" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition">
+                        <i class="fa fa-sign-out mr-1"></i>退出
+                    </button>
+                `;
+            } else {
+                window.location.href = 'login.html';
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = 'index.html';
+        }
+
+        async function loadAnalytics() {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            try {
+                const [dashboardRes, weeklyRes, typesRes, recentRes] = await Promise.all([
+                    fetch('/api/analytics/dashboard', { headers: { 'Authorization': `Bearer ${token}` } }),
+                    fetch('/api/analytics/weekly', { headers: { 'Authorization': `Bearer ${token}` } }),
+                    fetch('/api/analytics/types', { headers: { 'Authorization': `Bearer ${token}` } }),
+                    fetch('/api/analytics/recent', { headers: { 'Authorization': `Bearer ${token}` } })
+                ]);
+
+                const [dashboard, weekly, types, recent] = await Promise.all([
+                    dashboardRes.json(),
+                    weeklyRes.json(),
+                    typesRes.json(),
+                    recentRes.json()
+                ]);
+
+                if (dashboard.success) {
+                    updateStats(dashboard.data);
+                }
+
+                if (weekly.success) {
+                    updateWeeklyChart(weekly.data);
+                }
+
+                if (types.success) {
+                    updateTypeDistribution(types.data);
+                }
+
+                if (recent.success) {
+                    updateRecordsTable(recent.data);
+                }
+
+            } catch (error) {
+                console.error('Load analytics error:', error);
+            }
+        }
+
+        function updateStats(data) {
+            document.getElementById('totalPractice').textContent = data.stats.totalPractice;
+            document.getElementById('avgScore').textContent = data.stats.avgScore;
+            document.getElementById('totalDuration').textContent = Math.round(data.stats.totalDuration / 60) + '分';
+            document.getElementById('streak').textContent = data.streak;
+
+            const insightsList = document.getElementById('insightsList');
+            insightsList.innerHTML = data.insights.map(insight => `
+                <div class="flex items-start p-4 bg-blue-50 rounded-lg">
+                    <i class="fa fa-lightbulb-o text-yellow-500 text-xl mr-3 mt-1"></i>
+                    <p class="text-gray-700">${insight}</p>
+                </div>
+            `).join('');
+
+            const weakAreas = document.getElementById('weakAreas');
+            if (data.weakAreas.length === 0) {
+                weakAreas.innerHTML = `
+                    <div class="text-center py-8">
+                        <i class="fa fa-check-circle text-green-500 text-4xl mb-2"></i>
+                        <p class="text-gray-500">表现很好，没有明显薄弱环节!</p>
+                    </div>
+                `;
+            } else {
+                weakAreas.innerHTML = data.weakAreas.map(area => `
+                    <div class="p-4 bg-orange-50 rounded-lg border-l-4 border-orange-500">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-medium text-gray-800">${area.type}</span>
+                            <span class="text-orange-500 font-bold">${area.avgScore}分</span>
+                        </div>
+                        <p class="text-sm text-gray-600">${area.suggestion}</p>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function updateWeeklyChart(data) {
+            const chart = document.getElementById('weeklyChart');
+            const labels = document.getElementById('weekLabels');
+            
+            const maxCount = Math.max(...data.map(d => d.count), 1);
+
+            chart.innerHTML = data.map(day => `
+                <div class="flex-1 flex flex-col items-center">
+                    <div class="w-full bg-gray-200 rounded-t-lg relative" style="height: 160px;">
+                        <div class="chart-bar bg-blue-500 rounded-t-lg absolute bottom-0 w-full" style="height: ${(day.count / maxCount) * 100}%;"></div>
+                    </div>
+                    <div class="mt-2 text-xs text-gray-500">${day.count}次</div>
+                </div>
+            `).join('');
+
+            labels.innerHTML = data.map(day => `
+                <span class="text-sm">${day.dayName}</span>
+            `).join('');
+        }
+
+        function updateTypeDistribution(data) {
+            const container = document.getElementById('typeDistribution');
+            const total = data.reduce((sum, d) => sum + d.count, 0);
+
+            if (data.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 text-gray-500">
+                        <i class="fa fa-bar-chart text-4xl mb-2"></i>
+                        <p>暂无练习数据</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const colors = ['bg-blue-500', 'bg-yellow-500', 'bg-green-500', 'bg-orange-500', 'bg-purple-500'];
+            container.innerHTML = data.map((item, index) => {
+                const percentage = Math.round((item.count / total) * 100);
+                return `
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-gray-700">${item.type}</span>
+                            <span class="text-gray-500">${item.count}次 (${percentage}%)</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="flex-1 bg-gray-200 rounded-full h-2 mr-4">
+                                <div class="${colors[index % colors.length]} h-2 rounded-full" style="width: ${percentage}%;"></div>
+                            </div>
+                            <span class="text-sm font-medium text-gray-700">${item.avgScore}分</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateRecordsTable(data) {
+            const table = document.getElementById('recordsTable');
+            
+            if (data.length === 0) {
+                table.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="text-center py-8 text-gray-500">
+                            <i class="fa fa-inbox text-3xl mb-2"></i>
+                            <p>暂无练习记录</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            table.innerHTML = data.map(record => `
+                <tr class="border-b border-gray-100 hover:bg-gray-50">
+                    <td class="py-3 px-4">
+                        <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm">${record.type}</span>
+                    </td>
+                    <td class="py-3 px-4 text-gray-700 max-w-xs truncate">${record.content}</td>
+                    <td class="py-3 px-4">
+                        <span class="font-bold text-yellow-500">${record.score}</span>
+                    </td>
+                    <td class="py-3 px-4">
+                        <span class="text-green-500">${record.accuracy}%</span>
+                    </td>
+                    <td class="py-3 px-4">
+                        <span class="text-blue-500">${record.fluency}%</span>
+                    </td>
+                    <td class="py-3 px-4 text-gray-500 text-sm">${new Date(record.createdAt).toLocaleString()}</td>
+                </tr>
+            `).join('');
+        }
+
+        updateUserUI();
+        loadAnalytics();
+    </script>
+</body>
+</html>

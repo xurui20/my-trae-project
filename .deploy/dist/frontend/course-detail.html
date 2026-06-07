@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>课程详情 - SpeakAI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#64748B',
+                        light: '#F1F5F9',
+                        dark: '#1E293B'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .card-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+        }
+        .lesson-card {
+            transition: all 0.3s ease;
+        }
+        .lesson-card:hover {
+            transform: translateX(8px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <nav class="bg-white shadow-sm">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between h-16 items-center">
+                <a href="index.html" class="text-2xl font-bold text-primary">SpeakAI</a>
+                <div class="flex items-center space-x-6">
+                    <a href="index.html" class="text-gray-700 hover:text-primary">首页</a>
+                    <a href="courses.html" class="text-primary font-medium">课程</a>
+                    <a href="practice.html" class="text-gray-700 hover:text-primary">练习场</a>
+                    <a href="about.html" class="text-gray-700 hover:text-primary">关于我们</a>
+                </div>
+                <div class="flex items-center space-x-3" id="userActions"></div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center mb-6">
+                <a href="courses.html" class="text-primary flex items-center mr-4">
+                    <i class="fa fa-arrow-left mr-2"></i> 返回课程列表
+                </a>
+                <span class="text-gray-400">/</span>
+                <span class="text-gray-600 ml-4" id="courseTitle">课程详情</span>
+            </div>
+
+            <!-- 课程封面 -->
+            <div class="bg-gradient-to-br from-primary to-blue-400 rounded-2xl p-8 mb-8 text-white">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="w-24 h-24 bg-white/20 rounded-2xl flex items-center justify-center mb-4 md:mb-0 md:mr-8">
+                        <i id="courseIcon" class="fa fa-book text-5xl"></i>
+                    </div>
+                    <div class="text-center md:text-left">
+                        <span class="inline-block bg-white/20 text-white text-sm px-3 py-1 rounded-full mb-3" id="courseCategory">基础入门</span>
+                        <h1 class="text-3xl font-bold mb-2" id="courseName">课程名称</h1>
+                        <p class="text-white/80 mb-4" id="courseDesc">课程描述</p>
+                        <div class="flex flex-wrap justify-center md:justify-start gap-4 text-sm">
+                            <span><i class="fa fa-users mr-1"></i><span id="courseStudents">0</span>人学习</span>
+                            <span><i class="fa fa-clock-o mr-1"></i><span id="courseDuration">0小时</span></span>
+                            <span><i class="fa fa-file-text-o mr-1"></i><span id="courseLessons">0</span>课时</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 课程内容 -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- 左侧：课程大纲 -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white rounded-xl p-6 card-shadow mb-6">
+                        <h2 class="text-xl font-bold mb-6 flex items-center">
+                            <i class="fa fa-list-ul mr-2 text-primary"></i>课程大纲
+                        </h2>
+                        <div id="lessonList" class="space-y-3">
+                        </div>
+                    </div>
+
+                    <!-- 课程介绍 -->
+                    <div class="bg-white rounded-xl p-6 card-shadow">
+                        <h2 class="text-xl font-bold mb-6 flex items-center">
+                            <i class="fa fa-info-circle mr-2 text-primary"></i>课程介绍
+                        </h2>
+                        <div id="courseIntro" class="text-gray-600 space-y-4">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右侧：课程信息 -->
+                <div class="space-y-6">
+                    <!-- 课程统计 -->
+                    <div class="bg-white rounded-xl p-6 card-shadow">
+                        <h3 class="font-semibold mb-4">学习统计</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">完成进度</span>
+                                <span class="text-primary font-medium" id="progress">0%</span>
+                            </div>
+                            <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div id="progressBar" class="h-full bg-primary rounded-full" style="width: 0%"></div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4 pt-4">
+                                <div class="text-center p-3 bg-green-50 rounded-lg">
+                                    <div class="text-2xl font-bold text-green-600" id="completedLessons">0</div>
+                                    <div class="text-xs text-gray-500">已完成课时</div>
+                                </div>
+                                <div class="text-center p-3 bg-blue-50 rounded-lg">
+                                    <div class="text-2xl font-bold text-blue-600" id="totalLessons">0</div>
+                                    <div class="text-xs text-gray-500">总课时</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 开始学习按钮 -->
+                    <div class="bg-gradient-to-br from-primary to-blue-400 rounded-xl p-6 text-white">
+                        <h3 class="font-semibold mb-2">准备好开始学习了吗？</h3>
+                        <p class="text-white/80 text-sm mb-4">点击下方按钮开始您的学习之旅</p>
+                        <button onclick="startLearning()" class="w-full py-3 bg-white text-primary rounded-lg font-medium hover:bg-gray-100 transition-colors flex items-center justify-center">
+                            <i class="fa fa-play-circle mr-2"></i>立即开始学习
+                        </button>
+                    </div>
+
+                    <!-- 课程标签 -->
+                    <div class="bg-white rounded-xl p-6 card-shadow">
+                        <h3 class="font-semibold mb-4">课程标签</h3>
+                        <div id="courseTags" class="flex flex-wrap gap-2">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white py-6 mt-8">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; 2026 SpeakAI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const courses = {
+            1: {
+                id: 1,
+                name: '零基础英语入门',
+                icon: 'fa-book',
+                category: '基础入门',
+                categoryKey: 'beginner',
+                desc: '适合英语基础薄弱的学习者，从发音和基础语法开始',
+                students: 5230,
+                duration: '20小时',
+                lessons: 60,
+                intro: '本课程专为英语零基础学习者设计，从最基础的字母发音开始，循序渐进地引导您建立英语学习基础。通过生动有趣的教学方式，帮助您快速入门英语学习。课程内容涵盖：',
+                introPoints: ['英语字母与音标学习', '基础词汇积累', '简单句型结构', '日常对话练习', '基础语法知识'],
+                tags: ['零基础', '入门', '语法', '词汇'],
+                lessons: [
+                    { id: 1, name: '第1课：英语字母表', duration: '20分钟', completed: false },
+                    { id: 2, name: '第2课：国际音标入门', duration: '25分钟', completed: false },
+                    { id: 3, name: '第3课：基础发音练习', duration: '30分钟', completed: false },
+                    { id: 4, name: '第4课：常用问候语', duration: '20分钟', completed: false },
+                    { id: 5, name: '第5课：自我介绍', duration: '25分钟', completed: false },
+                    { id: 6, name: '第6课：基础句型', duration: '30分钟', completed: false },
+                    { id: 7, name: '第7课：数字与时间', duration: '20分钟', completed: false },
+                    { id: 8, name: '第8课：家庭与朋友', duration: '25分钟', completed: false }
+                ]
+            },
+            2: {
+                id: 2,
+                name: '英语字母与发音',
+                icon: 'fa-volume-up',
+                category: '基础入门',
+                categoryKey: 'beginner',
+                desc: '系统学习英语字母发音规则，掌握标准发音',
+                students: 3890,
+                duration: '12小时',
+                lessons: 36,
+                intro: '发音是英语学习的基础，本课程将帮助您掌握标准的英语发音。通过专业的发音指导和大量的练习，让您的口语更加地道自然。',
+                introPoints: ['字母发音规则详解', '国际音标系统学习', '连读与弱读技巧', '重音与语调掌握', '发音误区纠正'],
+                tags: ['发音', '音标', '口语', '听力'],
+                lessons: [
+                    { id: 1, name: '第1课：字母发音基础', duration: '15分钟', completed: false },
+                    { id: 2, name: '第2课：元音音标', duration: '20分钟', completed: false },
+                    { id: 3, name: '第3课：辅音音标', duration: '20分钟', completed: false },
+                    { id: 4, name: '第4课：连读技巧', duration: '25分钟', completed: false },
+                    { id: 5, name: '第5课：重音规则', duration: '15分钟', completed: false },
+                    { id: 6, name: '第6课：语调练习', duration: '20分钟', completed: false }
+                ]
+            },
+            3: {
+                id: 3,
+                name: '基础语法精讲',
+                icon: 'fa-pencil',
+                category: '基础入门',
+                categoryKey: 'beginner',
+                desc: '系统学习英语基础语法，打好语言基础',
+                students: 4120,
+                duration: '18小时',
+                lessons: 54,
+                intro: '语法是语言的骨架，掌握基础语法是学好英语的关键。本课程将系统讲解英语基础语法知识，帮助您建立扎实的语法基础。',
+                introPoints: ['句子基本结构', '时态系统学习', '名词与冠词', '代词用法详解', '形容词与副词'],
+                tags: ['语法', '基础', '句子结构', '时态'],
+                lessons: [
+                    { id: 1, name: '第1课：句子成分', duration: '20分钟', completed: false },
+                    { id: 2, name: '第2课：一般现在时', duration: '25分钟', completed: false },
+                    { id: 3, name: '第3课：一般过去时', duration: '25分钟', completed: false },
+                    { id: 4, name: '第4课：一般将来时', duration: '20分钟', completed: false },
+                    { id: 5, name: '第5课：现在进行时', duration: '20分钟', completed: false },
+                    { id: 6, name: '第6课：名词与冠词', duration: '30分钟', completed: false }
+                ]
+            },
+            4: {
+                id: 4,
+                name: '考试英语备考',
+                icon: 'fa-graduation-cap',
+                category: '进阶提升',
+                categoryKey: 'intermediate',
+                desc: '针对各类英语考试的备考指导，提高考试成绩',
+                students: 2850,
+                duration: '30小时',
+                lessons: 90,
+                intro: '备考英语考试需要科学的方法和系统的训练。本课程针对四六级、雅思、托福等主流考试，提供全面的备考指导和实战训练。',
+                introPoints: ['考试题型深度分析', '听力技巧专项训练', '阅读理解策略', '写作模板与技巧', '口语考试准备'],
+                tags: ['考试', '备考', '四六级', '雅思', '托福'],
+                lessons: [
+                    { id: 1, name: '第1课：考试概述', duration: '20分钟', completed: false },
+                    { id: 2, name: '第2课：听力技巧', duration: '30分钟', completed: false },
+                    { id: 3, name: '第3课：阅读理解', duration: '35分钟', completed: false },
+                    { id: 4, name: '第4课：完形填空', duration: '25分钟', completed: false },
+                    { id: 5, name: '第5课：翻译技巧', duration: '30分钟', completed: false },
+                    { id: 6, name: '第6课：写作模板', duration: '35分钟', completed: false }
+                ]
+            },
+            5: {
+                id: 5,
+                name: '发音技巧提升',
+                icon: 'fa-microphone',
+                category: '进阶提升',
+                categoryKey: 'intermediate',
+                desc: '纠正发音问题，掌握英语语音语调的技巧',
+                students: 3420,
+                duration: '15小时',
+                lessons: 45,
+                intro: '良好的发音能让您的口语更加地道自信。本课程针对常见发音问题进行专项训练，帮助您提升口语水平。',
+                introPoints: ['发音问题诊断', '连读与弱读深化', '语调与节奏', '美式与英式发音对比', '口音矫正训练'],
+                tags: ['发音', '口语', '语调', '口音'],
+                lessons: [
+                    { id: 1, name: '第1课：发音诊断', duration: '20分钟', completed: false },
+                    { id: 2, name: '第2课：连读深化', duration: '25分钟', completed: false },
+                    { id: 3, name: '第3课：弱读技巧', duration: '20分钟', completed: false },
+                    { id: 4, name: '第4课：语调训练', duration: '25分钟', completed: false },
+                    { id: 5, name: '第5课：英美发音对比', duration: '30分钟', completed: false },
+                    { id: 6, name: '第6课：口音矫正', duration: '25分钟', completed: false }
+                ]
+            },
+            6: {
+                id: 6,
+                name: '词汇量突破',
+                icon: 'fa-book-open',
+                category: '进阶提升',
+                categoryKey: 'intermediate',
+                desc: '高效记忆单词方法，快速扩充词汇量',
+                students: 4560,
+                duration: '10小时',
+                lessons: 30,
+                intro: '词汇是语言的基石，扩大词汇量是学好英语的必经之路。本课程教授科学的单词记忆方法，帮助您高效扩充词汇量。',
+                introPoints: ['词根词缀记忆法', '联想记忆技巧', '高频词汇精讲', '分类词汇学习', '词汇应用实践'],
+                tags: ['词汇', '记忆', '词根', '高频词'],
+                lessons: [
+                    { id: 1, name: '第1课：词根词缀入门', duration: '20分钟', completed: false },
+                    { id: 2, name: '第2课：联想记忆法', duration: '15分钟', completed: false },
+                    { id: 3, name: '第3课：高频词汇（一）', duration: '25分钟', completed: false },
+                    { id: 4, name: '第4课：高频词汇（二）', duration: '25分钟', completed: false },
+                    { id: 5, name: '第5课：分类词汇', duration: '20分钟', completed: false },
+                    { id: 6, name: '第6课：词汇应用', duration: '20分钟', completed: false }
+                ]
+            },
+            7: {
+                id: 7,
+                name: '商务英语实战',
+                icon: 'fa-briefcase',
+                category: '商务英语',
+                categoryKey: 'business',
+                desc: '学习商务场景中的专业英语，提升职场竞争力',
+                students: 1890,
+                duration: '25小时',
+                lessons: 75,
+                intro: '商务英语是职场人士必备的技能。本课程涵盖商务场景中的各类英语表达，帮助您在国际商务环境中游刃有余。',
+                introPoints: ['商务会议英语', '商务谈判技巧', '职场演讲能力', '商务礼仪文化', '跨文化沟通'],
+                tags: ['商务', '职场', '会议', '谈判'],
+                lessons: [
+                    { id: 1, name: '第1课：商务自我介绍', duration: '20分钟', completed: false },
+                    { id: 2, name: '第2课：商务会议用语', duration: '30分钟', completed: false },
+                    { id: 3, name: '第3课：商务谈判', duration: '35分钟', completed: false },
+                    { id: 4, name: '第4课：职场演讲', duration: '30分钟', completed: false },
+                    { id: 5, name: '第5课：商务宴请', duration: '25分钟', completed: false },
+                    { id: 6, name: '第6课：跨文化沟通', duration: '30分钟', completed: false }
+                ]
+            },
+            8: {
+                id: 8,
+                name: '职场沟通技巧',
+                icon: 'fa-comments',
+                category: '商务英语',
+                categoryKey: 'business',
+                desc: '提升职场英语沟通能力，应对各类商务场景',
+                students: 2340,
+                duration: '20小时',
+                lessons: 60,
+                intro: '良好的职场沟通能力是职业发展的重要助力。本课程帮助您提升职场英语沟通技巧，更加自信地表达自己。',
+                introPoints: ['职场日常沟通', '汇报与演示', '邮件写作技巧', '电话会议', '团队协作沟通'],
+                tags: ['职场', '沟通', '汇报', '邮件'],
+                lessons: [
+                    { id: 1, name: '第1课：职场日常对话', duration: '20分钟', completed: false },
+                    { id: 2, name: '第2课：工作汇报', duration: '30分钟', completed: false },
+                    { id: 3, name: '第3课：演示技巧', duration: '25分钟', completed: false },
+                    { id: 4, name: '第4课：商务邮件', duration: '30分钟', completed: false },
+                    { id: 5, name: '第5课：电话会议', duration: '25分钟', completed: false },
+                    { id: 6, name: '第6课：团队协作', duration: '25分钟', completed: false }
+                ]
+            },
+            9: {
+                id: 9,
+                name: '商务邮件写作',
+                icon: 'fa-envelope',
+                category: '商务英语',
+                categoryKey: 'business',
+                desc: '掌握商务邮件写作规范，专业高效沟通',
+                students: 2100,
+                duration: '12小时',
+                lessons: 36,
+                intro: '商务邮件是职场沟通的重要方式，规范的邮件写作能体现专业素养。本课程系统讲解商务邮件的写作技巧。',
+                introPoints: ['邮件格式规范', '正式邮件写作', '邮件礼仪', '商务信函模板', '常见错误避免'],
+                tags: ['邮件', '写作', '商务', '信函'],
+                lessons: [
+                    { id: 1, name: '第1课：邮件格式', duration: '15分钟', completed: false },
+                    { id: 2, name: '第2课：正式邮件', duration: '25分钟', completed: false },
+                    { id: 3, name: '第3课：邮件礼仪', duration: '20分钟', completed: false },
+                    { id: 4, name: '第4课：商务信函', duration: '25分钟', completed: false },
+                    { id: 5, name: '第5课：邮件模板', duration: '20分钟', completed: false },
+                    { id: 6, name: '第6课：常见错误', duration: '15分钟', completed: false }
+                ]
+            },
+            10: {
+                id: 10,
+                name: '日常英语会话',
+                icon: 'fa-coffee',
+                category: '日常交流',
+                categoryKey: 'daily',
+                desc: '掌握日常生活中的常用对话，提高口语交流能力',
+                students: 8120,
+                duration: '22小时',
+                lessons: 66,
+                intro: '日常生活英语是最实用的英语技能。本课程涵盖购物、餐饮、交通等各类日常场景，帮助您轻松应对日常交流。',
+                introPoints: ['日常问候与介绍', '购物场景英语', '餐厅用餐', '交通出行', '社交聚会'],
+                tags: ['日常', '会话', '口语', '生活'],
+                lessons: [
+                    { id: 1, name: '第1课：日常问候', duration: '20分钟', completed: false },
+                    { id: 2, name: '第2课：购物英语', duration: '25分钟', completed: false },
+                    { id: 3, name: '第3课：餐厅用餐', duration: '25分钟', completed: false },
+                    { id: 4, name: '第4课：交通出行', duration: '20分钟', completed: false },
+                    { id: 5, name: '第5课：社交聚会', duration: '25分钟', completed: false },
+                    { id: 6, name: '第6课：紧急情况', duration: '20分钟', completed: false }
+                ]
+            },
+            11: {
+                id: 11,
+                name: '出国旅行英语',
+                icon: 'fa-plane',
+                category: '日常交流',
+                categoryKey: 'daily',
+                desc: '掌握出国旅行所需的英语表达，轻松应对各种场景',
+                students: 3560,
+                duration: '15小时',
+                lessons: 45,
+                intro: '出国旅行需要掌握特定的英语表达。本课程涵盖签证、住宿、交通、餐饮等旅行场景，让您的出国之旅更加顺利。',
+                introPoints: ['签证与入境', '酒店预订', '景点游览', '餐厅用餐', '购物指南'],
+                tags: ['旅行', '出国', '旅游', '实用'],
+                lessons: [
+                    { id: 1, name: '第1课：签证与入境', duration: '25分钟', completed: false },
+                    { id: 2, name: '第2课：酒店预订', duration: '20分钟', completed: false },
+                    { id: 3, name: '第3课：景点游览', duration: '25分钟', completed: false },
+                    { id: 4, name: '第4课：餐厅用餐', duration: '20分钟', completed: false },
+                    { id: 5, name: '第5课：购物指南', duration: '20分钟', completed: false },
+                    { id: 6, name: '第6课：紧急求助', duration: '15分钟', completed: false }
+                ]
+            },
+            12: {
+                id: 12,
+                name: '社交英语技巧',
+                icon: 'fa-users',
+                category: '日常交流',
+                categoryKey: 'daily',
+                desc: '学习社交场合英语表达，拓展国际人脉',
+                students: 2780,
+                duration: '18小时',
+                lessons: 54,
+                intro: '良好的社交能力能帮助您拓展人脉。本课程教授社交场合中的英语表达技巧，让您更加自信地参与各类社交活动。',
+                introPoints: ['自我介绍技巧', '话题展开', '倾听技巧', '幽默表达', '社交礼仪'],
+                tags: ['社交', '人际关系', '沟通', '礼仪'],
+                lessons: [
+                    { id: 1, name: '第1课：自我介绍', duration: '20分钟', completed: false },
+                    { id: 2, name: '第2课：开启话题', duration: '25分钟', completed: false },
+                    { id: 3, name: '第3课：倾听技巧', duration: '20分钟', completed: false },
+                    { id: 4, name: '第4课：幽默表达', duration: '25分钟', completed: false },
+                    { id: 5, name: '第5课：文化差异', duration: '20分钟', completed: false },
+                    { id: 6, name: '第6课：社交礼仪', duration: '25分钟', completed: false }
+                ]
+            }
+        };
+
+        function getCourseId() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return parseInt(urlParams.get('id')) || 1;
+        }
+
+        function loadCourse() {
+            const courseId = getCourseId();
+            const course = courses[courseId] || courses[1];
+
+            document.getElementById('courseIcon').className = `fa ${course.icon} text-5xl`;
+            document.getElementById('courseCategory').textContent = course.category;
+            document.getElementById('courseName').textContent = course.name;
+            document.getElementById('courseTitle').textContent = course.name;
+            document.getElementById('courseDesc').textContent = course.desc;
+            document.getElementById('courseStudents').textContent = course.students;
+            document.getElementById('courseDuration').textContent = course.duration;
+            document.getElementById('courseLessons').textContent = course.lessons.length;
+
+            const introHtml = `<p>${course.intro}</p><ul class="space-y-2">${course.introPoints.map(point => `<li class="flex items-start"><i class="fa fa-check-circle text-green-500 mr-2 mt-1"></i><span>${point}</span></li>`).join('')}</ul>`;
+            document.getElementById('courseIntro').innerHTML = introHtml;
+
+            const lessonsHtml = course.lessons.map((lesson, index) => `
+                <div class="lesson-card flex items-center p-4 bg-gray-50 rounded-lg cursor-pointer border-l-4 ${lesson.completed ? 'border-green-500' : 'border-primary'}" onclick="goToLesson(${courseId}, ${lesson.id})">
+                    <div class="w-8 h-8 ${lesson.completed ? 'bg-green-500' : 'bg-primary'} text-white rounded-full flex items-center justify-center text-sm mr-4">${index + 1}</div>
+                    <div class="flex-1">
+                        <div class="font-medium">${lesson.name}</div>
+                        <div class="text-sm text-gray-500">${lesson.duration}</div>
+                    </div>
+                    <i class="${lesson.completed ? 'fa fa-check-circle text-green-500' : 'fa fa-play-circle text-primary'}"></i>
+                </div>
+            `).join('');
+            document.getElementById('lessonList').innerHTML = lessonsHtml;
+
+            const tagsHtml = course.tags.map(tag => `<span class="bg-primary/10 text-primary text-sm px-3 py-1 rounded-full">${tag}</span>`).join('');
+            document.getElementById('courseTags').innerHTML = tagsHtml;
+
+            const completed = course.lessons.filter(l => l.completed).length;
+            const progress = Math.round((completed / course.lessons.length) * 100);
+            document.getElementById('progress').textContent = `${progress}%`;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+            document.getElementById('completedLessons').textContent = completed;
+            document.getElementById('totalLessons').textContent = course.lessons.length;
+        }
+
+        function startLearning() {
+            const courseId = getCourseId();
+            window.location.href = `lesson-detail.html?courseId=${courseId}&lessonId=1`;
+        }
+
+        function goToLesson(courseId, lessonId) {
+            window.location.href = `lesson-detail.html?courseId=${courseId}&lessonId=${lessonId}`;
+        }
+
+        function updateUserUI() {
+            const userActions = document.getElementById('userActions');
+            const token = localStorage.getItem('token');
+            const user = JSON.parse(localStorage.getItem('user') || 'null');
+
+            if (token && user) {
+                userActions.innerHTML = `
+                    <a href="dashboard.html" class="text-gray-700 hover:text-primary">
+                        <i class="fa fa-user-circle mr-1"></i>${user.username}
+                    </a>
+                    <button onclick="logout()" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300">
+                        <i class="fa fa-sign-out mr-1"></i>退出
+                    </button>
+                `;
+            } else {
+                userActions.innerHTML = `
+                    <a href="login.html" class="text-gray-700 hover:text-primary">登录</a>
+                    <a href="login.html" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary/90">注册</a>
+                `;
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            updateUserUI();
+            window.location.href = 'index.html';
+        }
+
+        loadCourse();
+        updateUserUI();
+    </script>
+</body>
+</html>

@@ -56,13 +56,14 @@
                     <a href="index.html" class="text-2xl font-bold text-primary">SpeakAI</a>
                 </div>
                 <!-- 导航链接 -->
-                <div class="flex items-center space-x-8">
+                <div class="flex items-center space-x-6">
                     <a href="index.html" class="text-gray-700 hover:text-primary transition-colors">首页</a>
-                    <a href="#" class="text-gray-700 hover:text-primary transition-colors">课程</a>
-                    <a href="#" class="text-gray-700 hover:text-primary transition-colors">练习场</a>
-                    <a href="#" class="text-gray-700 hover:text-primary transition-colors">关于我们</a>
-                    <a href="dashboard.html" class="text-primary font-medium hover:underline">我的</a>
+                    <a href="courses.html" class="text-gray-700 hover:text-primary transition-colors">课程</a>
+                    <a href="practice.html" class="text-gray-700 hover:text-primary transition-colors">练习场</a>
+                    <a href="about.html" class="text-gray-700 hover:text-primary transition-colors">关于我们</a>
                 </div>
+                <!-- 用户按钮 -->
+                <div class="flex items-center space-x-3" id="userActions"></div>
             </div>
         </div>
     </nav>
@@ -74,11 +75,11 @@
             <!-- 用户信息 -->
             <div class="p-4 border-b border-gray-200">
                 <div class="flex items-center">
-                    <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white text-xl font-bold">
+                    <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white text-xl font-bold" id="userAvatar">
                         L
                     </div>
                     <div class="ml-3">
-                        <h3 class="font-semibold text-gray-900">爱学英语的路人甲</h3>
+                        <h3 class="font-semibold text-gray-900" id="userName">用户</h3>
                         <p class="text-sm text-gray-600">英语水平：中级</p>
                     </div>
                 </div>
@@ -88,25 +89,31 @@
             <nav class="flex-1 p-4">
                 <ul class="space-y-2">
                     <li>
-                        <a href="#" class="flex items-center px-3 py-2 text-gray-700 hover:bg-gray-200 rounded-lg transition-colors">
+                        <a href="dashboard.html" class="flex items-center px-3 py-2 bg-primary text-white rounded-lg">
                             <i class="fa fa-dashboard w-5 text-center mr-3"></i>
                             <span>学习概览</span>
                         </a>
                     </li>
                     <li>
-                        <a href="#" class="flex items-center px-3 py-2 text-gray-700 hover:bg-gray-200 rounded-lg transition-colors">
+                        <a href="my-courses.html" class="flex items-center px-3 py-2 text-gray-700 hover:bg-gray-200 rounded-lg transition-colors">
                             <i class="fa fa-book w-5 text-center mr-3"></i>
                             <span>我的课程</span>
                         </a>
                     </li>
                     <li>
-                        <a href="#" class="flex items-center px-3 py-2 text-gray-700 hover:bg-gray-200 rounded-lg transition-colors">
+                        <a href="practice-history.html" class="flex items-center px-3 py-2 text-gray-700 hover:bg-gray-200 rounded-lg transition-colors">
                             <i class="fa fa-history w-5 text-center mr-3"></i>
                             <span>练习记录</span>
                         </a>
                     </li>
                     <li>
-                        <a href="#" class="flex items-center px-3 py-2 text-gray-700 hover:bg-gray-200 rounded-lg transition-colors">
+                        <a href="analytics.html" class="flex items-center px-3 py-2 text-gray-700 hover:bg-gray-200 rounded-lg transition-colors">
+                            <i class="fa fa-bar-chart w-5 text-center mr-3"></i>
+                            <span>学习数据</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="settings.html" class="flex items-center px-3 py-2 text-gray-700 hover:bg-gray-200 rounded-lg transition-colors">
                             <i class="fa fa-cog w-5 text-center mr-3"></i>
                             <span>个人设置</span>
                         </a>
@@ -127,7 +134,7 @@
                     <h3 class="text-gray-600 mb-2">今日练习时长</h3>
                     <div class="flex items-end justify-between">
                         <div>
-                            <span class="text-3xl font-bold text-gray-900">45</span>
+                            <span class="text-3xl font-bold text-gray-900" id="stat-duration">45</span>
                             <span class="text-gray-600 ml-1">分钟</span>
                         </div>
                         <div class="text-success text-sm">
@@ -141,7 +148,7 @@
                     <h3 class="text-gray-600 mb-2">口语正确率</h3>
                     <div class="flex items-end justify-between mb-2">
                         <div>
-                            <span class="text-3xl font-bold text-gray-900">85</span>
+                            <span class="text-3xl font-bold text-gray-900" id="stat-accuracy">85</span>
                             <span class="text-gray-600 ml-1">%</span>
                         </div>
                         <div class="text-success text-sm">
@@ -257,5 +264,57 @@
             </div>
         </div>
     </footer>
+
+    <script>
+        function updateUserUI() {
+            const userActions = document.getElementById('userActions');
+            const token = localStorage.getItem('token');
+            const user = JSON.parse(localStorage.getItem('user') || 'null');
+
+            if (token && user) {
+                userActions.innerHTML = `
+                    <a href="dashboard.html" class="text-gray-700 hover:text-primary transition-colors">
+                        <i class="fa fa-user-circle mr-1"></i>${user.username}
+                    </a>
+                    <button onclick="logout()" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition-colors">
+                        <i class="fa fa-sign-out mr-1"></i>退出
+                    </button>
+                `;
+                document.getElementById('userName').textContent = user.username;
+                document.getElementById('userAvatar').textContent = user.username.charAt(0).toUpperCase();
+            } else {
+                window.location.href = 'login.html';
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = 'index.html';
+        }
+
+        async function loadStatistics() {
+            const token = localStorage.getItem('token');
+            if (!token) return;
+
+            try {
+                const response = await fetch('/api/practice/statistics', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    const stats = data.statistics;
+                    document.getElementById('stat-duration').textContent = Math.round(stats.totalDuration / 60) || 45;
+                    document.getElementById('stat-accuracy').textContent = stats.avgScore || 85;
+                }
+            } catch (error) {
+                console.error('加载统计数据失败:', error);
+            }
+        }
+
+        updateUserUI();
+        loadStatistics();
+    </script>
 </body>
 </html>

@@ -55,13 +55,14 @@
                     <a href="index.html" class="text-2xl font-bold text-primary">SpeakAI</a>
                 </div>
                 <!-- 导航链接 -->
-                <div class="flex items-center space-x-8">
+                <div class="flex items-center space-x-6">
                     <a href="index.html" class="text-gray-700 hover:text-primary transition-colors">首页</a>
                     <a href="courses.html" class="text-gray-700 hover:text-primary transition-colors">课程</a>
                     <a href="practice.html" class="text-gray-700 hover:text-primary transition-colors">练习场</a>
                     <a href="about.html" class="text-primary font-medium hover:underline">关于我们</a>
-                    <a href="dashboard.html" class="text-primary font-medium hover:underline">我的</a>
                 </div>
+                <!-- 用户按钮 -->
+                <div class="flex items-center space-x-3" id="userActions"></div>
             </div>
         </div>
     </nav>
@@ -174,5 +175,38 @@
             </div>
         </div>
     </footer>
+
+    <script>
+        function updateUserUI() {
+            const userActions = document.getElementById('userActions');
+            const token = localStorage.getItem('token');
+            const user = JSON.parse(localStorage.getItem('user') || 'null');
+
+            if (token && user) {
+                userActions.innerHTML = `
+                    <a href="dashboard.html" class="text-gray-700 hover:text-primary transition-colors">
+                        <i class="fa fa-user-circle mr-1"></i>${user.username}
+                    </a>
+                    <button onclick="logout()" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition-colors">
+                        <i class="fa fa-sign-out mr-1"></i>退出
+                    </button>
+                `;
+            } else {
+                userActions.innerHTML = `
+                    <a href="login.html" class="text-gray-700 hover:text-primary transition-colors">登录</a>
+                    <a href="login.html" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary/90 transition-colors">注册</a>
+                `;
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            updateUserUI();
+            window.location.href = 'index.html';
+        }
+
+        updateUserUI();
+    </script>
 </body>
 </html>
